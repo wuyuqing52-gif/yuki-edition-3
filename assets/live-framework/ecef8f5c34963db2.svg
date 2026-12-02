@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="688.522" height="387.294" viewBox="0 0 688.522 387.294" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Mask group">
+<mask id="mask0_0_11" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="689" height="388">
+<foreignObject x="0" y="0" width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(23.91px);clip-path:url(#bgblur_0_0_11_clip_path);height:100%;width:100%"></div></foreignObject><rect id="Rectangle 50970" data-figma-bg-blur-radius="47.814" width="688.522" height="387.294" rx="9.56281" fill="#171717"/>
+</mask>
+<g mask="url(#mask0_0_11)">
+<g id="Ellipse 759" opacity="0.15" filter="url(#filter0_f_0_11)">
+<ellipse cx="492.963" cy="55.7033" rx="266.324" ry="176.673" fill="#E0405B"/>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="bgblur_0_0_11_clip_path" transform="translate(0 0)"><rect width="688.522" height="387.294" rx="9.56281"/>
+</clipPath><filter id="filter0_f_0_11" x="83.1964" y="-264.412" width="819.532" height="640.23" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="71.721" result="effect1_foregroundBlur_0_11"/>
+</filter>
+</defs>
+</svg>

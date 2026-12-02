@@ -1,0 +1,152 @@
+/* Share the complete card case's palette, typography and reading rhythm. */
+.live-framework-stage {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 1920px;
+  height: 1080px;
+  transform: scale(var(--live-slide-scale, .5));
+  transform-origin: top left;
+  --ppt-black: #050507;
+  --ppt-white: #fffafd;
+  --ppt-lightRose: #ffa5d1;
+  --ppt-muted: #cebeca;
+  --ppt-ice: #b6d9ed;
+}
+.live-framework-stage :where(div, p, span, img, ul, li) { box-sizing: border-box; }
+.live-framework-stage :where(p, ul) { margin: 0; }
+.live-framework-stage p { font-family: var(--body-font); }
+.live-framework-stage img { display: block; }
+.live-framework-canvas { position: relative; overflow: hidden; background: #050507; }
+.live-framework-figure { position: relative; }
+.live-framework-story .card-story-chapter > p { margin-top: 23px; }
+@media (max-width: 700px) {
+  .live-framework-figure { border-radius: 12px; }
+}
+
+/* Numeric fonts and layered strokes read from the Figma nodes. */
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/live-framework/inter-numbers.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Douyin Number ABC";
+  src: url("/assets/live-framework/douyin-number-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+.live-framework-stage { font-optical-sizing: none; }
+.live-gradient-card { isolation: isolate; }
+.live-gradient-card > [data-live-glow] {
+  z-index: 0;
+  pointer-events: none;
+}
+.live-gradient-card > :not([data-live-glow]) { z-index: 1; }
+.live-gradient-card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--live-border-paints);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+[data-live-moving-phone] { pointer-events: none; z-index: 2; }
+
+.live-history-canvas { aspect-ratio: 1920 / 546; }
+.live-history-stage { height: 546px; }
+
+.live-framework-story.live-charts-ready.has-case-motion [data-live-chart]:not(.is-entered):not(.is-static) [data-live-bar] {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.live-framework-story.live-charts-ready.has-case-motion [data-live-chart]:not(.is-entered):not(.is-static) [data-live-counter] {
+  visibility: hidden;
+}
+.live-digit-window {
+  display: inline-block;
+  width: 1ch;
+  height: 1.3em;
+  overflow: hidden;
+  vertical-align: top;
+  font-variant-numeric: tabular-nums;
+}
+.live-digit-track,
+.live-digit-track > span { display: block; }
+.live-digit-track > span { height: 1.3em; line-height: 1.3; }
+.live-number-accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-framework-story.live-charts-ready.has-case-motion [data-live-chart] [data-live-bar] { transform: none !important; }
+  .live-framework-story.live-charts-ready.has-case-motion [data-live-chart] [data-live-counter] { visibility: visible; }
+}
+
+/* Figma's stage pills have a left-to-right stroke and an inner highlight. */
+.live-stage-pill { isolation: isolate; }
+.live-stage-pill::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(to right, rgba(255,255,255,.48), rgba(186,138,169,0));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.live-framework-stage [data-live-counter] { font-variant-numeric: tabular-nums; }
+.live-video-links { display: flex; gap: 24px; justify-content: space-between; }
+.live-video-links a { font-size: 13px; color: #b4abb8; }
+.live-editor-track { display: flex; width: 5760px; height: 1080px; }
+.live-editor-panel { position: relative; flex: 0 0 1920px; width: 1920px; height: 1080px; overflow: hidden; }
+.live-demo-cursor { position: absolute; left: 0; top: 0; width: calc(40px / var(--live-slide-scale, .5)); height: calc(40px / var(--live-slide-scale, .5)); filter: drop-shadow(0 2px 3px #000); opacity: 0; z-index: 5; pointer-events: none; }
+.live-editor-controls { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.live-editor-controls button { font: inherit; font-size: 13px; border: 1px solid #3f343e; background: #171219; color: #b4abb8; padding: 8px 14px; border-radius: 20px; cursor: pointer; }
+.live-editor-controls button[aria-pressed="true"] { border-color: #bc688e; color: #fffafd; background: #38202e; }
+.live-editor-controls button:focus-visible { outline: 2px solid #ffa5d1; outline-offset: 3px; }
+[data-live-camera-demo] > .live-camera-state { position: absolute; inset: 0 auto auto 0; width: 315px; height: 560px; transform: scale(.90215); transform-origin: top left; display: none; }
+[data-live-camera-demo]:not([data-camera-phase="-1"]) > :not(.live-camera-state) { visibility: hidden; }
+[data-camera-phase="0"] > [data-camera-state="0"],
+[data-camera-phase="1"] > [data-camera-state="1"],
+[data-camera-phase="2"] > [data-camera-state="2"],
+[data-camera-phase="3"] > [data-camera-state="2"] { display: block; }
+[data-camera-phase="3"] [data-node-id="797:35101"],
+[data-camera-phase="3"] [data-node-id="797:35116"],
+[data-camera-phase="3"] [data-node-id="797:35119"],
+[data-camera-phase="3"] [data-camera-cursor] { visibility: hidden; }
+[data-live-camera-demo] { pointer-events: none; }
+[data-node-id="779:26447"], [data-node-id="788:31563"], [data-node-id="788:34093"] { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) {
+  .live-demo-cursor { display: none; }
+}
+
+.live-preview-overlay { position: absolute; inset: 0; display: none; }
+[data-live-preview]:hover > .live-preview-overlay,
+[data-live-preview]:focus-within > .live-preview-overlay,
+[data-live-preview][data-preview-hover] > .live-preview-overlay { display: block; }
+.live-editor-figure .live-framework-canvas { touch-action: pan-y; }
+.live-editor-figure.is-swiping { user-select: none; cursor: grabbing; }
+
+[data-camera-cursor] { visibility: hidden; }
+[data-chat-guide] > img { display: none; }
+[data-chat-guide] > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.live-design-frame::after { display: none; }
+.live-design-frame > [data-live-design-border] { z-index: 3; }
+.live-editor-controls button:disabled { opacity: .35; cursor: default; }

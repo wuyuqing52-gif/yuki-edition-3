@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="22.4844" height="22.4844" viewBox="0 0 22.4844 22.4844" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1312319831" opacity="0.6">
+<g id="Rectangle 50932" opacity="0.1">
+</g>
+<mask id="stroke0_0_199" fill="white">
+<path d="M5.6211 10.7738H16.8633V15.9264C16.8633 16.9613 16.0244 17.8001 14.9896 17.8001H7.4948C6.45998 17.8001 5.6211 16.9613 5.6211 15.9264V10.7738Z"/>
+</mask>
+<path id="Rectangle 51092" d="M5.6211 10.7738H16.8633V15.9264C16.8633 16.9613 16.0244 17.8001 14.9896 17.8001H7.4948C6.45998 17.8001 5.6211 16.9613 5.6211 15.9264V10.7738Z" stroke-width="2.81055" stroke-linecap="round" stroke-linejoin="round" stroke="white" mask="url(#stroke0_0_199)"/>
+<mask id="stroke1_0_199" fill="white">
+<path d="M4.68425 9.36849C4.68425 8.33368 5.52313 7.49479 6.55795 7.49479H15.9264C16.9613 7.49479 17.8001 8.33368 17.8001 9.36849V11.2422C17.8001 11.7596 17.3807 12.179 16.8633 12.179H5.6211C5.10369 12.179 4.68425 11.7596 4.68425 11.2422V9.36849Z"/>
+</mask>
+<path id="Rectangle 51093" d="M5.6211 12.179H16.8633C17.3807 12.179 17.8001 11.7596 17.8001 11.2422V9.36849C17.8001 8.33368 16.9613 7.49479 15.9264 7.49479H6.55795C5.52313 7.49479 4.68425 8.33368 4.68425 9.36849V11.2422C4.68425 11.7596 5.10369 12.179 5.6211 12.179Z" stroke-width="2.81055" stroke-linecap="round" stroke-linejoin="round" stroke="white" mask="url(#stroke1_0_199)"/>
+<path id="Vector 106" d="M10.7738 7.96322L9.17115 5.90271C8.6235 5.19859 7.4948 5.58585 7.4948 6.47788V7.96322" stroke-width="1.40527" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector 107" d="M11.7106 7.96322L13.3132 5.90271C13.8609 5.19859 14.9896 5.58585 14.9896 6.47788V7.96322" stroke-width="1.40527" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+</svg>

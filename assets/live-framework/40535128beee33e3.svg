@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="19.962" height="19.962" viewBox="0 0 19.962 19.962" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1312319355" opacity="0.6">
+<rect id="Rectangle 51021" opacity="0" x="-0.0002092" y="3.73893e-05" width="19.962" height="19.962" fill="white"/>
+<mask id="stroke0_0_11" fill="white">
+<path d="M3.32812 5.22805C3.32812 4.17808 4.1793 3.3269 5.22927 3.3269H14.735C15.7849 3.3269 16.6361 4.17807 16.6361 5.22805V11.882C16.6361 12.932 15.785 13.7832 14.735 13.7832H5.22927C4.1793 13.7832 3.32812 12.932 3.32812 11.882V5.22805Z"/>
+</mask>
+<path id="Rectangle 51035" d="M5.22927 13.7832H14.735C15.785 13.7832 16.6361 12.932 16.6361 11.882V5.22805C16.6361 4.17807 15.7849 3.3269 14.735 3.3269H5.22927C4.1793 3.3269 3.32812 4.17808 3.32812 5.22805V11.882C3.32812 12.932 4.1793 13.7832 5.22927 13.7832Z" stroke-width="2.85171" stroke="white" mask="url(#stroke0_0_11)"/>
+<rect id="Rectangle 51036" x="7.12891" y="14.7339" width="5.70343" height="1.42586" rx="0.712928" fill="white"/>
+</g>
+</svg>

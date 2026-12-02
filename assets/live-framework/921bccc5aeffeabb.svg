@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="184" height="13" viewBox="0 0 184 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 2147243529">
+<circle id="Ellipse 2772" cx="6.5" cy="6.5" r="6.5" fill="#FFA9C8" fill-opacity="0.33"/>
+<circle id="Ellipse 2773" cx="43.5" cy="6.5" r="6.5" fill="#FFA9C8" fill-opacity="0.33"/>
+<rect id="Rectangle 2131356965" x="74" width="110" height="13" rx="6.5" fill="url(#paint0_linear_0_4)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_4" x1="184" y1="6.5" x2="74" y2="6.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFA9C8"/>
+<stop offset="0.230769" stop-color="#DD618E"/>
+<stop offset="1" stop-color="#732441"/>
+</linearGradient>
+</defs>
+</svg>

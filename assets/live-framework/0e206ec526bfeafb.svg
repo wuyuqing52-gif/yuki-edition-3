@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="42.6826" height="42.6826" viewBox="0 0 42.6826 42.6826" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1312319358" opacity="0.6">
+<rect id="Rectangle 51021" opacity="0" width="42.6826" height="42.6826" fill="white"/>
+<mask id="stroke0_0_4" fill="white">
+<path d="M7.11035 12.1954C7.11035 9.95039 8.93032 8.13043 11.1754 8.13043H31.5004C33.7454 8.13043 35.5654 9.9504 35.5654 12.1954V30.488C35.5654 32.733 33.7454 34.553 31.5004 34.553H11.1754C8.93032 34.553 7.11035 32.733 7.11035 30.488V12.1954Z"/>
+</mask>
+<path id="Rectangle 51035" d="M11.1754 34.553H31.5004C33.7454 34.553 35.5654 32.733 35.5654 30.488V12.1954C35.5654 9.9504 33.7454 8.13043 31.5004 8.13043H11.1754C8.93032 8.13043 7.11035 9.95039 7.11035 12.1954V30.488C7.11035 32.733 8.93032 34.553 11.1754 34.553Z" stroke-width="6.09751" stroke="white" mask="url(#stroke0_0_4)"/>
+<rect id="Rectangle 51038" x="8.12109" y="16.2598" width="26.4225" height="3.04875" fill="white"/>
+<circle id="Ellipse 783" cx="23.8794" cy="13.7198" r="1.52438" fill="white"/>
+<circle id="Ellipse 784" cx="28.9594" cy="13.7198" r="1.52438" fill="white"/>
+</g>
+</svg>

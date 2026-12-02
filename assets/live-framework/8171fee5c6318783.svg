@@ -1,0 +1,33 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#230;&#140;&#135;&#229;&#174;&#154;&#233;&#187;&#145;&#231;&#178;&#137;&#229;&#188;&#165;&#230;&#149;&#163;&#230;&#184;&#144;&#229;&#143;&#152;&#232;&#131;&#140;&#230;&#153;&#175;" clip-path="url(#clip0_0_4)">
+<rect width="1920" height="1080" fill="black"/>
+<rect id="&#230;&#173;&#163;&#230;&#150;&#135;&#228;&#191;&#157;&#230;&#138;&#164;&#229;&#177;&#130;" opacity="0.74" width="1920" height="1080" fill="url(#paint0_linear_0_4)"/>
+<g id="Vector 392346387" filter="url(#filter0_f_0_4)">
+<path d="M92.5 1021C7.5 1001 15 765.5 -14 707L-46.5 938L-74 1142L1980.5 1194L1945.5 596C1949.83 670 1921.6 982.2 1844 1021C1747 1069.5 1704 1021 1669 1021C1634 1021 1596.5 1011 1465 1021C1333.5 1031 1285.5 1059 1150.5 1059C1015.5 1059 1091.5 1021 946.5 1021C830.5 1021 639.833 1046.33 559 1059C427.5 1054.33 139.231 1032 92.5 1021Z" fill="#FF3A81"/>
+</g>
+<g id="Vector 392346388" filter="url(#filter1_f_0_4)">
+<path d="M92.5 1044.96C37 1044.96 53.531 990.435 -29.4892 972.148L-46.4933 989.77L-74 1125.42L1981 1160V900C1954.49 919.173 1922.09 1019.16 1844.47 1044.96C1747.44 1077.21 1704.43 1044.96 1669.42 1044.96C1634.42 1044.96 1596.91 1038.31 1465.37 1044.96C1333.84 1051.61 1285.83 1070.23 1150.8 1070.23C1015.77 1070.23 1091.78 1044.96 946.748 1044.96C830.72 1044.96 640.007 1061.81 559.154 1070.23C427.622 1067.13 138.325 1044.96 92.5 1044.96Z" fill="#FFCCDE"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_4" x="-258" y="412" width="2422.5" height="966" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="92" result="effect1_foregroundBlur_0_4"/>
+</filter>
+<filter id="filter1_f_0_4" x="-190.8" y="783.2" width="2288.6" height="493.6" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="58.4" result="effect1_foregroundBlur_0_4"/>
+</filter>
+<linearGradient id="paint0_linear_0_4" x1="960" y1="0" x2="966.075" y2="1080.07" gradientUnits="userSpaceOnUse">
+<stop stop-opacity="0.36"/>
+<stop offset="0.3" stop-opacity="0.5"/>
+<stop offset="0.65" stop-opacity="0.78"/>
+<stop offset="1" stop-opacity="0.94"/>
+</linearGradient>
+<clipPath id="clip0_0_4">
+<rect width="1920" height="1080" fill="white"/>
+</clipPath>
+</defs>
+</svg>

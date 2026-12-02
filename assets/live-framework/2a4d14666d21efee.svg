@@ -1,0 +1,24 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Cursor">
+<g id="Rectangle 254" filter="url(#filter0_d_0_7)">
+<use xlink:href="#stroke0_0_7" fill="#363B3E"/>
+<mask id="stroke1_0_7" maskUnits="userSpaceOnUse" x="7.5" y="7.5" width="17" height="17" fill="black">
+<rect fill="white" x="7.5" y="7.5" width="17" height="17"/>
+<use xlink:href="#stroke0_0_7"/>
+</mask>
+<path d="M18.3947 12.2368L12.2368 18.3947L10.1842 16.3421L9.5 22.5L15.6579 21.8158L13.6053 19.7632L19.7632 13.6053L21.8158 15.6579L22.5 9.5L16.3421 10.1842L18.3947 12.2368V12.2368V12.2368Z" stroke-width="2" stroke="white" mask="url(#stroke1_0_7)"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_7" x="5.36808" y="6.36808" width="21.2638" height="21.2638" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1"/>
+<feGaussianBlur stdDeviation="1.5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_7"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_7" result="shape"/>
+</filter>
+<path id="stroke0_0_7" d="M18.3947 12.2368L12.2368 18.3947L10.1842 16.3421L9.5 22.5L15.6579 21.8158L13.6053 19.7632L19.7632 13.6053L21.8158 15.6579L22.5 9.5L16.3421 10.1842L18.3947 12.2368V12.2368V12.2368Z" fill-rule="evenodd" clip-rule="evenodd"/>
+</defs>
+</svg>
