@@ -1,143 +1,10 @@
 (() => {
   const canvases = [...document.querySelectorAll('.live-framework-canvas')];
-  const sourcePhone = document.querySelector('#live-slide-02 [data-node-id="647:4666"]');
-  const targetPhone = document.querySelector('#live-slide-03 [data-node-id="659:7107"]');
-  const sourceCanvas = sourcePhone?.closest('.live-framework-canvas');
-  const targetCanvas = targetPhone?.closest('.live-framework-canvas');
-  const gameContent = targetPhone?.querySelector('[data-node-id="659:7125"]');
-  const header = document.querySelector('.site-header');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const easing = 'cubic-bezier(.22, .8, .24, 1)';
-  let movingPhone = null;
-  let played = false;
-  let updateFrame = 0;
-  let fontsReady = false;
-
-  function viewportTop() {
-    return Math.max(0, header?.getBoundingClientRect().bottom || 0);
-  }
-
-  function fullyVisible(element) {
-    const bounds = element.getBoundingClientRect();
-    const figure = element.closest('.live-framework-figure')?.getBoundingClientRect();
-    return bounds.width > 0 && bounds.height > 0 &&
-      bounds.top >= Math.max(viewportTop(), figure?.top || 0) &&
-      bounds.bottom <= Math.min(innerHeight, figure?.bottom ?? innerHeight) &&
-      bounds.left >= Math.max(0, figure?.left || 0) &&
-      bounds.right <= Math.min(innerWidth, figure?.right ?? innerWidth);
-  }
-
-  function resetPhone() {
-    if (movingPhone) {
-      movingPhone.animations.forEach(animation => animation.cancel());
-      movingPhone.sourceClone?.remove();
-      movingPhone.targetClone.remove();
-    }
-    movingPhone = null;
-    sourcePhone?.style.removeProperty('opacity');
-    targetPhone?.style.removeProperty('opacity');
-    played = false;
-  }
-
-  function clonePhone() {
-    const clone = sourcePhone.cloneNode(true);
-    const placeholder = [...clone.querySelectorAll('[data-node-id="647:4674"], [data-node-id="647:4682"]')];
-    clone.querySelectorAll('[id], [data-node-id]').forEach(node => {
-      node.removeAttribute('id');
-      node.removeAttribute('data-node-id');
-    });
-    clone.querySelectorAll('img').forEach(image => { image.loading = 'eager'; });
-    clone.removeAttribute('id');
-    clone.removeAttribute('data-node-id');
-    clone.setAttribute('data-live-moving-phone', '');
-    clone.setAttribute('aria-hidden', 'true');
-    return {clone, placeholder};
-  }
-
-  async function movePhone() {
-    played = true;
-    const source = clonePhone();
-    const target = clonePhone();
-    const sourceBounds = sourcePhone.getBoundingClientRect();
-    const targetBounds = targetPhone.getBoundingClientRect();
-    const deltaX = targetBounds.left - sourceBounds.left;
-    const deltaY = targetBounds.top - sourceBounds.top;
-    const sourceScale = sourceCanvas.clientWidth / 1920;
-    const targetScale = targetCanvas.clientWidth / 1920;
-    Object.assign(target.clone.style, {
-      left: targetPhone.offsetLeft + 'px',
-      top: targetPhone.offsetTop + 'px',
-    });
-    sourcePhone.parentElement.append(source.clone);
-    targetPhone.parentElement.append(target.clone);
-    sourcePhone.style.opacity = '0';
-    targetPhone.style.opacity = '0';
-
-    // Two clipped views follow one document-space trajectory across the gap.
-    const sourceMovement = source.clone.animate([
-      {transform: 'translate(0, 0)'},
-      {transform: `translate(${deltaX / sourceScale}px, ${deltaY / sourceScale}px)`},
-    ], {duration: 1100, easing, fill: 'forwards'});
-    const targetMovement = target.clone.animate([
-      {transform: `translate(${-deltaX / targetScale}px, ${-deltaY / targetScale}px)`},
-      {transform: 'translate(0, 0)'},
-    ], {duration: 1100, easing, fill: 'forwards'});
-    const startTime = document.timeline.currentTime;
-    if (startTime !== null) {
-      sourceMovement.startTime = startTime;
-      targetMovement.startTime = startTime;
-    }
-    const run = {sourceClone: source.clone, targetClone: target.clone, animations: [sourceMovement, targetMovement]};
-    movingPhone = run;
-    try {
-      await Promise.all([sourceMovement.finished, targetMovement.finished]);
-      if (movingPhone !== run) return;
-      source.clone.remove();
-      run.sourceClone = null;
-      const image = gameContent.cloneNode(true);
-      image.removeAttribute('data-node-id');
-      image.querySelectorAll('[data-node-id]').forEach(node => node.removeAttribute('data-node-id'));
-      image.querySelectorAll('img').forEach(node => { node.loading = 'eager'; });
-      image.style.opacity = '0';
-      target.clone.append(image);
-      const fades = target.placeholder.map(element => element.animate([
-        {opacity: getComputedStyle(element).opacity}, {opacity: 0},
-      ], {duration: 120, fill: 'forwards'}));
-      fades.push(image.animate([{opacity: 0}, {opacity: 1}], {duration: 120, fill: 'forwards'}));
-      run.animations.push(...fades);
-      await Promise.all(fades.map(animation => animation.finished));
-      if (movingPhone !== run) return;
-      target.placeholder.forEach(element => { element.style.opacity = '0'; });
-      image.style.opacity = '1';
-      run.animations.forEach(animation => animation.cancel());
-      run.animations = [];
-    } catch (error) {
-      if (error.name !== 'AbortError' && movingPhone === run) resetPhone();
-    }
-  }
-
-  function updateMotion() {
-    updateFrame = 0;
-    if (!fontsReady || !document.documentElement.animate) return;
-    if (!sourcePhone || !targetPhone || !gameContent || !targetCanvas) return;
-    if (reducedMotion.matches || !fullyVisible(targetCanvas)) {
-      resetPhone();
-      return;
-    }
-    const images = [...gameContent.querySelectorAll('img')];
-    if (!played && images.every(image => image.complete && image.naturalWidth > 0)) movePhone();
-  }
-
-  function scheduleMotion() {
-    if (!updateFrame) updateFrame = requestAnimationFrame(updateMotion);
-  }
 
   function resizeSlides() {
     canvases.forEach(canvas => {
       canvas.style.setProperty('--live-slide-scale', canvas.clientWidth / 1920);
     });
-    resetPhone();
-    scheduleMotion();
   }
 
   resizeSlides();
@@ -147,13 +14,6 @@
   } else {
     addEventListener('resize', resizeSlides);
   }
-  addEventListener('scroll', scheduleMotion, {passive: true});
-  reducedMotion.addEventListener('change', scheduleMotion);
-  gameContent?.querySelectorAll('img').forEach(image => image.addEventListener('load', scheduleMotion));
-  document.fonts.ready.then(() => {
-    fontsReady = true;
-    scheduleMotion();
-  });
 })();
 
 (() => {

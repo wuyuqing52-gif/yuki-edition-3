@@ -59,7 +59,6 @@
   pointer-events: none;
   z-index: 2;
 }
-[data-live-moving-phone] { pointer-events: none; z-index: 2; }
 
 .live-history-canvas { aspect-ratio: 1920 / 546; }
 .live-history-stage { height: 546px; }

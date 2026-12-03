@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#24212b"><title>游戏直播间框架探索 · Yuki Design</title><meta name="description" content="从游戏与主播的双内容出发，探索灵活布局与开播流程，结合技术机制、主播反馈和使用调研，推进游戏直播间框架的设计方向。"><meta property="og:title" content="游戏直播间框架探索 · Yuki Design"><meta property="og:description" content="从游戏与主播的双内容出发，探索灵活布局与开播流程，结合技术机制、主播反馈和使用调研，推进游戏直播间框架的设计方向。"><meta property="og:type" content="website"><meta property="og:url" content="https://yuki52.com/work/dual-screen.html"><link rel="canonical" href="https://yuki52.com/work/dual-screen.html"><link rel="stylesheet" href="/style.css?v=086eb9225118"><script src="/script.js?v=da575dd533f3" defer></script><link rel="stylesheet" href="/edition3.css?v=6fbdd48f4f9c"><script src="/edition3.js?v=c20bd0c5ebfd" defer></script><link rel="stylesheet" href="/card-dark.css?v=96316e5f4602"><link rel="stylesheet" href="/card-story.css?v=6360de41616a"><link rel="stylesheet" href="/live-framework.css?v=d5fdbf145fc5"><script src="/live-framework.js?v=605796d1a7ee" defer></script><script src="/card-story.js?v=2eca58eec4e2" defer></script><link rel="stylesheet" href="/scrapbook.css?v=99f5335196d2"><link rel="stylesheet" href="/scrapbook-pages.css?v=4f4822791a24"><link rel="preload" href="/assets/fonts/douyin-sans-bold-subset-c11a5fb7c18a.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/jersey-10-subset-f0db65df6d8b.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="/favicon-cat.webp?v=5fb4685d787b" type="image/webp"></head><body id="top" class="edition-three e3-case scrapbook-inner e3-card-dark live-framework-case"><a class="skip" href="#main">跳到主要内容</a><header class="site-header">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#24212b"><title>游戏直播间框架探索 · Yuki Design</title><meta name="description" content="从游戏与主播的双内容出发，探索灵活布局与开播流程，结合技术机制、主播反馈和使用调研，推进游戏直播间框架的设计方向。"><meta property="og:title" content="游戏直播间框架探索 · Yuki Design"><meta property="og:description" content="从游戏与主播的双内容出发，探索灵活布局与开播流程，结合技术机制、主播反馈和使用调研，推进游戏直播间框架的设计方向。"><meta property="og:type" content="website"><meta property="og:url" content="https://yuki52.com/work/dual-screen.html"><link rel="canonical" href="https://yuki52.com/work/dual-screen.html"><link rel="stylesheet" href="/style.css?v=086eb9225118"><script src="/script.js?v=da575dd533f3" defer></script><link rel="stylesheet" href="/edition3.css?v=6fbdd48f4f9c"><script src="/edition3.js?v=c20bd0c5ebfd" defer></script><link rel="stylesheet" href="/card-dark.css?v=96316e5f4602"><link rel="stylesheet" href="/card-story.css?v=6360de41616a"><link rel="stylesheet" href="/live-framework.css?v=0b4871c0a36c"><script src="/live-framework.js?v=68a2afcf4867" defer></script><script src="/card-story.js?v=2eca58eec4e2" defer></script><link rel="stylesheet" href="/scrapbook.css?v=f4e84f9c5bba"><link rel="stylesheet" href="/scrapbook-pages.css?v=4f4822791a24"><link rel="preload" href="/assets/fonts/douyin-sans-bold-subset-d7853be6b387.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/jersey-10-subset-120674d4a42f.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="/favicon-cat.webp?v=5fb4685d787b" type="image/webp"></head><body id="top" class="edition-three e3-case scrapbook-inner e3-card-dark live-framework-case"><a class="skip" href="#main">跳到主要内容</a><header class="site-header">
     <div class="header-inner">
       <a class="site-mark" href="/#top" aria-label="Yuki 首页"><span aria-hidden="true"></span></a>
       <nav class="main-nav" aria-label="主导航"><a href="/#top"><img class="icon" src="/assets/scrapbook/home.svg?v=57f2de00c9e9" alt="" width="24" height="24"><span>HOME</span></a><a href="/#work" data-active><img class="icon" src="/assets/scrapbook/work.svg?v=86c8c3d5d465" alt="" width="24" height="24"><span>WORK</span></a><a href="/#about"><img class="icon" src="/assets/scrapbook/about.png" alt="" width="24" height="24"><span>ABOUT</span></a><a href="/#contact"><img class="icon" src="/assets/scrapbook/mail.svg?v=576515508f26" alt="" width="24" height="24"><span>CONTACT</span></a></nav>
@@ -19,21 +19,15 @@
 </li>
 <li><a href="#live-framework-layout"><span>04</span>让布局跟着场景变化</a>
 </li>
-<li><a href="#live-framework-boundaries"><span>05</span>理解技术与内容的边界</a>
+<li><a href="#live-framework-broadcaster"><span>05</span>回到主播的开播工具</a>
 </li>
-<li><a href="#live-framework-broadcaster"><span>06</span>回到主播的开播工具</a>
+<li><a href="#live-framework-direction"><span>06</span>让能力融入熟悉的流程</a>
 </li>
-<li><a href="#live-framework-adoption"><span>07</span>体验有效，为什么少人使用</a>
+<li><a href="#live-framework-editor"><span>07</span>在横屏流程中完成布局</a>
 </li>
-<li><a href="#live-framework-research"><span>08</span>从调研中找到使用阻力</a>
+<li><a href="#live-framework-tradeoffs"><span>08</span>在约束中找到可落地的方案</a>
 </li>
-<li><a href="#live-framework-direction"><span>09</span>让能力融入熟悉的流程</a>
-</li>
-<li><a href="#live-framework-editor"><span>10</span>在横屏流程中完成布局</a>
-</li>
-<li><a href="#live-framework-tradeoffs"><span>11</span>在约束中找到可落地的方案</a>
-</li>
-<li><a href="#live-framework-validation"><span>12</span>用验证推进方案落地</a>
+<li><a href="#live-framework-validation"><span>09</span>用验证推进方案落地</a>
 </li>
 </ol>
 </nav>
@@ -170,7 +164,7 @@
 </div>
 </div>
 </figure>
-<p>这些探索让我把视角从单项功能延展到直播形态本身。游戏直播沿用了传统娱播框架，但游戏内容的呈现方式与观看诉求，值得重新拆解。</p>
+<p>游戏直播沿用了传统娱播框架，但游戏内容的呈现方式与观看诉求，值得重新思考。</p>
 <figure class="card-story-figure live-framework-figure" id="live-slide-02" tabindex="0" aria-label="直播间框架的设计命题，可横向滚动查看" data-figma-node="647:4652">
 <div class="card-story-canvas live-framework-canvas">
 <div class="live-framework-stage">
@@ -233,7 +227,7 @@
 </section>
 <section class="card-story-chapter" id="live-framework-content" data-case-chapter="">
 <h2>看见游戏直播的双内容</h2>
-<p>先从内容本身出发。抖音的观看习惯以竖屏为主，而游戏直播内容大多是横屏画面。这种比例差异，让同一场直播在横竖屏下呈现出不同的观看效果。</p>
+<p>第一个问题很明显。抖音的内容生态以竖屏为主，而游戏直播内容大多是横屏画面。这种比例差异，让竖屏状态下游戏画面小，上下空间被浪费</p>
 <figure class="card-story-figure live-framework-figure" id="live-slide-03" tabindex="0" aria-label="横屏游戏与竖屏生态，可横向滚动查看" data-figma-node="648:6899">
 <div class="card-story-canvas live-framework-canvas">
 <div class="live-framework-stage">
@@ -309,46 +303,31 @@
 </div>
 </div>
 </div>
-<p data-node-id="664:7152" style="overflow-wrap:break-word;position:absolute;font-family:&quot;PingFang SC&quot;,var(--body-font);font-weight:500;line-height:36px;left:96px;font-style:normal;font-size:24px;color:var(--ppt-lightRose,#ffa5d1);top:72px;width:1728px">查自身 · 内容形态</p>
 </div>
 </div>
 </div>
 </figure>
-<p>进一步对比不同直播类型，我发现游戏直播同时承载着游戏对局与主播演绎。观众既会关注游戏中的进展，也会关注主播的表情、反应和讲解。</p>
-<figure class="card-story-figure live-framework-figure" id="live-slide-04" tabindex="0" aria-label="不同直播类型的内容侧重，可横向滚动查看" data-figma-node="648:6938">
-<div class="card-story-canvas live-framework-canvas">
-<div class="live-framework-stage">
-<div data-node-id="648:6938" data-name="05 正式 · 同是直播，观众消费的内容并不相同" style="background-color:var(--ppt-black,#050507);position:relative;width:100%;height:100%"><img alt="" src="/assets/live-framework/d1b92664562bcb03.svg?v=57b299c80f77" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%" loading="lazy" decoding="async">
-<p data-node-id="648:6948" style="overflow-wrap:break-word;position:absolute;font-family:&quot;PingFang SC&quot;,var(--body-font);font-weight:500;line-height:36px;left:96px;font-style:normal;font-size:24px;color:var(--ppt-lightRose,#ffa5d1);top:72px;width:1728px">查自身 · 直播类型</p>
-<div data-node-id="648:6951" data-name="真实界面 / entertainment" style="position:absolute;background-color:var(--ppt-black,#050507);border-width:1.17px;border-color:var(--ppt-border,#6b555f);border-style:solid;height:584.783px;left:332px;overflow:clip;border-radius:28.07px;top:277px;width:269px">
-<div data-node-id="648:6952" data-name="真实截图 / entertainment" style="position:absolute;height:566.07px;left:8.19px;border-radius:18.713px;top:8.19px;width:250.287px"><img alt="" src="/assets/live-framework/d806378c5bef5b6f.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;border-radius:18.713px;width:100%;height:100%" loading="lazy" decoding="async" srcset="/assets/optimized/d806378c5bef5b6f-d3cfdc16091d4227.webp 320w, /assets/optimized/d806378c5bef5b6f-0d5705d9eb3bde67.webp 480w, /assets/optimized/d806378c5bef5b6f-95070ee3da86fc0e.webp 640w, /assets/optimized/d806378c5bef5b6f-7089cedfbe330724.webp 960w, /assets/live-framework/d806378c5bef5b6f.webp 1080w" sizes="auto, (max-width: 720px) 100vw, 1120px" width="1080" height="2341">
-</div>
-</div>
-<div data-node-id="668:7154" data-name="真实界面 / entertainment" style="position:absolute;background-color:var(--ppt-black,#050507);border-width:1.17px;border-color:var(--ppt-border,#6b555f);border-style:solid;height:584.783px;left:832px;overflow:clip;border-radius:28.07px;top:278px;width:269px">
-<div data-node-id="668:7155" data-name="真实截图 / entertainment" style="position:absolute;height:566.07px;left:8.19px;border-radius:18.713px;top:8.19px;width:250.287px"><img alt="" src="/assets/live-framework/d806378c5bef5b6f.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;border-radius:18.713px;width:100%;height:100%" loading="lazy" decoding="async" srcset="/assets/optimized/d806378c5bef5b6f-d3cfdc16091d4227.webp 320w, /assets/optimized/d806378c5bef5b6f-0d5705d9eb3bde67.webp 480w, /assets/optimized/d806378c5bef5b6f-95070ee3da86fc0e.webp 640w, /assets/optimized/d806378c5bef5b6f-7089cedfbe330724.webp 960w, /assets/live-framework/d806378c5bef5b6f.webp 1080w" sizes="auto, (max-width: 720px) 100vw, 1120px" width="1080" height="2341">
-</div>
-</div>
-<p data-node-id="648:6953" style="overflow-wrap:break-word;position:absolute;font-family:&quot;Douyin Sans&quot;,var(--body-font);font-weight:700;line-height:56px;left:368px;font-style:normal;font-size:40px;color:var(--ppt-white,#fffafd);top:161px;white-space:nowrap">娱乐 / 颜值</p>
-<p data-node-id="648:6954" style="overflow-wrap:break-word;position:absolute;font-family:&quot;PingFang SC&quot;,var(--body-font);font-weight:400;line-height:44px;left:313px;font-style:normal;font-size:28px;color:var(--ppt-muted,#cebeca);top:221px;white-space:nowrap">人物、才艺、表演与互动</p>
-<p data-node-id="648:6962" style="overflow-wrap:break-word;position:absolute;font-family:&quot;Douyin Sans&quot;,var(--body-font);font-weight:700;line-height:56px;left:927px;font-style:normal;font-size:40px;color:var(--ppt-white,#fffafd);top:161px;white-space:nowrap">电商</p>
-<p data-node-id="648:6963" style="overflow-wrap:break-word;position:absolute;font-family:&quot;PingFang SC&quot;,var(--body-font);font-weight:400;line-height:44px;left:785px;font-style:normal;font-size:28px;color:var(--ppt-muted,#cebeca);top:221px;white-space:nowrap">主播展示商品信息与使用效果</p>
-<div data-node-id="648:6964" data-name="真实界面 / dual" style="position:absolute;background-color:var(--ppt-black,#050507);border-width:1.17px;border-color:var(--ppt-border,#6b555f);border-style:solid;height:584.783px;left:1337px;overflow:clip;border-radius:28.07px;top:277px;width:269px">
-<div data-node-id="648:6965" data-name="真实截图 / dual" style="position:absolute;height:566.07px;left:8.19px;border-radius:18.713px;top:8.19px;width:250.287px"><img alt="" src="/assets/live-framework/8b5e72c8275c4fdd.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;border-radius:18.713px;width:100%;height:100%" loading="lazy" decoding="async" srcset="/assets/optimized/8b5e72c8275c4fdd-b51a17552c37ef79.webp 320w, /assets/optimized/8b5e72c8275c4fdd-659a8f256e87aefe.webp 480w, /assets/optimized/8b5e72c8275c4fdd-f1cd0de5447b9ae2.webp 640w, /assets/optimized/8b5e72c8275c4fdd-f1879d90cc5ba974.webp 960w, /assets/live-framework/8b5e72c8275c4fdd.webp 1080w" sizes="auto, (max-width: 720px) 100vw, 1120px" width="1080" height="2341">
-</div>
-</div>
-<p data-node-id="648:6966" style="overflow-wrap:break-word;position:absolute;font-family:&quot;Douyin Sans&quot;,var(--body-font);font-weight:700;line-height:56px;left:1432px;font-style:normal;font-size:40px;color:var(--ppt-lightRose,#ffa5d1);top:161px;white-space:nowrap">游戏</p>
-<p data-node-id="648:6967" style="overflow-wrap:break-word;position:absolute;font-family:&quot;PingFang SC&quot;,var(--body-font);font-weight:400;line-height:44px;left:1342px;font-style:normal;font-size:28px;color:var(--ppt-lightRose,#ffa5d1);top:221px;white-space:nowrap">游戏对局 + 主播演绎</p>
-<p data-node-id="648:6949" style="overflow-wrap:break-word;position:absolute;font-family:&quot;Douyin Sans&quot;,var(--body-font);font-weight:700;line-height:88px;left:960px;font-style:normal;font-size:64px;color:var(--ppt-white,#fffafd);text-align:center;top:917px;width:1728px;transform:translateX(-50%)">游戏直播有双内容，根据主播类型不同，消费侧重点不同</p>
-</div>
-</div>
-</div>
-</figure>
-<p>把常见布局放在一起看，问题会更具体。纯游戏直播需要兼顾横竖屏观看，固定布局常常只能照顾其中一种观看方式。</p>
+<p>进一步对比不同直播类型，可以发现与娱乐直播、电商直播不同，游戏直播同时承载着游戏对局与主播演绎两种内容。观众既会关注游戏中的进展，也会关注主播的表情、反应和讲解。</p>
+<figure class="card-story-figure live-framework-figure" id="live-slide-04" tabindex="0" aria-label="与传统直播不同，游戏直播有双内容，可横向滚动查看" data-figma-node="648:6938">
+<div class="card-story-canvas live-framework-canvas"><div class="live-framework-stage">
+<div data-node-id="648:6938" style="background-color:var(--ppt-black,#050507);position:relative;width:100%;height:100%">
+<img alt="" src="/assets/live-framework/live-types-background.svg?v=2226a4c8e4bb" width="1920" height="1080" style="position:absolute;inset:0;max-width:none;width:100%;height:100%" loading="lazy" decoding="async">
+<p data-node-id="648:6949" style="position:absolute;left:96px;top:101px;width:1728px;font-family:&quot;Douyin Sans&quot;,var(--body-font);font-weight:700;font-size:40px;line-height:56px;text-align:center;color:var(--ppt-white,#fffafd);white-space:nowrap">与传统直播不同，游戏直播有双内容</p>
+<p data-node-id="648:6953" style="position:absolute;left:368px;top:227px;font-family:&quot;Douyin Sans&quot;,var(--body-font);font-weight:700;font-size:40px;line-height:56px;color:var(--ppt-white,#fffafd);white-space:nowrap">娱乐 / 颜值</p>
+<p data-node-id="648:6954" style="position:absolute;left:313px;top:287px;font-family:&quot;PingFang SC&quot;,var(--body-font);font-weight:400;font-size:28px;line-height:44px;color:var(--ppt-muted,#cebeca);white-space:nowrap">人物、才艺、表演与互动</p>
+<p data-node-id="648:6962" style="position:absolute;left:927px;top:227px;font-family:&quot;Douyin Sans&quot;,var(--body-font);font-weight:700;font-size:40px;line-height:56px;color:var(--ppt-white,#fffafd);white-space:nowrap">电商</p>
+<p data-node-id="648:6963" style="position:absolute;left:785px;top:287px;font-family:&quot;PingFang SC&quot;,var(--body-font);font-weight:400;font-size:28px;line-height:44px;color:var(--ppt-muted,#cebeca);white-space:nowrap">主播展示商品信息与使用效果</p>
+<p data-node-id="648:6966" style="position:absolute;left:1432px;top:227px;font-family:&quot;Douyin Sans&quot;,var(--body-font);font-weight:700;font-size:40px;line-height:56px;color:var(--ppt-lightRose,#ffa5d1);white-space:nowrap">游戏</p>
+<p data-node-id="648:6967" style="position:absolute;left:1342px;top:287px;font-family:&quot;PingFang SC&quot;,var(--body-font);font-weight:400;font-size:28px;line-height:44px;color:var(--ppt-lightRose,#ffa5d1);white-space:nowrap">游戏对局 + 主播演绎</p>
+<div data-node-id="880:36957" style="position:absolute;left:332px;top:353px;width:269px;height:584px;border-radius:24px;overflow:hidden"><img src="/assets/live-framework/live-types-entertainment.webp" alt="娱乐直播的才艺表演与互动" width="360" height="782" style="display:block;width:100%;height:100%;max-width:none;object-fit:cover" loading="lazy" decoding="async"><div aria-hidden="true" style="position:absolute;inset:0;border:4px solid rgba(255,255,255,.48);border-radius:inherit;pointer-events:none"></div></div>
+<div data-node-id="880:36958" style="position:absolute;left:832px;top:353px;width:269px;height:584px;border-radius:24px;overflow:hidden"><img src="/assets/live-framework/live-types-commerce.webp" alt="电商直播的商品展示" width="360" height="782" style="display:block;width:100%;height:100%;max-width:none;object-fit:cover" loading="lazy" decoding="async"><div aria-hidden="true" style="position:absolute;inset:0;border:4px solid rgba(255,255,255,.48);border-radius:inherit;pointer-events:none"></div></div>
+<div data-node-id="880:36959" style="position:absolute;left:1337px;top:353px;width:269px;height:584px;border-radius:24px;overflow:hidden"><img src="/assets/live-framework/live-types-game.webp" alt="游戏直播的游戏对局与主播演绎" width="360" height="782" style="display:block;width:100%;height:100%;max-width:none;object-fit:cover" loading="lazy" decoding="async"><div aria-hidden="true" style="position:absolute;inset:0;border:4px solid rgba(255,255,255,.48);border-radius:inherit;pointer-events:none"></div></div>
+</div></div></div></figure>
+<p>再深入观察游戏直播间的常见布局。纯游戏直播只有游戏画面和一些贴纸素材，固定布局常常只能照顾其中一种观看方式。</p>
 <figure class="card-story-figure live-framework-figure" id="live-slide-05" tabindex="0" aria-label="纯游戏直播的横竖屏布局，可横向滚动查看" data-figma-node="668:7245">
 <div class="card-story-canvas live-framework-canvas">
 <div class="live-framework-stage">
 <div data-node-id="668:7245" data-name="05 正式 · 同是直播，观众消费的内容并不相同" style="background-color:var(--ppt-black,#050507);position:relative;width:100%;height:100%"><img alt="" src="/assets/live-framework/e89f8e8a01548fdc.svg?v=4eb0f3e7f05d" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%" loading="lazy" decoding="async">
-<p data-node-id="668:7255" style="overflow-wrap:break-word;position:absolute;font-family:&quot;PingFang SC&quot;,var(--body-font);font-weight:500;line-height:36px;left:96px;font-style:normal;font-size:24px;color:var(--ppt-lightRose,#ffa5d1);top:72px;width:1728px">查自身 · 游戏直播</p>
 <p data-node-id="668:7339" style="overflow-wrap:break-word;position:absolute;font-family:&quot;Douyin Sans&quot;,var(--body-font);font-weight:700;line-height:88px;left:96px;font-style:normal;font-size:64px;color:var(--ppt-white,#fffafd);top:130px;white-space:nowrap">游戏直播间常见布局</p>
 <p data-node-id="668:7256" style="overflow-wrap:break-word;position:absolute;font-family:&quot;Douyin Sans&quot;,var(--body-font);font-weight:700;line-height:88px;left:779px;font-style:normal;font-size:64px;color:var(--ppt-white,#fffafd);top:130px;white-space:nowrap">纯游戏</p>
 <div data-node-id="668:7260" data-name="真实界面 / entertainment" style="position:absolute;background-color:var(--ppt-black,#050507);border-width:1.261px;border-color:var(--ppt-border,#6b555f);border-style:solid;height:630.415px;left:96px;overflow:clip;border-radius:30.26px;top:273.84px;width:289.991px">
@@ -396,12 +375,11 @@
 </div>
 </div>
 </figure>
-<p>加入摄像头后，还需要在游戏完整性与主播可见性之间分配空间。摄像头放大可能遮挡游戏，缩小又会让主播的表达难以被看清。</p>
+<p>而更多的中头部主播为了更好地演绎，打造个人IP，会加入摄像头。这样则会面临遮挡游戏画面的问题。摄像头太影响游戏观看，太小又会让主播的表达难以被看清。</p>
 <figure class="card-story-figure live-framework-figure" id="live-slide-06" tabindex="0" aria-label="游戏与小摄像头布局，可横向滚动查看" data-figma-node="668:7372">
 <div class="card-story-canvas live-framework-canvas">
 <div class="live-framework-stage">
 <div data-node-id="668:7372" data-name="05 正式 · 同是直播，观众消费的内容并不相同" style="background-color:var(--ppt-black,#050507);position:relative;width:100%;height:100%"><img alt="" src="/assets/live-framework/e89f8e8a01548fdc.svg?v=4eb0f3e7f05d" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%" loading="lazy" decoding="async">
-<p data-node-id="668:7382" style="overflow-wrap:break-word;position:absolute;font-family:&quot;PingFang SC&quot;,var(--body-font);font-weight:500;line-height:36px;left:96px;font-style:normal;font-size:24px;color:var(--ppt-lightRose,#ffa5d1);top:72px;width:1728px">查自身 · 游戏直播</p>
 <p data-node-id="668:7384" style="overflow-wrap:break-word;position:absolute;font-family:&quot;Douyin Sans&quot;,var(--body-font);font-weight:700;line-height:88px;left:96px;font-style:normal;font-size:64px;color:var(--ppt-white,#fffafd);top:338px;white-space:nowrap">游戏 + 小摄像头</p>
 <div data-node-id="668:7385" data-name="真实界面 / entertainment" style="position:absolute;background-color:var(--ppt-black,#050507);border-width:1.526px;border-color:var(--ppt-border,#6b555f);border-style:solid;height:763.164px;left:1472.95px;overflow:clip;border-radius:36.632px;top:136.84px;width:351.055px">
 <div data-node-id="668:7386" data-name="真实截图 / entertainment" style="position:absolute;height:738.743px;left:10.69px;border-radius:24.421px;top:10.68px;width:326.634px">
@@ -433,12 +411,11 @@
 </div>
 </div>
 </figure>
-<p>把游戏和大摄像头拼成竖屏，可以突出主播，但也限制了游戏画面的横屏放大。不同布局各有侧重，固定的形态难以覆盖全部场景。</p>
+<p>还有部分颜值主播会把游戏和大摄像头拼成竖屏，可以突出主播，但也限制了游戏画面的横屏放大。不同布局各有侧重，固定的形态难以覆盖全部场景。</p>
 <figure class="card-story-figure live-framework-figure" id="live-slide-07" tabindex="0" aria-label="游戏与大摄像头布局，可横向滚动查看" data-figma-node="670:7462">
 <div class="card-story-canvas live-framework-canvas">
 <div class="live-framework-stage">
 <div data-node-id="670:7462" data-name="05 正式 · 同是直播，观众消费的内容并不相同" style="background-color:var(--ppt-black,#050507);position:relative;width:100%;height:100%"><img alt="" src="/assets/live-framework/e89f8e8a01548fdc.svg?v=4eb0f3e7f05d" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%" loading="lazy" decoding="async">
-<p data-node-id="670:7472" style="overflow-wrap:break-word;position:absolute;font-family:&quot;PingFang SC&quot;,var(--body-font);font-weight:500;line-height:36px;left:96px;font-style:normal;font-size:24px;color:var(--ppt-lightRose,#ffa5d1);top:72px;width:1728px">查自身 · 游戏直播</p>
 <p data-node-id="670:7473" style="overflow-wrap:break-word;position:absolute;font-family:&quot;Douyin Sans&quot;,var(--body-font);font-weight:700;line-height:88px;left:96px;font-style:normal;font-size:64px;color:var(--ppt-white,#fffafd);top:363px;white-space:nowrap">游戏 + 大摄像头</p>
 <div data-node-id="670:7474" data-name="真实界面 / entertainment" style="position:absolute;background-color:var(--ppt-black,#050507);border-width:1.587px;border-color:var(--ppt-border,#6b555f);border-style:solid;height:793.458px;left:1409px;overflow:clip;border-radius:38.086px;top:110.79px;width:364.991px">
 <div data-node-id="670:7475" data-name="真实截图 / entertainment" style="position:absolute;height:768.068px;left:11.11px;border-radius:25.391px;top:11.11px;width:339.6px">
@@ -477,8 +454,6 @@
 <iframe src="https://player.bilibili.com/player.html?bvid=BV1ax411J7Uw&amp;page=1&amp;autoplay=0&amp;high_quality=0" title="PDD「反向抽烟」 · 哔哩哔哩视频" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen="" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;left:5%;top:28.703704%;width:41.583333%;height:46.203704%;border:0;border-radius:7px;background:#050507" class="live-case-video"></iframe><iframe src="https://player.bilibili.com/player.html?bvid=BV1ux411p71S&amp;page=1&amp;autoplay=0&amp;high_quality=0&amp;t=110" title="卢本伟「卡布奇诺」 · 哔哩哔哩视频" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen="" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;left:50%;top:28.703704%;width:41.583333%;height:46.203704%;border:0;border-radius:7px;background:#050507" class="live-case-video"></iframe>
 </div>
 </figure>
-<p class="live-video-links"><a href="https://www.bilibili.com/video/BV1ax411J7Uw/" target="_blank" rel="noopener noreferrer">PDD「反向抽烟」 · 在哔哩哔哩打开</a><a href="https://www.bilibili.com/video/BV1ux411p71S/?t=110" target="_blank" rel="noopener noreferrer">卢本伟「卡布奇诺」 · 在哔哩哔哩打开</a>
-</p>
 </section>
 <section class="card-story-chapter" id="live-framework-layout" data-case-chapter="">
 <h2>让布局跟着场景变化</h2>
@@ -493,8 +468,8 @@
 <p style="line-height:88px">3、突发场景也没法应对</p>
 </div>
 <p data-node-id="676:7542" style="overflow-wrap:break-word;position:absolute;font-family:&quot;Douyin Sans&quot;,var(--body-font);font-weight:700;line-height:56px;left:185px;font-style:normal;font-size:40px;color:var(--ppt-white,#fffafd);top:195px;white-space:nowrap">问题总结</p>
-<p data-node-id="715:9211" style="overflow-wrap:break-word;position:absolute;font-family:&quot;Douyin Sans&quot;,var(--body-font);font-weight:700;line-height:56px;left:185px;font-style:normal;font-size:40px;color:var(--ppt-lightRose,#ffa5d1);top:753px;white-space:nowrap;--enter-delay:120ms" class="card-wipe-down">设计目标</p>
-<p data-node-id="693:7828" style="overflow-wrap:break-word;position:absolute;font-family:&quot;Douyin Sans&quot;,var(--body-font);font-weight:700;line-height:88px;left:183px;font-style:normal;font-size:64px;color:var(--ppt-lightRose,#ffa5d1);top:812px;white-space:nowrap;--enter-delay:240ms" class="card-wipe-down">根据场景灵活调整摄像头与游戏布局</p>
+<p data-node-id="715:9211" style="overflow-wrap:break-word;position:absolute;font-family:&quot;Douyin Sans&quot;,var(--body-font);font-weight:700;line-height:56px;left:185px;font-style:normal;font-size:40px;color:var(--ppt-lightRose,#ffa5d1);top:753px;white-space:nowrap;--enter-delay:800ms" class="card-wipe-down">设计目标</p>
+<p data-node-id="693:7828" style="overflow-wrap:break-word;position:absolute;font-family:&quot;Douyin Sans&quot;,var(--body-font);font-weight:700;line-height:88px;left:183px;font-style:normal;font-size:64px;color:var(--ppt-lightRose,#ffa5d1);top:812px;white-space:nowrap;--enter-delay:800ms" class="card-wipe-down">根据场景灵活调整摄像头与游戏布局</p>
 <div data-node-id="693:7830" style="position:absolute;display:flex;inset:55.19% 66.17% 36.2% 25.16%;align-items:center;justify-content:center;container-type:size;--enter-delay:0ms" class="card-wipe-down">
 <div style="flex:none;height:100cqh;width:100cqw;transform:rotate(-180deg) scaleX(-1)">
 <div data-name="Union" style="position:relative;width:100%;height:100%"><img alt="" src="/assets/live-framework/010e45628e747594.svg?v=a9525d9e5ef6" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%" loading="lazy" decoding="async">
@@ -505,7 +480,7 @@
 </div>
 </div>
 </figure>
-<p>最初的思路是把调整交给观众。围绕看游戏、看主播和同时看两种内容，探索摄像头的放大、拖拽与吸附，让观看布局回应关注点的变化。</p>
+<p>最初的思路是把调整交给观众，探索摄像头的放大、拖拽与吸附，让观看布局可以随着关注点灵活变化。</p>
 <figure class="card-story-figure live-framework-figure" id="live-slide-10" tabindex="0" aria-label="观众端布局调整的早期探索，可横向滚动查看" data-figma-node="676:7669">
 <div class="card-story-canvas live-framework-canvas">
 <div class="live-framework-stage">
@@ -543,8 +518,7 @@
 </div>
 </figure>
 </section>
-<section class="card-story-chapter" id="live-framework-boundaries" data-case-chapter="">
-<h2>理解技术与内容的边界</h2>
+<section class="card-story-chapter" id="live-framework-boundaries">
 <p>要判断这一思路能否成立，需要先理解画面如何传输。传统方式把游戏与摄像头合成为一条视频，合成后的遮挡关系与布局，无法在观众端重新拆开。</p>
 <figure class="card-story-figure live-framework-figure" id="live-slide-11" tabindex="0" aria-label="传统合并推流机制，可横向滚动查看" data-figma-node="693:8000">
 <div class="card-story-canvas live-framework-canvas">
@@ -889,7 +863,7 @@
 </div>
 </div>
 </figure>
-<p>技术具备实现基础，观众也有调整诉求，接下来还需要回到主播的实际使用场景。直播画面由谁来决定，是这个方案必须回答的问题。</p>
+<p>技术具备实现基础，观众也有调整诉求，接下来还需要回到主播的实际使用场景</p>
 <figure class="card-story-figure live-framework-figure" id="live-slide-13" tabindex="0" aria-label="技术、观众诉求与主播认可，可横向滚动查看" data-figma-node="712:9002">
 <div class="card-story-canvas live-framework-canvas">
 <div class="live-framework-stage">
@@ -906,13 +880,13 @@
 </div>
 </div>
 </figure>
-<p>借运营开展主播访谈的机会，我提前咨询了主播意见。主播的反馈否定了将布局调整交给观众的方向。布局变化可能暴露原本被遮挡的内容，直播画面必须由主播掌控，任何调整都需要保证主播知情。</p>
+<p>借运营开展主播访谈的机会，我提前咨询了主播意见。主播的反馈给了我一个重要的经验教训。</p>
 <figure class="card-story-figure live-framework-figure" id="live-slide-14" tabindex="0" aria-label="主播反馈与画面控制原则，可横向滚动查看" data-figma-node="712:9042" data-case-enter="">
 <div class="card-story-canvas live-framework-canvas">
 <div class="live-framework-stage">
 <div data-node-id="712:9042" data-name="05 正式 · 同是直播，观众消费的内容并不相同" style="background-color:var(--ppt-black,#050507);position:relative;width:100%;height:100%"><img alt="" src="/assets/live-framework/748da62e1998b038.svg?v=ea09256494bf" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%" loading="lazy" decoding="async">
 <p data-node-id="712:9065" style="overflow-wrap:break-word;position:absolute;font-family:&quot;PingFang SC&quot;,var(--body-font);font-weight:500;line-height:36px;left:96px;font-style:normal;font-size:24px;color:var(--ppt-white,#fffafd);top:155px;width:1728px">趁着运营进行主播访谈的机会提前咨询了主播意见：</p>
-<p data-node-id="712:9082" style="overflow-wrap:break-word;position:absolute;font-family:&quot;PingFang SC&quot;,var(--body-font);font-weight:500;line-height:36px;left:calc(50% - 96px);font-style:normal;font-size:24px;color:var(--ppt-white,#fffafd);top:735px;white-space:nowrap;--enter-delay:120ms" class="card-wipe-down">得到重要行业原则</p>
+<p data-node-id="712:9082" style="overflow-wrap:break-word;position:absolute;font-family:&quot;PingFang SC&quot;,var(--body-font);font-weight:500;line-height:36px;left:calc(50% - 96px);font-style:normal;font-size:24px;color:var(--ppt-white,#fffafd);top:735px;white-space:nowrap;--enter-delay:800ms" class="card-wipe-down">得到重要行业原则</p>
 <div data-node-id="712:9066" data-name="黑粉PPT/矩阵层级" style="position:absolute;backdrop-filter:blur(10.45px);height:249px;left:96px;overflow:clip;border-radius:46px;top:227px;width:1728px;background-image:linear-gradient(to right,var(--ppt-wine,rgba(107,49,80,0.49)) ,rgba(27,23,26,0) )">
 <div data-node-id="712:9068" data-name="Subtract" style="position:absolute;height:249px;left:0;top:0;width:54px"><img alt="" src="/assets/live-framework/ae0bb8f71eb74605.svg?v=fd82053b4fb4" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%" loading="lazy" decoding="async">
 </div>
@@ -927,7 +901,7 @@
 </div>
 </div>
 </div>
-<p data-node-id="712:9080" style="overflow-wrap:break-word;position:absolute;font-family:&quot;Douyin Sans&quot;,var(--body-font);font-weight:700;line-height:88px;left:calc(50% - 864px);font-style:normal;font-size:64px;color:var(--ppt-lightRose,#ffa5d1);top:789px;white-space:nowrap;--enter-delay:240ms" class="card-wipe-down">直播画面内容必须由主播掌控，任何调整都需要保证主播知会</p>
+<p data-node-id="712:9080" style="overflow-wrap:break-word;position:absolute;font-family:&quot;Douyin Sans&quot;,var(--body-font);font-weight:700;line-height:88px;left:calc(50% - 864px);font-style:normal;font-size:64px;color:var(--ppt-lightRose,#ffa5d1);top:789px;white-space:nowrap;--enter-delay:800ms" class="card-wipe-down">直播画面内容必须由主播掌控，任何调整都需要保证主播知会</p>
 </div>
 </div>
 </div>
@@ -935,7 +909,7 @@
 </section>
 <section class="card-story-chapter" id="live-framework-broadcaster" data-case-chapter="">
 <h2>回到主播的开播工具</h2>
-<p>基于这一原则，我把布局调整的控制权迁移至主播端，并回到已有开播工具——直播伴侣，寻找能承接这类能力的操作路径。</p>
+<p>但这并不意味着布局的适配走不通。基于这一原则，我把布局调整的控制权迁移至主播端，并回到已有开播工具——直播伴侣。</p>
 <figure class="card-story-figure live-framework-figure" id="live-slide-15" tabindex="0" aria-label="布局调整迁移至主播端，可横向滚动查看" data-figma-node="713:9084">
 <div class="card-story-canvas live-framework-canvas">
 <div class="live-framework-stage">
@@ -1993,7 +1967,7 @@
 </div>
 </div>
 </figure>
-<p>直播伴侣已有双屏开播能力，能够分别呈现横屏与竖屏效果，让摄像头与游戏画面更好地配合。它成为继续探索框架时的重要基础。</p>
+<p>我把目光聚焦到直播伴侣已有的双屏开播能力，它能够分别呈现横屏与竖屏效果，让摄像头与游戏画面更好地配合。</p>
 <figure class="card-story-figure live-framework-figure" id="live-slide-16" tabindex="0" aria-label="直播伴侣现有双屏开播能力，可横向滚动查看" data-figma-node="719:15219">
 <div class="card-story-canvas live-framework-canvas">
 <div class="live-framework-stage">
@@ -3127,9 +3101,8 @@
 </div>
 </figure>
 </section>
-<section class="card-story-chapter" id="live-framework-adoption" data-case-chapter="">
-<h2>体验有效，为什么少人使用</h2>
-<p>现有数据说明这种形态具备价值，看播时长、预览流停留与送礼渗透都有提升。但开播占比仍然很低，我需要进一步理解，什么阻碍了主播采用这项能力。</p>
+<section class="card-story-chapter" id="live-framework-adoption">
+<p>现有数据说明这种形态具备价值，看播时长、预览流停留与送礼渗透都有提升。但开播占比却出乎意料地很低，为什么好功能没人用呢？</p>
 <figure class="card-story-figure live-framework-figure" id="live-slide-17" tabindex="0" aria-label="双屏体验收益与使用覆盖，可横向滚动查看" data-figma-node="719:18495">
 <div class="card-story-canvas live-framework-canvas">
 <div class="live-framework-stage">
@@ -3192,18 +3165,14 @@
 </div>
 </div>
 <div data-node-id="732:7779" data-name="本页结论" style="position:absolute;border-width:2px;border-style:solid;align-content:stretch;display:flex;height:80px;align-items:center;justify-content:center;left:96px;overflow:clip;padding:30.72px;border-radius:81px;top:923px;width:1728px;border-color:transparent" class="live-design-frame">
-<div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;border-radius:81px;background-image:url(&quot;data:image/svg+xml;utf8,&lt;svg viewBox=&#x27;0 0 1728 80&#x27; xmlns=&#x27;http://www.w3.org/2000/svg&#x27; preserveAspectRatio=&#x27;none&#x27;&gt;&lt;rect x=&#x27;0&#x27; y=&#x27;0&#x27; height=&#x27;100%&#x27; width=&#x27;100%&#x27; fill=&#x27;url(%23grad)&#x27; opacity=&#x27;1&#x27;/&gt;&lt;defs&gt;&lt;radialGradient id=&#x27;grad&#x27; gradientUnits=&#x27;userSpaceOnUse&#x27; cx=&#x27;0&#x27; cy=&#x27;0&#x27; r=&#x27;10&#x27; gradientTransform=&#x27;matrix(-86.4 0.050633 -0.0074687 -12.745 864 40)&#x27;&gt;&lt;stop stop-color=&#x27;rgba(27,23,32,0)&#x27; offset=&#x27;0&#x27;/&gt;&lt;stop stop-color=&#x27;rgba(141,139,144,0.13)&#x27; offset=&#x27;0.3761&#x27;/&gt;&lt;stop stop-color=&#x27;rgba(255,255,255,0.26)&#x27; offset=&#x27;0.7522&#x27;/&gt;&lt;stop stop-color=&#x27;rgba(255,255,255,0.45)&#x27; offset=&#x27;1&#x27;/&gt;&lt;/radialGradient&gt;&lt;/defs&gt;&lt;/svg&gt;&quot;)">
-</div>
+<img src="/assets/live-framework/conclusion-732-7779.svg?v=85b7b9ab11e4" alt="" aria-hidden="true" loading="eager" style="position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none">
 <p data-node-id="732:7781" style="overflow-wrap:break-word;font-family:&quot;Douyin Sans&quot;,var(--body-font);font-weight:700;line-height:normal;font-style:normal;position:relative;flex-shrink:0;font-size:32px;color:var(--ppt-white,#fffafd);white-space:nowrap">明明看播体验更好，张大仙、女流等头部主播也在用，为什么使用的主播并不多？</p>
-<div style="position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 4px 0px 4px 0px rgba(255,255,255,0.33)">
-</div>
-<img src="/assets/live-framework/border-732-7779.svg?v=bbb5ad998a3b" alt="" aria-hidden="true" data-live-design-border="" loading="eager" style="position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none;z-index:3">
 </div>
 </div>
 </div>
 </div>
 </figure>
-<p>我结合已有的游戏主播调研，继续梳理使用现状、认知与弃用原因。问卷帮助定位问题的分布，访谈则补充了主播在真实操作中的理解与习惯。</p>
+<p>我结合已有的游戏主播调研，继续梳理使用现状、认知与弃用原因。</p>
 <figure class="card-story-figure live-framework-figure" id="live-slide-18" tabindex="0" aria-label="游戏主播问卷调研，可横向滚动查看" data-figma-node="729:19331">
 <div class="card-story-canvas live-framework-canvas">
 <div class="live-framework-stage">
@@ -3257,8 +3226,7 @@
 </div>
 </figure>
 </section>
-<section class="card-story-chapter" id="live-framework-research" data-case-chapter="">
-<h2>从调研中找到使用阻力</h2>
+<section class="card-story-chapter" id="live-framework-research">
 <p>第一层阻力来自认知。部分主播把“双屏”理解成需要第二台显示器，入口也与横屏、竖屏开播平级。设置好开播界面后，主播很少再回到这里探索新的模式。</p>
 <figure class="card-story-figure live-framework-figure" id="live-slide-19" tabindex="0" aria-label="认知与入口问题，可横向滚动查看" data-figma-node="729:19440" data-case-enter="" data-live-chart="">
 <div class="card-story-canvas live-framework-canvas">
@@ -13216,6 +13184,11 @@
 </div>
 </div>
 </div>
+</figure>
+<figure class="card-story-figure live-framework-figure" id="live-results-828-40574" tabindex="0" aria-label="上线数据成果，可横向滚动查看" data-figma-node="828:40574">
+<div class="card-story-canvas live-framework-canvas"><div class="live-framework-stage">
+<img src="/assets/live-framework/results-828-40574.svg?v=b178bb7fc62d" alt="落地上线，使用规模与观看体验同步提升。双屏开播 UV +113.05%，看播 UV +23%，双屏直播间看播渗透 +7.7%，人均看播时长 +20%。" width="1920" height="1080" style="display:block;width:100%;height:100%;max-width:none" loading="lazy" decoding="async">
+</div></div>
 </figure>
 </section>
 </div>
