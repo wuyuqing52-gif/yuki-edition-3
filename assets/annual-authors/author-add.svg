@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="36.3677" height="36.3677" viewBox="0 0 36.3677 36.3677" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 2082893996">
+<circle id="Ellipse 6832" cx="18.1838" cy="18.1838" r="15.1532" fill="url(#paint0_linear_0_17)"/>
+<path id="Union" d="M18.1834 10.6072C19.0203 10.6072 19.699 11.286 19.699 12.1229V16.6688H24.2449C25.0817 16.6688 25.7603 17.3467 25.7606 18.1834C25.7606 19.0203 25.0818 19.699 24.2449 19.699H19.699V24.2449C19.699 25.0818 19.0203 25.7606 18.1834 25.7606C17.3467 25.7603 16.6688 25.0817 16.6688 24.2449V19.699H12.1229C11.286 19.699 10.6072 19.0203 10.6072 18.1834C10.6075 17.3467 11.2861 16.6688 12.1229 16.6688H16.6688V12.1229C16.6688 11.2861 17.3467 10.6075 18.1834 10.6072Z" fill="#582011"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_17" x1="33.337" y1="33.337" x2="2.6527" y2="32.9494" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFDEC1"/>
+<stop offset="0.380606" stop-color="#FFFAE6"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+</defs>
+</svg>

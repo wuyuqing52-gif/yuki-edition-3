@@ -360,46 +360,13 @@
     }
   }
 
-  async function demonstrateFrom(index, current) {
-    if (index === 0) {
-      if (!await pause(1600, current)) return;
-      const entrance = panels[0].querySelector('[data-node-id="779:26447"]');
-      cursor.src = defaultCursorSource;
-      if (!await pointAt(entrance, current)) return;
-      if (!await clickFeedback(entrance, current)) return;
-      if (!await slideTo(1, current)) return;
-    }
-    if (index <= 1) {
-      if (!await pause(2200, current)) return;
-      cursor.src = defaultCursorSource;
-      if (!await pointAt(preview, current)) return;
-      preview.setAttribute('data-preview-hover', '');
-      if (!await pointAt(editEntrance, current)) return;
-      if (!await pause(600, current)) return;
-      if (!await clickFeedback(editEntrance, current)) return;
-      if (!await slideTo(2, current)) return;
-    }
-    if (!await pause(1200, current)) return;
-    await cameraLoop(current);
-  }
-
   async function play() {
-    const current = beginRun();
+    stop();
     setPanel(0);
-    await document.fonts.ready;
-    await Promise.allSettled([...figure.querySelectorAll('img')].map(image => image.decode?.()));
-    if (!current.abort.signal.aborted) await demonstrateFrom(0, current);
   }
 
   function update() {
-    const active = story.classList.contains('has-case-motion') && figure.classList.contains('is-entered') &&
-      !figure.classList.contains('is-static') && !reducedMotion.matches;
-    if (!active) {
-      stop();
-      setPanel(0);
-    } else if (!run) {
-      play();
-    }
+    if (!motionAllowed()) stop();
   }
 
   function motionAllowed() {
@@ -412,8 +379,7 @@
     if (motionAllowed()) {
       if (!await slideTo(index, current)) return;
     } else setPanel(index);
-    if (motionAllowed() && continueSequence) demonstrateFrom(index, current);
-    else if (motionAllowed() && index === 2) cameraLoop(current);
+    if (motionAllowed() && index === 2) cameraLoop(current);
   }
 
   controls.querySelectorAll('[data-live-step]').forEach(button => button.addEventListener('click', () => {
@@ -427,11 +393,10 @@
     else {stop();setPanel(0);}
   });
   const cameraEntrance = panels[0].querySelector('[data-node-id="779:26447"]');
-  cameraEntrance?.addEventListener('click', async () => {
-    const current = beginRun();
-    if (!motionAllowed()) {setPanel(1);return;}
-    if (!await clickFeedback(cameraEntrance, current)) return;
-    if (await slideTo(1, current)) demonstrateFrom(1, current);
+  cameraEntrance?.addEventListener('click', event => {
+    event.preventDefault();
+    event.stopPropagation();
+    navigate(1, false);
   });
   editEntrance.addEventListener('click', async () => {
     const current = beginRun();
@@ -514,4 +479,54 @@
   reducedMotion.addEventListener('change', update);
   setPanel(0);
   update();
+})();
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.live-resize-demo').forEach(demo => {
+    const portrait = demo.querySelector('.live-resize-portrait');
+    const landscape = demo.querySelector('.live-resize-landscape');
+    const divider = demo.querySelector('.live-resize-divider');
+    const cursor = demo.querySelector('.live-resize-cursor');
+    let animations = [], visible = false, dragging = false, manualWidth = 302;
+    const offsets = [0,.15,.38,.5,.73,.85,1];
+    const portraitStates = [
+      {left:'20.833%',width:'20.972%',height:'66.38%'},
+      {left:'21.25%',width:'11.667%',height:'36.91%'},
+      {left:'29.167%',width:'20.972%',height:'66.38%'}
+    ];
+    const landscapeStates = [
+      {left:'42.5%',width:'36.667%',height:'36.54%'},
+      {left:'33.611%',width:'45.556%',height:'45.556%'},
+      {left:'50.833%',width:'20.694%',height:'20.74%'}
+    ];
+    const sequence = [0,0,1,1,2,2,0];
+    function stop(){animations.forEach(a=>a.cancel());animations=[];}
+    function start(){
+      stop();
+      if(!visible || reduced.matches || demo.classList.contains('is-manual')) return;
+      const options={duration:8000,iterations:Infinity,easing:'ease-in-out'};
+      for(const [element,states] of [[portrait,portraitStates],[landscape,landscapeStates]]){
+        animations.push(element.animate(sequence.map((s,i)=>({...states[s],offset:offsets[i]})),options));
+      }
+      const bars=[{left:'42.153%',height:'66.4%'},{left:'33.264%',height:'45.7%'},{left:'50.486%',height:'66.4%'}];
+      animations.push(divider.animate(sequence.map((s,i)=>({...bars[s],offset:offsets[i]})),options));
+      animations.push(cursor.animate(sequence.map((s,i)=>({left:bars[s].left,top:s===1?'52%':'66%',offset:offsets[i]})),options));
+    }
+    function resize(width){
+      manualWidth=Math.min(400,Math.max(168,width));
+      const ratio=manualWidth/1440*100, right=(840-manualWidth-10)/1440*100;
+      Object.assign(portrait.style,{left:'20.833%',width:ratio+'%',height:(manualWidth*16/9/810*100)+'%'});
+      Object.assign(landscape.style,{left:((300+manualWidth+10)/1440*100)+'%',width:right+'%',height:((840-manualWidth-10)*9/16/810*100)+'%'});
+      Object.assign(divider.style,{left:((300+manualWidth+5)/1440*100)+'%',height:(manualWidth*16/9/810*100)+'%'});
+      divider.setAttribute('aria-valuenow',String(Math.round(manualWidth)));
+    }
+    function useManual(){stop();demo.classList.add('is-manual');}
+    divider.addEventListener('pointerdown',event=>{event.preventDefault();useManual();dragging=true;divider.setPointerCapture(event.pointerId);});
+    divider.addEventListener('pointermove',event=>{if(!dragging)return;const rect=demo.getBoundingClientRect();resize((event.clientX-rect.left)/rect.width*1440-305);});
+    divider.addEventListener('pointerup',()=>{dragging=false;});
+    divider.addEventListener('pointercancel',()=>{dragging=false;});
+    divider.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight'].includes(event.key))return;event.preventDefault();useManual();resize(manualWidth+(event.key==='ArrowRight'?20:-20));});
+    new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(!visible){stop();demo.classList.remove('is-manual');}else start();},{threshold:.2}).observe(demo);
+    reduced.addEventListener('change',start);
+  });
 })();
