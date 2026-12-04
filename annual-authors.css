@@ -9,7 +9,8 @@
 .annual-heading h2{font-size:max(24px,5cqw)}
 .annual-art{display:block;max-width:100%;line-height:0}.annual-art>img{display:block;width:100%;height:auto}
 .annual-hero .annual-year{width:11.32%;height:auto;mix-blend-mode:screen}
-.annual-content .annual-hero .annual-kv{left:34.4%;top:-8.94cqw;width:68.2%;transform:none;mask-image:radial-gradient(ellipse at 55% 45%,#000 40%,#000c 55%,transparent 76%)}
+/* Position the unrotated 982 × 736.5 canvas around the Figma center (1060.66, 347.13). */
+.annual-content .annual-hero .annual-kv{left:39.5597%;top:-1.4667cqw;width:68.1944%;transform:none;mask-image:radial-gradient(ellipse at 55% 45%,#000 40%,#000c 55%,transparent 76%)}
 .annual-content .annual-hero .annual-kv>img{transform:rotate(-13.96deg);transform-origin:center;max-width:none}
 .annual-hero .annual-hero-label,.annual-hero .annual-hero-footer{font-size:max(12px,1.18cqw)}
 .annual-direction{background:radial-gradient(ellipse at 0% 27%,#2f536329,transparent 55%),radial-gradient(ellipse at 83% 78%,#95704624,transparent 55%),#090e16}
@@ -55,3 +56,7 @@
 
 /* Blend the dark exported canvas into the continuous reveal-page gradient. */
 .annual-reveal .annual-notes .annual-art{mix-blend-mode:lighten}
+
+/* Let this project summary use the full masthead width. */
+.scrapbook-inner .detail .page-mast:has(+ .annual-reading) .case-lead{grid-column:1 / -1;max-width:none}
+@media(min-width:1001px){.scrapbook-inner .detail .page-mast:has(+ .annual-reading) .case-lead{white-space:nowrap}}
