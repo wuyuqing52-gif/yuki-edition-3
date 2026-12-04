@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="650" height="650" viewBox="0 0 650 650" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#230;&#138;&#150;&#233;&#159;&#179;&#230;&#184;&#184;&#230;&#136;&#143; / &#232;&#175;&#173;&#228;&#185;&#137;&#232;&#140;&#131;&#229;&#155;&#180;">
+<circle cx="325" cy="325" r="325" fill="url(#paint0_linear_0_33)" fill-opacity="0.18"/>
+<circle cx="325" cy="325" r="324" stroke-width="2" stroke="url(#paint1_linear_0_33)" stroke-opacity="0.501961"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_33" x1="650" y1="325" x2="0" y2="325" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5375FF"/>
+<stop offset="0.371898" stop-color="#5731FF" stop-opacity="0.57"/>
+<stop offset="1" stop-color="#0E0D36" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_33" x1="650" y1="325" x2="0" y2="325" gradientUnits="userSpaceOnUse">
+<stop stop-color="#B195FF"/>
+<stop offset="0.438041" stop-color="#5238FF" stop-opacity="0.51"/>
+<stop offset="1" stop-color="#0F0A2E" stop-opacity="0.45"/>
+</linearGradient>
+</defs>
+</svg>

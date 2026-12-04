@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="650" height="650" viewBox="0 0 650 650" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#229;&#185;&#180;&#229;&#186;&#166;&#230;&#166;&#156;&#229;&#141;&#149; / &#232;&#175;&#173;&#228;&#185;&#137;&#232;&#140;&#131;&#229;&#155;&#180;">
+<circle cx="325" cy="325" r="325" fill="url(#paint0_linear_0_31)" fill-opacity="0.18"/>
+<circle cx="325" cy="325" r="324" stroke-width="2" stroke="url(#paint1_linear_0_31)" stroke-opacity="0.6"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_31" x1="650" y1="325" x2="0" y2="325" gradientUnits="userSpaceOnUse">
+<stop stop-color="#412B0D" stop-opacity="0.61"/>
+<stop offset="0.603806" stop-color="#E17720" stop-opacity="0.52"/>
+<stop offset="1" stop-color="#FFAE00"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_31" x1="0" y1="325" x2="650" y2="325" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFD396"/>
+<stop offset="0.302091" stop-color="#FFA844"/>
+<stop offset="1" stop-color="#3B210C"/>
+</linearGradient>
+</defs>
+</svg>
