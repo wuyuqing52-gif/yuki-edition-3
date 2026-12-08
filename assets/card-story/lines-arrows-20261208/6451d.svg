@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="110" height="55.9922" viewBox="0 0 110 55.9922" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-7.59073" y="-7.59073" width="125.181" height="71.1736"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(3.8px);clip-path:url(#bgblur_0_0_41_clip_path);height:100%;width:100%"></div></foreignObject><path id="Union" data-figma-bg-blur-radius="7.59073" d="M75.2539 14.752H65.3018C68.3272 32.4741 83.3062 51.8138 110 55.9922H0C26.8221 51.8138 41.8731 32.4741 44.9131 14.752H34.7861L55.0195 0L75.2539 14.752Z" fill="url(#paint0_linear_0_41)"/>
+<defs>
+<clipPath id="bgblur_0_0_41_clip_path" transform="translate(7.59073 7.59073)"><path d="M75.2539 14.752H65.3018C68.3272 32.4741 83.3062 51.8138 110 55.9922H0C26.8221 51.8138 41.8731 32.4741 44.9131 14.752H34.7861L55.0195 0L75.2539 14.752Z"/>
+</clipPath><linearGradient id="paint0_linear_0_41" x1="55" y1="0" x2="55" y2="55.9922" gradientUnits="userSpaceOnUse">
+<stop stop-color="#83DFC7"/>
+<stop offset="1" stop-color="#11362D" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

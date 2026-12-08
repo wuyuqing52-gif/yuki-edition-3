@@ -466,6 +466,10 @@
 .card-story.has-case-motion .draw-flow:not(.is-entered) .draw-flow-arrow,
 .card-story.has-case-motion .draw-flow:not(.is-entered) .draw-flow-result,
 .card-story.has-case-motion .draw-concept:not(.is-entered) .draw-concept-group,
+.card-story .draw-highlight {
+  pointer-events: none;
+}
+
 .card-story.has-case-motion .draw-highlight {
   opacity: 0;
 }

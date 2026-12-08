@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="588" height="589" viewBox="0 0 588 589" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Ellipse 2744">
+<ellipse cx="294" cy="294.5" rx="294" ry="294.5" fill="url(#paint0_linear_0_5)"/>
+<mask id="stroke0_0_5" fill="white">
+<path d="M588 294.5C588 457.148 456.372 589 294 589C131.628 589 0 457.148 0 294.5C0 131.852 131.628 0 294 0C456.372 0 588 131.852 588 294.5Z"/>
+</mask>
+<ellipse cx="294" cy="294.5" rx="294" ry="294.5" stroke-width="24" stroke="url(#paint1_linear_0_5)" mask="url(#stroke0_0_5)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_5" x1="294" y1="589" x2="294" y2="0" gradientUnits="userSpaceOnUse">
+<stop stop-color="#83DFC7" stop-opacity="0"/>
+<stop offset="0.740577" stop-color="#83DFC7" stop-opacity="0.0623435"/>
+<stop offset="1" stop-color="#83DFC7" stop-opacity="0.18"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_5" x1="588" y1="294.5" x2="0" y2="294.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#83DFC7"/>
+<stop offset="1" stop-color="#47796C" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

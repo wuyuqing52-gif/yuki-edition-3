@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="852" height="696" viewBox="0 0 852 696" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Polygon 3">
+<path d="M426 0C899.011 0 850.603 696 850.603 696H1.39745C1.39745 696 -47.011 0 426 0Z" fill="url(#paint0_linear_0_10)"/>
+<mask id="stroke0_0_10" fill="white">
+<path d="M426 0C899.011 0 850.603 696 850.603 696H1.39745C1.39745 696 -47.011 0 426 0Z"/>
+</mask>
+<path d="M426 0C899.011 0 850.603 696 850.603 696H1.39745C1.39745 696 -47.011 0 426 0Z" stroke-width="24" stroke="url(#paint1_linear_0_10)" mask="url(#stroke0_0_10)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_10" x1="426" y1="696" x2="426" y2="0" gradientUnits="userSpaceOnUse">
+<stop stop-color="#83DFC7" stop-opacity="0"/>
+<stop offset="0.740577" stop-color="#83DFC7" stop-opacity="0.0623435"/>
+<stop offset="1" stop-color="#83DFC7" stop-opacity="0.18"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_10" x1="426" y1="0" x2="426" y2="696" gradientUnits="userSpaceOnUse">
+<stop stop-color="#83DFC7"/>
+<stop offset="1" stop-color="#47796C" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>
