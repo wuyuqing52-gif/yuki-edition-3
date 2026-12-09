@@ -1,0 +1,176 @@
+@font-face {
+  font-family: "Review Results Noto Sans SC";
+  src: url("/assets/fonts/review-results-noto-sans-sc-97d4ea4346ed.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Review Results Douyin Number";
+  src: url("/assets/fonts/review-results-douyin-number-bold-bc9eb721754e.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Review Results Douyin Sans";
+  src: url("/assets/fonts/review-results-douyin-sans-bold-3c4f947fc3a3.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+.e3-review #review-results-savings-title,
+.e3-review .review-results-metric {
+  font-family: "Review Results Noto Sans SC", sans-serif;
+  font-synthesis: none;
+  letter-spacing: 0;
+}
+.e3-review .review-results {
+  margin-top: 24px;
+  color: #202b26;
+}
+.e3-review .review-results-panel {
+  margin: 0 0 24px;
+  padding: 32px;
+  border-radius: 20px;
+  background: #e6ebe6;
+}
+.e3-review .review-results-panel h3 {
+  margin: 0 0 24px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #202b26;
+}
+.e3-review .review-results-chart {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.e3-review .review-results-chart-content {
+  min-width: 700px;
+}
+.e3-review .review-results-row {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr) 146px;
+  column-gap: 16px;
+  align-items: center;
+}
+.e3-review .review-results-row + .review-results-row {
+  margin-top: 10px;
+}
+.e3-review .review-results-phase {
+  font-size: 14px;
+}
+.e3-review .review-results-track {
+  display: flex;
+  height: 40px;
+}
+.e3-review .review-results-design {
+  flex: 0 0 var(--design-width);
+  border-radius: 7px 0 0 7px;
+  background: #476953;
+}
+.e3-review .review-results-acceptance {
+  flex: 0 0 var(--acceptance-width);
+  border-radius: 0 7px 7px 0;
+  background: #bfe2cd;
+}
+.e3-review .review-results-total {
+  font-size: 22px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.e3-review .review-results-labels {
+  position: relative;
+  grid-column: 2;
+  height: 40px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.e3-review .review-results-labels span {
+  position: absolute;
+  top: 12px;
+  text-align: center;
+  white-space: nowrap;
+}
+.e3-review .review-results-design-label {
+  left: 0;
+  width: var(--design-width);
+}
+.e3-review .review-results-acceptance-label {
+  left: var(--design-width);
+  width: var(--acceptance-width);
+}
+.e3-review .review-results-after .review-results-labels {
+  height: 60px;
+}
+.e3-review .review-results-after .review-results-labels span {
+  top: 24px;
+}
+.e3-review .review-results-after .review-results-acceptance-label {
+  left: var(--acceptance-center);
+  width: 210px;
+  transform: translateX(-50%);
+}
+.e3-review .review-results-after .review-results-acceptance-label::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -24px;
+  width: 1px;
+  height: 20px;
+  background: #476953;
+}
+.e3-review .review-results-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.e3-review .review-results-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px 24px;
+  border-radius: 14px;
+  background: #fff;
+}
+.e3-review .review-results-metric > span {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #5a6a60;
+}
+.e3-review .review-results-value {
+  font-family: "Review Results Douyin Number", sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #476953;
+  white-space: nowrap;
+}
+.e3-review .review-results-metric b {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.e3-review .review-results-metric small {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #5a6a60;
+}
+@media (max-width: 720px) {
+  .e3-review .review-results-panel {
+    padding: 24px;
+  }
+  .e3-review .review-results-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.e3-review .review-results-value-unit {
+  font-family: "Review Results Douyin Sans", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.e3-review .review-results-percent {
+  font-family: "Review Results Douyin Number", sans-serif;
+}
