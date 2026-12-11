@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Douyin Number ABC";
+  src: url("/assets/live-framework/douyin-number-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 .e3-card-dark .card-story {
   margin-top: 68px;
   grid-template-columns: 195px minmax(0, 1fr);
