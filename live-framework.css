@@ -157,3 +157,16 @@
 .live-framework-story [data-live-panel="0"] [data-node-id="779:26447"]{z-index:10;pointer-events:auto;cursor:pointer;border-radius:8px;transition:background-color .16s,box-shadow .16s,filter .16s,opacity .16s}
 .live-framework-story [data-live-panel="0"] [data-node-id="779:26447"] :is(div,img,p){pointer-events:none}
 .live-framework-story [data-live-panel="0"] [data-node-id="779:26447"]:is(:hover,:focus-visible){opacity:1!important;background-color:#ff9bc22b;box-shadow:0 0 0 3px #ff9bc2,0 0 20px #ff9bc24d;filter:brightness(1.3);outline:none}
+
+/* Updated layout comparison pages from Figma 1132:49618. */
+.live-layout-comparison{position:relative;width:1920px;height:1080px;background:#050507}
+.live-layout-background{position:absolute;inset:0;width:1920px;height:1080px;max-width:none}
+.live-layout-heading{position:absolute;left:112px;top:145px;display:flex;align-items:center;gap:10px;height:47px;color:#fff8fc;font-family:'PingFang SC',var(--body-font);font-size:30px;font-weight:600;white-space:nowrap}
+.live-layout-heading>i{display:block;width:54px;height:2px;background:#ffa2c8;opacity:.5}
+.live-layout-heading>.live-layout-index{font-size:29px;font-weight:500;color:#ffa2c8}
+.live-framework-stage .live-layout-title{position:absolute;left:112px;top:329px;font-family:'Douyin Sans',var(--body-font);font-size:64px;font-weight:700;line-height:88px;color:#fffafd;white-space:nowrap}
+.live-framework-stage .live-layout-description{position:absolute;left:112px;top:449px;width:675px;font-family:'PingFang SC',var(--body-font);font-size:32px;font-weight:400;line-height:50px;color:#d1c4cf;white-space:pre-line}
+.live-layout-rule{position:absolute;left:112px;top:601px;width:605px;height:1px;background:#ffa2c8;opacity:.29}
+.live-framework-stage .live-layout-problem-label{position:absolute;left:112px;top:650px;width:290px;font-family:'PingFang SC',var(--body-font);font-size:28px;font-weight:500;line-height:43px;color:#ffa2c8}
+.live-framework-stage .live-layout-problem{position:absolute;left:112px;top:714px;width:740px;font-family:'PingFang SC',var(--body-font);font-size:40px;font-weight:600;line-height:60px;color:#fff8fc;white-space:pre-line}
+.live-layout-comparison .live-layout-illustration{position:absolute;border-radius:0}

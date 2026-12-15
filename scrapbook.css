@@ -1,12 +1,12 @@
 @font-face {
   font-family: "Douyin Sans";
-  src: url("/assets/fonts/douyin-sans-bold-subset-b6c8af7eb363.woff2") format("woff2");
+  src: url("/assets/fonts/douyin-sans-bold-subset-d2253b5d1b0c.woff2") format("woff2");
   font-display: swap;
   font-weight: 700;
 }
 @font-face {
   font-family: "Jersey 10";
-  src: url("/assets/fonts/jersey-10-subset-cde87b796528.woff2") format("woff2");
+  src: url("/assets/fonts/jersey-10-subset-94875d66c376.woff2") format("woff2");
   font-display: swap;
 }
 @font-face {
@@ -602,3 +602,6 @@ h1, h2, h3, p, figure { margin: 0; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+#project-momoyu-ugc .project-art { background: #ffda00; }
+#project-momoyu-ugc .project-main { object-fit: contain; }
