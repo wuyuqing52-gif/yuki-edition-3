@@ -12,6 +12,14 @@
   const key = 'redbook-visibility-v1';
   const valid = data => data && Number.isSafeInteger(data.revision) && data.visibility && ids.every(id => typeof data.visibility[id] === 'boolean' || (id === 'momoyu-ugc' && !Object.hasOwn(data.visibility, id)));
   function apply(data) {
+    // Legacy cached settings have no order. A malformed order never overrides visibility.
+    const order = Array.isArray(data.order) && data.order.length === ids.length && new Set(data.order).size === ids.length && data.order.every(id => ids.includes(id)) ? data.order : ids;
+    if (isRoot) {
+      const container = document.querySelector('.projects');
+      const elements = order.map(id => cards.get(id)).filter(card => card && card.parentElement === container);
+      const current = container ? [...container.children].filter(child => elements.includes(child)) : [];
+      if (container && elements.some((card, index) => current[index] !== card)) elements.forEach(card => container.appendChild(card));
+    }
     ids.forEach(id => {
       const hidden = data.visibility[id] === false;
       cards.get(id)?.toggleAttribute('data-redbook-hidden', hidden);
