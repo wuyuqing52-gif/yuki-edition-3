@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const base = 'https://redbook-admin.yuki3316950442.chatgpt.site';
-  const ids = ['dual-screen', 'ai-game', 'ai-review', 'spring-gala'];
+  const ids = ['dual-screen', 'ai-game', 'ai-review', 'spring-gala', 'momoyu-ugc'];
   const isRoot = location.pathname === '/' || location.pathname === '/index.html';
   const onRedbook = isRoot || location.pathname === '/resume.html' || /^\/work\/[a-z-]+\.html$/.test(location.pathname);
   if (!onRedbook || window.top !== window.self) return;
@@ -10,15 +10,15 @@
   style.textContent = '[data-redbook-hidden]{display:none!important}.redbook-visibility-pending .projects{visibility:hidden}';
   document.head.append(style);
   const key = 'redbook-visibility-v1';
-  const valid = data => data && Number.isSafeInteger(data.revision) && data.visibility && ids.every(id => typeof data.visibility[id] === 'boolean');
+  const valid = data => data && Number.isSafeInteger(data.revision) && data.visibility && ids.every(id => typeof data.visibility[id] === 'boolean' || (id === 'momoyu-ugc' && !Object.hasOwn(data.visibility, id)));
   function apply(data) {
     ids.forEach(id => {
-      const hidden = !data.visibility[id];
+      const hidden = data.visibility[id] === false;
       cards.get(id)?.toggleAttribute('data-redbook-hidden', hidden);
       document.querySelectorAll(`.header-shortcuts a[href^="/work/${id}.html"]`).forEach(link => link.toggleAttribute('data-redbook-hidden', hidden));
     });
     if (isRoot) {
-      const none = ids.every(id => !data.visibility[id]);
+      const none = ids.every(id => data.visibility[id] === false);
       document.getElementById('work')?.toggleAttribute('data-redbook-hidden', none);
       document.querySelectorAll('.main-nav a[href="#work"], .work-slide').forEach(node => node.toggleAttribute('data-redbook-hidden',none));
     }
