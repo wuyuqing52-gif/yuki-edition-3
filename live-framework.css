@@ -170,3 +170,121 @@
 .live-framework-stage .live-layout-problem-label{position:absolute;left:112px;top:650px;width:290px;font-family:'PingFang SC',var(--body-font);font-size:28px;font-weight:500;line-height:43px;color:#ffa2c8}
 .live-framework-stage .live-layout-problem{position:absolute;left:112px;top:714px;width:740px;font-family:'PingFang SC',var(--body-font);font-size:40px;font-weight:600;line-height:60px;color:#fff8fc;white-space:pre-line}
 .live-layout-comparison .live-layout-illustration{position:absolute;border-radius:0}
+
+/* Redbook PPT visuals from Figma 1143:49622. Fixed design coordinates scale with the existing 16:9 canvas. */
+@font-face{font-family:Allura;src:url(/assets/live-framework/redbook-ppt-20261215/allura.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap}
+.redbook-ppt-figure .redbook-ppt-art{display:block;max-width:none;object-fit:fill}
+.redbook-ppt-preview{cursor:zoom-in}
+.redbook-ppt-figure .redbook-ppt-text{margin:0;padding:0;min-height:0}
+.redbook-ppt-figure .redbook-ppt-paint{display:block}
+.redbook-ppt-figure .redbook-ppt-node{box-sizing:border-box}
+.live-video-quote-trigger{border:0;padding:0;background:transparent;cursor:pointer}
+.live-video-source{font:12px/1.4 var(--body-font);color:#c7b8c1;text-decoration:underline}
+.live-video-text-trigger{border:0;padding:0;background:transparent;cursor:pointer}
+.live-case-video[hidden],.live-video-quote-trigger[hidden]{display:none}
+
+/* Visual-only restoration of Figma 1143:49666. Playback media and case-motion hooks stay unchanged. */
+@font-face{font-family:'Live History Labels';src:url('/assets/live-framework/live-history-labels-20261215.ttf') format('truetype');font-weight:500;font-style:normal;font-display:swap}
+.live-history-native-page{position:relative;width:1920px;height:1080px;overflow:hidden;border-radius:36px;background:#020203}
+.live-history-native-background{position:absolute;inset:0;display:block;width:1920px;height:1080px;max-width:none;pointer-events:none}
+.live-history-native-page .live-history-native-header{position:absolute;inset:0 auto auto 0;width:1920px;height:152px}
+.live-history-native-page p{margin:0;padding:0;white-space:nowrap}
+.live-history-native-page .live-history-native-kicker{position:absolute;left:96px;top:44px;width:400px;font-family:var(--body-font);font-size:21px;font-weight:400;line-height:30px;color:#c7b8c1}
+.live-history-native-page .live-history-native-name{position:absolute;left:91px;top:66.6px;width:208px;font-family:'Douyin Sans',var(--body-font);font-size:52px;font-weight:700;line-height:72.8px;background:linear-gradient(90deg,#ffd0e1 0%,#ffe7ef 13%,#fff 29%,#fff 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.live-history-native-page .live-history-native-signature{position:absolute;left:279px;top:76px;width:340px;font-family:'Allura',cursive;font-size:65px;font-weight:400;line-height:73px;color:#ff98c5;opacity:.86;transform:rotate(-6deg);transform-origin:0 0}
+.live-history-native-page .live-history-native-tags{position:absolute;left:1300px;top:48px;width:524px;font-family:var(--body-font);font-size:21px;font-weight:400;line-height:30px;text-align:right;color:#c7bbc3}
+.live-history-native-page .live-history-native-title{position:absolute;left:147.84155px;top:192.09px;width:1368.64px;font-family:'Douyin Sans',var(--body-font);font-size:52.64px;font-weight:700;line-height:72.38px;color:#fff9fd}
+.live-history-native-page .live-history-native-description{position:absolute;left:147.84155px;top:284.46002px;width:1042px;font-family:var(--body-font);font-size:26.32px;font-weight:400;line-height:41.36px;color:#d7cbd2}
+.live-history-native-page .live-history-native-feature{position:absolute;height:72px;display:flex;flex-direction:column;align-items:center}
+.live-history-native-page .live-history-native-feature>p{width:100%;font-family:'Live History Labels',var(--body-font);font-size:24px;font-weight:500;line-height:36px;text-align:center;color:#cebeca;overflow:visible}
+.live-history-native-fade{position:absolute;left:0;top:935px;width:1920px;height:149px;background:linear-gradient(to bottom,rgba(2,2,3,0),#020203);pointer-events:none}
+
+/* Visual-only code restoration for Figma 1143:49704, 1143:49733 and 1143:49773. */
+.live-native-frame{position:relative;width:1920px;height:1080px;border-radius:36px;overflow:hidden;background:#020203}
+.live-native-background{position:absolute;inset:0;display:block;width:1920px;height:1080px;max-width:none;pointer-events:none}
+.live-native-frame .live-native-position,.live-native-frame .live-native-copy,.live-native-frame .live-native-art{position:absolute;margin:0;padding:0}
+.live-native-frame .live-native-copy{font-family:var(--body-font);white-space:pre-wrap;overflow-wrap:normal}
+.live-native-frame .live-native-bold{font-family:'Douyin Sans',var(--body-font)}
+.live-native-art{display:block;max-width:none}
+.live-native-surface{display:block;position:absolute;inset:0;pointer-events:none}
+.live-native-vector-text{display:block;overflow:visible;pointer-events:none}
+.live-native-frame .live-native-vector-text text{font-family:'Douyin Sans',var(--body-font);font-weight:700}
+.live-native-frame .live-native-pill-text{text-align:center;white-space:nowrap}
+.live-native-frame .live-native-header{position:absolute;left:0;top:0;width:1920px;height:152px}
+.live-native-frame .live-native-header p{position:absolute;margin:0;padding:0;font-family:var(--body-font);white-space:nowrap;font-weight:400}
+.live-native-frame .live-native-kicker{left:96px;top:44px;width:400px;font-size:21px;line-height:30px;color:#c7b8c1}
+.live-native-header-title{position:absolute;left:91px;top:77px;width:208px;height:52px}
+.live-native-frame .live-native-signature{left:279px;top:76px;width:340px;font-family:'Allura',cursive;font-size:65px;line-height:73px;color:#ff98c5;opacity:.86;transform:rotate(-6deg);transform-origin:0 0}
+.live-native-frame .live-native-tags{left:1300px;top:48px;width:524px;font-size:21px;line-height:30px;text-align:right;color:#c7bbc3}
+.live-native-footer{position:absolute;left:0;top:988px;width:1920px;height:92px;color:#b4a7b1}
+.live-native-frame .live-native-footer p{position:absolute;margin:0;padding:0;font-family:var(--body-font);white-space:pre;font-weight:400}
+.live-native-frame .live-native-year{left:96px;top:0;width:344px;font-size:19px;line-height:22px;color:#aea4ac}
+.live-native-footer span{font-family:'Douyin Number ABC',var(--body-font);font-weight:700}
+.live-native-footer>i{position:absolute;left:1440px;top:27px;width:65px;height:1.5px;background:rgba(216,201,211,.64)}
+.live-native-frame .live-native-page-number{left:1380px;top:10px;width:444px;font-size:20px;line-height:28px;text-align:right;color:#cbbfc7}
+.live-native-phone{position:relative;overflow:hidden;background:#050507}
+.live-native-phone-part,.live-native-avatar,.live-native-phone-game{position:absolute}
+.live-native-avatar{border-radius:50%}
+.live-native-phone-game{overflow:hidden}
+.live-native-collage{position:absolute;overflow:hidden;border-radius:23.04px}
+.live-native-collage-scale{position:absolute;left:0;top:0;width:971px;height:477px;transform:scale(.96);transform-origin:0 0}
+.live-native-type-card{position:absolute}
+.live-native-frame .live-native-centered{text-align:center;white-space:nowrap}
+.live-native-type-media{position:absolute;border-radius:21.36px}
+.live-native-type-media>img{display:block;width:100%;height:100%;max-width:none;border-radius:21.36px;object-fit:cover}
+.live-native-type-media>i{position:absolute;inset:-3.56px;border:3.56px solid rgba(255,255,255,.48);border-radius:24.92px;pointer-events:none}
+
+/* Shared Portfolio cut from Figma. Rotation, colour and opacity are baked into the transparent asset. */
+.live-framework-stage img.live-portfolio-signature-cut{position:absolute;left:281.9921875px;top:64.791px;width:194.296875px;height:80.70764px;display:block;max-width:none;transform:none;opacity:1;object-fit:contain;pointer-events:none}
+
+/* Restore Figma's three white markers on the existing orbit, with no motion changes. */
+.live-native-frame .live-native-orbit-dot{position:absolute;display:block;border-radius:50%;background:#fff;pointer-events:none}
+/* Visual-only layout pages from Figma 1143:49785. */
+.live-layout-screen-cut{position:absolute;display:block;cursor:zoom-in}
+.live-layout-screen-cut>img{display:block;width:100%;height:100%;max-width:none;object-fit:fill}
+.live-layout-landscape-group{position:absolute;filter:drop-shadow(0 12.97561px 18.65244px rgba(0,0,0,.66))}
+
+/* Visual-only fixes for Scenarios, Issues and Exploration, Figma 1143:49880–49899. */
+.live-video-glass-restored .live-native-vector-text text{font-family:'Douyin Sans',var(--body-font);font-weight:700}
+.live-video-glass-restored .live-native-background{pointer-events:none}
+
+/* Visual-only repair of technical mechanism and streamer feedback slides. */
+.live-technical-restored .live-tech-node,.live-technical-restored .live-tech-copy{position:absolute;margin:0;padding:0;box-sizing:border-box}
+.live-technical-restored .live-tech-surface{position:absolute;inset:0;max-width:none;pointer-events:none}
+.live-technical-restored .live-tech-vector,.live-technical-restored .live-tech-photo>img{display:block;max-width:none}
+.live-technical-restored .live-tech-copy{overflow-wrap:normal}
+.live-technical-restored .live-tech-flow-arrow{position:absolute;display:block;width:46.48px;height:46.48px;mask-image:url(/assets/portfolio/arrow-right.svg?v=77f2f74c73b6);-webkit-mask-image:url(/assets/portfolio/arrow-right.svg?v=77f2f74c73b6);mask-size:100% 100%;-webkit-mask-size:100% 100%;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat;background-image:url(/assets/live-framework/technical-20261216/66310b7799841b50.svg?v=2b53d61f5107);background-size:100% 100%}
+
+/* The interview avatar is an ellipse, not a rounded rectangle. */
+.live-technical-restored .live-tech-photo[data-node-id="1143:50081"]{border-radius:50%!important;aspect-ratio:1;overflow:hidden}
+
+/* Visual-only restoration of pivot, interface and current-metrics slides. */
+.live-pivot-restored .live-pivot-ui{display:block;cursor:zoom-in;overflow:visible}
+.live-pivot-restored .live-pivot-ui>img{display:block;max-width:none}
+.live-pivot-restored .live-tech-copy>span{display:inline;vertical-align:baseline}
+
+/* Visual-only restoration of survey, awareness and usability slides. */
+.live-research-restored .live-research-list{margin:0;list-style-position:outside}
+.live-research-restored .live-research-list>li{padding:0}
+.live-research-restored .live-research-image{display:block;cursor:zoom-in}
+
+/* Visual-only restoration of constraints, glass goals and strategy. */
+.live-direction-restored .live-chat-detail{display:block;cursor:zoom-in}
+.live-direction-restored .live-chat-detail>.live-tech-surface{z-index:2;pointer-events:none}
+.live-direction-restored .live-tech-copy>span{display:inline;vertical-align:baseline}
+
+/* Editor visuals only: original interaction subtrees and JavaScript remain unchanged. */
+.live-editor-native-page{position:relative;width:1920px;height:1080px;overflow:hidden;border-radius:36px;background:#020203}
+.live-editor-native .live-editor-chrome{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none}
+.live-editor-native .live-editor-chrome-hover{display:none}
+.live-editor-native .live-tech-copy>span{display:inline;vertical-align:baseline}
+.live-goals-connection{pointer-events:none}
+
+/* Visual-only restoration of assessment, comparison and collaboration. */
+.live-assessment-restored .live-assessment-ui{overflow:visible}
+.live-assessment-restored .live-assessment-ui>img{display:block;max-width:none}
+.live-assessment-restored .live-tech-copy>span{display:inline;vertical-align:baseline}
+
+/* Visual-only restoration of rollout, interviews, feedback and results. */
+.live-validation-restored .live-quote-portrait{position:absolute;display:block;max-width:none;pointer-events:none}
+.live-validation-restored .live-tech-copy>span{display:inline;vertical-align:baseline}

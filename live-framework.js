@@ -530,3 +530,22 @@
     reduced.addEventListener('change',start);
   });
 })();
+
+// Keep the designed quotation visible until its video is requested.
+(() => {
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest('[data-live-video-trigger]');
+    if (!trigger) return;
+    const canvas = trigger.closest('.card-story-canvas');
+    const player = [...(canvas?.querySelectorAll('[data-live-video-player]') || [])]
+      .find(item => item.dataset.liveVideoPlayer === trigger.dataset.liveVideoTrigger);
+    if (!player) return;
+    if (!player.hasAttribute('src')) player.src = player.dataset.src;
+    player.hidden = false;
+    canvas.querySelectorAll('.live-video-quote-trigger').forEach(button => { button.hidden = true; });
+    canvas.querySelectorAll('.live-video-text-trigger').forEach(button => {
+      button.textContent = '视频已打开';
+      button.disabled = true;
+    });
+  });
+})();

@@ -1,0 +1,29 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="660" height="798.4" viewBox="0 0 660 798.4" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="&#230;&#150;&#156;&#229;&#136;&#135;&#229;&#143;&#160;&#229;&#141;&#161; / &#229;&#143;&#179;&#228;&#184;&#138;&#232;&#167;&#146;&#233;&#128;&#143;&#229;&#133;&#137;" filter="url(#filter0_d_0_104)">
+<use xlink:href="#stroke0_0_104" fill="#060507"/>
+<use xlink:href="#stroke0_0_104" fill="url(#paint0_radial_0_104)"/>
+<path d="M47.5 107.9C47.5 89.8995 56.5 79.8995 74.5 77.8995L577.5 31.8995C600.833 29.2329 612.5 39.8995 612.5 63.8995V734.9H47.5V107.9Z" stroke-width="3" stroke="url(#paint1_linear_0_104)"/>
+</g>
+<defs>
+<filter id="filter0_d_0_104" x="0" y="-4.76837e-07" width="660" height="798.4" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="16"/>
+<feGaussianBlur stdDeviation="23"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.66 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_104"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_104" result="shape"/>
+</filter>
+<radialGradient id="paint0_radial_0_104" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(631.983 14.7519) scale(487.069 279.127)">
+<stop stop-color="#FF85AE" stop-opacity="0.6"/>
+<stop offset="0.5" stop-color="#E14485" stop-opacity="0.2"/>
+<stop offset="1" stop-color="#F46B98" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="paint1_linear_0_104" x1="330" y1="31.4995" x2="330" y2="734.9" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFD1DC" stop-opacity="0.43"/>
+<stop offset="0.5" stop-color="#B3859E" stop-opacity="0.14"/>
+<stop offset="1" stop-color="#675462" stop-opacity="0.05"/>
+</linearGradient>
+<path id="stroke0_0_104" d="M47.5 107.9C47.5 89.8995 56.5 79.8995 74.5 77.8995L577.5 31.8995C600.833 29.2329 612.5 39.8995 612.5 63.8995V734.9H47.5V107.9Z"/>
+</defs>
+</svg>

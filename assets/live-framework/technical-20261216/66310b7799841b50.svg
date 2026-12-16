@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="46.48" height="46.48" viewBox="0 0 46.48 46.48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icon-youjiantou">
+<path id="Union" d="M26.2969 38.5794C25.3894 39.4871 23.9182 39.4871 23.0108 38.5794C22.1033 37.6717 22.1033 36.2 23.0108 35.2922L32.7353 25.5646L5.81009 25.5646C4.52658 25.5646 3.48609 24.5241 3.48609 23.2406C3.48609 21.9571 4.52658 20.9166 5.81009 20.9166L32.7378 20.9166L23.0108 11.1864C22.1033 10.2787 22.1033 8.80702 23.0108 7.89929C23.9182 6.99158 25.3894 6.99158 26.2969 7.89929L39.989 21.5958C40.8964 22.5035 40.8964 23.9752 39.989 24.8829L26.2969 38.5794Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_radial_0_175)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_175" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(5.39539 24.485) rotate(-2.02137) scale(35.297 31.1745)">
+<stop stop-color="#171B20" stop-opacity="0.91"/>
+<stop offset="0.418788" stop-color="#62EAEC" stop-opacity="0.47"/>
+<stop offset="1" stop-color="#98FFF0" stop-opacity="0.76"/>
+</radialGradient>
+</defs>
+</svg>

@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="&#230;&#132;&#159;&#229;&#143;&#185;&#229;&#143;&#183; 1">
+<g id="Vector">
+<use xlink:href="#stroke0_0_4" fill="black"/>
+<use xlink:href="#stroke0_0_4" fill="url(#paint0_linear_0_4)" fill-opacity="0.76"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_4" x1="16.3368" y1="16.4149" x2="20.5504" y2="17.2017" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFEFA1"/>
+<stop offset="1" stop-color="#FF9D35"/>
+</linearGradient>
+<path id="stroke0_0_4" d="M16.4578 21.8571C16.715 22.6286 17.2292 23.1429 18.0007 23.1429C18.7721 23.1429 19.2864 22.6286 19.5435 21.8571L20.5721 7.71432C20.5721 6.17145 19.2864 5.14289 18.0007 5.14289C16.4578 5.14289 15.4292 6.42858 15.4292 7.97145L16.4578 21.8571ZM18.0007 25.7144C16.4578 25.7144 15.4292 26.7429 15.4292 28.2858C15.4292 29.8286 16.4578 30.8572 18.0007 30.8572C19.5436 30.8572 20.5721 29.8286 20.5721 28.2858C20.5721 26.7429 19.5436 25.7144 18.0007 25.7144Z"/>
+</defs>
+</svg>
