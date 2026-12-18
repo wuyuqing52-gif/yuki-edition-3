@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const base = 'https://redbook-admin.yuki3316950442.chatgpt.site';
-  const ids = ['dual-screen', 'ai-game', 'ai-review', 'spring-gala', 'momoyu-ugc'];
+  const ids = ['dual-screen', 'ai-game', 'ai-review', 'spring-gala', 'momoyu-ugc', 'worldbook-growth'];
   const isRoot = location.pathname === '/' || location.pathname === '/index.html';
   const onRedbook = isRoot || location.pathname === '/resume.html' || /^\/work\/[a-z-]+\.html$/.test(location.pathname);
   if (!onRedbook || window.top !== window.self) return;
@@ -17,8 +17,8 @@
   style.textContent = '[data-redbook-hidden]{display:none!important}.redbook-visibility-pending .projects{visibility:hidden}#redbook-share-status{margin:24px auto;padding:18px 24px;max-width:1000px;font-size:16px;line-height:1.8;text-align:center}#redbook-share-status[hidden]{display:none}';
   document.head.append(style);
   const key = 'redbook-visibility-v1';
-  const valid = data => data && Number.isSafeInteger(data.revision) && data.visibility && ids.every(id => typeof data.visibility[id] === 'boolean' || (!isShare && id === 'momoyu-ugc' && !Object.hasOwn(data.visibility, id)));
-  const validOrder = order => Array.isArray(order) && order.length === ids.length && new Set(order).size === ids.length && order.every(id => ids.includes(id));
+  const valid = data => data && Number.isSafeInteger(data.revision) && data.visibility && ids.every(id => typeof data.visibility[id] === 'boolean' || ((id === 'worldbook-growth' || (!isShare && id === 'momoyu-ugc')) && !Object.hasOwn(data.visibility, id)));
+  const validOrder = order => Array.isArray(order) && order.length > 0 && order.length <= ids.length && new Set(order).size === order.length && order.every(id => ids.includes(id));
   let configReady = !isShare;
   let initialTracked = false;
   let statusNode;
@@ -34,7 +34,7 @@
     statusNode.hidden = !text;
   }
   function apply(data) {
-    const order = validOrder(data.order) ? data.order : ids;
+    const order = validOrder(data.order) ? [...data.order, ...ids.filter(id => !data.order.includes(id))] : ids;
     if (isRoot) {
       const container = document.querySelector('.projects');
       const elements = order.map(id => cards.get(id)).filter(card => card && card.parentElement === container);
@@ -42,12 +42,12 @@
       if (container && elements.some((card, index) => current[index] !== card)) elements.forEach(card => container.appendChild(card));
     }
     ids.forEach(id => {
-      const hidden = data.visibility[id] === false;
+      const hidden = data.visibility[id] === false || (id === 'worldbook-growth' && !Object.hasOwn(data.visibility, id));
       cards.get(id)?.toggleAttribute('data-redbook-hidden', hidden);
       document.querySelectorAll(`.header-shortcuts a[href^="/work/${id}.html"]`).forEach(link => link.toggleAttribute('data-redbook-hidden', hidden));
     });
     if (isRoot) {
-      const none = ids.every(id => data.visibility[id] === false);
+      const none = ids.every(id => data.visibility[id] === false || (id === 'worldbook-growth' && !Object.hasOwn(data.visibility, id)));
       document.getElementById('work')?.toggleAttribute('data-redbook-hidden', none);
       workLinks.forEach(node => node.toggleAttribute('data-redbook-hidden',none));
     }
@@ -72,6 +72,7 @@
       } catch {}
     });
   }
+  apply({visibility:{'worldbook-growth':false}});
   let cached = false;
   if(isShare) {
     apply({visibility:Object.fromEntries(ids.map(id=>[id,false]))});

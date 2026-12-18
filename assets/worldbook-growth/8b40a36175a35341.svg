@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1229.26" height="1021.81" viewBox="0 0 1229.26 1021.81" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Ellipse 601" filter="url(#filter0_f_0_296)" style="mix-blend-mode:hard-light">
+<path d="M1202.22 497.43C1255.37 772.174 937.837 1000.62 611.704 1000.62C285.571 1000.62 21.1875 775.334 21.1875 497.43C21.1875 219.526 208.966 -150.286 548.788 109.305C747.461 240.743 1129.18 119.859 1202.22 497.43Z" fill="url(#paint0_radial_0_296)" fill-opacity="0.9"/>
+</g>
+<defs>
+<filter id="filter0_f_0_296" x="0" y="-2.6153e-07" width="1229.26" height="1021.81" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="10.5937" result="effect1_foregroundBlur_0_296"/>
+</filter>
+<radialGradient id="paint0_radial_0_296" cx="0" cy="0" r="1" gradientTransform="matrix(482.831 -145.436 274.938 564.345 362.609 371.176)" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="white"/>
+</radialGradient>
+</defs>
+</svg>

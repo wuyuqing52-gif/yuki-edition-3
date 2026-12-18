@@ -1,0 +1,35 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="12.5556" height="12.5556" viewBox="0 0 12.5556 12.5556" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Component 6">
+<rect width="12.5556" height="12.5556" rx="4.18518" fill="url(#paint0_linear_0_642)"/>
+<g id="Polygon 13" filter="url(#filter0_ii_0_642)">
+<path d="M8.95015 5.64181C9.4599 5.97166 9.4599 6.71748 8.95015 7.04732L5.33555 9.38617C4.77862 9.74654 4.04379 9.34678 4.04379 8.68342L4.04379 4.00571C4.04379 3.34235 4.77862 2.94259 5.33555 3.30296L8.95015 5.64181Z" fill="url(#paint1_linear_0_642)" fill-opacity="0.9"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_ii_0_642" x="4.04379" y="2.81853" width="5.28867" height="6.7033" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="-0.348765"/>
+<feGaussianBlur stdDeviation="0.332912"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_0_642"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="0.313889"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.35 0"/>
+<feBlend mode="normal" in2="effect1_innerShadow_0_642" result="effect2_innerShadow_0_642"/>
+</filter>
+<linearGradient id="paint0_linear_0_642" x1="1.14193" y1="1.33941" x2="10.3802" y2="12.1428" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFABBB"/>
+<stop offset="0.418269" stop-color="#FE2C55"/>
+<stop offset="1" stop-color="#FF2852"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_642" x1="4.22004" y1="3.1721" x2="6.86362" y2="9.23501" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0.78"/>
+</linearGradient>
+</defs>
+</svg>
