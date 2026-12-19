@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="25.6377" height="25.6377" viewBox="0 0 25.6377 25.6377" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="tick_circle" clip-path="url(#clip0_0_448)">
+<circle id="Ellipse 3" cx="12.8189" cy="12.8189" r="12.8189" fill="black"/>
+<g id="tick_circle_2">
+<path id="Subtract" d="M18.475 10.7252L12.5164 18.0213C12.2448 18.3765 11.8238 18.5856 11.3768 18.5874C10.9297 18.5892 10.507 18.3836 10.2325 18.0307L6.87352 14.185C6.38454 13.5563 6.49779 12.6502 7.12648 12.1613C7.75517 11.6723 8.66123 11.7855 9.15021 12.4142L11.3612 14.7839L16.1838 8.97321C16.6676 8.34053 17.5727 8.21985 18.2054 8.70367C18.8381 9.18748 18.9588 10.0926 18.475 10.7252Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_448">
+<rect width="25.6377" height="25.6377" fill="white"/>
+</clipPath>
+</defs>
+</svg>

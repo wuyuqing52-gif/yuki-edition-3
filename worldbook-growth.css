@@ -4,8 +4,8 @@
 @font-face {font-family:'Source Han Serif CN';src:url('/assets/worldbook-growth/source-han-serif-heavy.woff2') format('woff2');font-weight:800;font-display:swap;}
 @font-face {font-family:'ZiYuYongLeTi';src:url('/assets/worldbook-growth/ziyu-yongle.woff2') format('woff2');font-weight:400;font-display:swap;}
 @font-face { font-family:'Inter'; src:url('/assets/live-framework/inter-numbers.woff2') format('woff2'); font-weight:100 900; font-display:swap; }
-@font-face { font-family:'Douyin Sans'; src:url('/assets/fonts/douyin-sans-bold-subset-16943fa8fb88.woff2') format("woff2"); font-weight:700; font-display:swap; }
-@font-face { font-family:'DouyinSans'; src:url('/assets/fonts/douyin-sans-bold-subset-16943fa8fb88.woff2') format("woff2"); font-weight:700; font-display:swap; }
+@font-face { font-family:'Douyin Sans'; src:url('/assets/fonts/douyin-sans-bold-subset-0e0808ea58ed.woff2') format("woff2"); font-weight:700; font-display:swap; }
+@font-face { font-family:'DouyinSans'; src:url('/assets/fonts/douyin-sans-bold-subset-0e0808ea58ed.woff2') format("woff2"); font-weight:700; font-display:swap; }
 @font-face { font-family:'Douyin Number ABC'; src:url('/assets/live-framework/douyin-number-bold.woff2') format('woff2'); font-weight:700; font-display:swap; }
 body.worldbook-case { --paper:#f8f9fb; --ink:#22252c; --text:#22252c; --rule:#dfe2e8; --line:#dfe2e8; --panel:#eef1f5; --muted:#626977; --soft:#454c59; --red:#3978ea; --lime:#3978ea; background:var(--paper); color:var(--ink); color-scheme:light; }
 .worldbook-case .case-contents { background:var(--paper); }
@@ -71,3 +71,40 @@ body.has-wb-viewer { overflow:hidden; }
 .wb-canvas .wb-cover-outline {position:absolute;inset:0;border:var(--wb-cover-border) solid #e2e2e2;border-radius:inherit;box-sizing:border-box;z-index:2;pointer-events:none;}
 @keyframes wb-clean-sweep {0% {transform:translateY(0);opacity:0;}2% {opacity:1;}60% {opacity:1;}64% {transform:translateY(261.9048%);opacity:0;}100% {transform:translateY(261.9048%);opacity:0;}}
 @media(prefers-reduced-motion:reduce) {.wb-canvas .wb-cover-sweep {display:none;animation:none;}}
+
+/* User annotation: both task labels use the original long-task blue. */
+.wb-canvas.wb-canvas [data-node-id="1406:9990"],
+.wb-canvas.wb-canvas [data-node-id="1406:9998"] {background-color:#2869ed;}
+
+/* Live extraction progress replaces only the animated preview layer. */
+.wb-canvas.wb-canvas [data-wb-progress-demo] [data-node-id="1399:131387"] {border:0;--wb-cover-border:3.845px;}
+.wb-canvas.wb-canvas [data-wb-progress-complete] {appearance:none;font:inherit;cursor:pointer;box-shadow:none;outline-offset:5px;transition:background-color .18s,color .18s;}
+.wb-canvas.wb-canvas [data-wb-progress-complete]:disabled {cursor:default;background-color:#e6e8ea;}
+.wb-canvas.wb-canvas [data-wb-progress-complete]:disabled p {color:#22272759;}
+.wb-canvas.wb-canvas .is-wb-progress-complete [data-wb-progress-complete] {background-color:#17171f;}
+.wb-canvas.wb-canvas .is-wb-progress-complete [data-wb-progress-complete] p {color:#fff;}
+.wb-canvas .is-wb-progress-complete .wb-cover-sweep {visibility:hidden;}
+.wb-canvas .is-wb-progress-paused .wb-cover-sweep {animation-play-state:paused;}
+@media(prefers-reduced-motion:reduce) {.wb-canvas.wb-canvas [data-wb-progress-complete] {transition:none;}}
+
+/* Keep the new character cover crop and visible native progress text. */
+.wb-canvas.wb-canvas [data-wb-progress-status] {line-height:normal;}
+.wb-canvas.wb-canvas [data-wb-progress-demo] .wb-cover-base {height:243.04%;left:-51.33%;top:-72.71%;width:187.51%;object-fit:fill;}
+
+/* Effective serif text metrics in the updated editor, scoped to this page. */
+.wb-canvas.wb-canvas [data-node-id="1303:5205"] [data-node-id="I1324:11101;57:2206"] {font-size:29.81729507446289px;}
+.wb-canvas.wb-canvas [data-node-id="1303:5205"] [data-node-id="I1324:11101;57:2206"] p {line-height:33.544456481933594px;}
+.wb-canvas.wb-canvas [data-node-id="1303:5205"] [data-node-id="I1324:11103;57:2206"] {font-size:29.81729507446289px;}
+.wb-canvas.wb-canvas [data-node-id="1303:5205"] [data-node-id="I1324:11103;57:2206"] p {line-height:42.24116897583008px;}
+.wb-canvas.wb-canvas [data-node-id="1303:5205"] [data-node-id="I1324:11104;57:1991"] {font-size:24.847745895385742px;}
+.wb-canvas.wb-canvas [data-node-id="1303:5205"] [data-node-id="I1324:11104;57:1991"] p {line-height:36.029232025146484px;}
+.wb-canvas.wb-canvas [data-node-id="1303:5205"] [data-node-id="I1324:11106;57:1991"] {font-size:24.847745895385742px;}
+.wb-canvas.wb-canvas [data-node-id="1303:5205"] [data-node-id="I1324:11106;57:1991"] p {line-height:36.029232025146484px;}
+.wb-canvas.wb-canvas [data-node-id="1303:5205"] [data-node-id="I1324:11107;57:2258"] {font-size:22.362972259521484px;}
+.wb-canvas.wb-canvas [data-node-id="1303:5205"] [data-node-id="I1324:11107;57:2258"] p {line-height:32.30207061767578px;}
+.wb-canvas.wb-canvas [data-node-id="1303:5205"] [data-node-id="I1324:11111;57:2258"] {font-size:24.847745895385742px;}
+.wb-canvas.wb-canvas [data-node-id="1303:5205"] [data-node-id="I1324:11111;57:2258"] p {line-height:36.029232025146484px;}
+.wb-canvas.wb-canvas [data-node-id="1303:5205"] [data-node-id="I1324:11113;73:3778"] {font-size:39.75639343261719px;}
+.wb-canvas.wb-canvas [data-node-id="1303:5205"] [data-node-id="I1324:11113;73:3778"] p {line-height:48.45310592651367px;}
+
+.wb-canvas.wb-canvas [data-node-id="1303:5205"] :is([data-node-id="I1324:11102;57:1983"],[data-node-id="I1324:11105;57:1983"],[data-node-id="I1324:11108;57:1983"]) p {line-height:17px;}

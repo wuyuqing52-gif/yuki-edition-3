@@ -1,0 +1,29 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="194.545" height="8.39374" viewBox="0 0 194.545 8.39374" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 2147239792">
+<g id="Vector 392346461" filter="url(#filter0_f_0_435)">
+<path d="M96.5063 6.1044L193.396 4.36786L96.5063 3.0523L1.14889 4.36786L96.5063 6.1044Z" fill="url(#paint0_linear_0_435)"/>
+</g>
+<path id="Union" d="M41.7335 0.504883C41.7336 1.73747 42.2071 2.92033 43.0509 3.81348H152.238C153.082 2.92032 153.556 1.73748 153.556 0.504883V0H154.321V8.39355H153.556V7.88867C153.556 6.65599 153.082 5.47332 152.238 4.58008H43.0509C42.2072 5.47329 41.7335 6.65609 41.7335 7.88867V8.39355H40.9679V0H41.7335V0.504883Z" fill="url(#paint1_linear_0_435)"/>
+</g>
+<defs>
+<filter id="filter0_f_0_435" x="4.39468e-08" y="1.90341" width="194.545" height="5.34987" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="0.574443" result="effect1_foregroundBlur_0_435"/>
+</filter>
+<linearGradient id="paint0_linear_0_435" x1="1.14889" y1="4.57835" x2="193.396" y2="4.57835" gradientUnits="userSpaceOnUse">
+<stop stop-color="#6694FF" stop-opacity="0"/>
+<stop offset="0.283654" stop-color="#6694FF" stop-opacity="0.5"/>
+<stop offset="0.50528" stop-color="white"/>
+<stop offset="0.75264" stop-color="#6694FF" stop-opacity="0.5"/>
+<stop offset="1" stop-color="#6694FF" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_435" x1="40.9679" y1="4.19678" x2="154.321" y2="4.19678" gradientUnits="userSpaceOnUse">
+<stop stop-color="#4E77FF"/>
+<stop offset="0.223697" stop-color="white"/>
+<stop offset="0.5185" stop-color="white"/>
+<stop offset="0.771188" stop-color="white"/>
+<stop offset="1" stop-color="#4E77FF"/>
+</linearGradient>
+</defs>
+</svg>
