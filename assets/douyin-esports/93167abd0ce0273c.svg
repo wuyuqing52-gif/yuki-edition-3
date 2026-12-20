@@ -1,0 +1,7 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="13.8" height="6.624" viewBox="0 0 13.8 6.624" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Battery">
+<rect id="Border" opacity="0.35" x="0.276" y="0.45982" width="11.592" height="5.704" rx="1.196" stroke-width="0.552" stroke="white"/>
+<path id="Cap" opacity="0.4" d="M12.696 2.208V4.416C13.142 4.229 13.432 3.79397 13.432 3.312C13.432 2.83003 13.142 2.395 12.696 2.208" fill="white"/>
+<rect id="Capacity" x="1.104" y="1.28782" width="9.936" height="4.048" rx="0.736" fill="white"/>
+</g>
+</svg>

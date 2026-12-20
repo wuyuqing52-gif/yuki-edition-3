@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="65" height="65" viewBox="0 0 65 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icon-yishoucang">
+<path id="Outlined" d="M30.2 3.69925C31.2597 1.99485 33.7403 1.99486 34.8001 3.69925L42.8072 16.5777C43.1801 17.1774 43.7724 17.6077 44.458 17.777L59.1804 21.4126C61.1289 21.8938 61.8954 24.253 60.6019 25.7875L50.8282 37.3825C50.3731 37.9224 50.1468 38.6187 50.1976 39.323L51.2894 54.4484C51.4339 56.4502 49.4271 57.9082 47.5679 57.1522L33.5202 51.4399C32.8661 51.1739 32.134 51.1739 31.4798 51.4399L17.4321 57.1522C15.573 57.9082 13.5661 56.4502 13.7106 54.4484L14.8024 39.323C14.8533 38.6187 14.627 37.9224 14.1719 37.3825L4.39815 25.7875C3.10464 24.253 3.87119 21.8938 5.81964 21.4126L20.5421 17.777C21.2277 17.6077 21.82 17.1774 22.1928 16.5777L30.2 3.69925Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_67)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_67" x1="28.1276" y1="-0.754751" x2="36.1269" y2="60.6279" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFFAF6"/>
+<stop offset="0.5" stop-color="#FFD2EB"/>
+<stop offset="1" stop-color="#F4AAE9"/>
+</linearGradient>
+</defs>
+</svg>

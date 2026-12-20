@@ -1,0 +1,20 @@
+<svg width="359" height="84" viewBox="0 0 359 84" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<use xlink:href="#stroke0_1487_13363" fill="url(#paint0_radial_1487_13363)" fill-opacity="0.2"/>
+<mask id="stroke1_1487_13363" fill="white">
+<use xlink:href="#stroke0_1487_13363"/>
+</mask>
+<path d="M359 72C359 78.6274 353.627 84 347 84H12C5.37258 84 0 78.6274 0 72V36H112.879C118.269 36 122.999 32.4057 124.441 27.2119L129.559 8.78809C131.001 3.59432 135.731 0 141.121 0H359V72Z" stroke-width="2" stroke="url(#paint1_radial_1487_13363)" stroke-opacity="0.3" mask="url(#stroke1_1487_13363)"/>
+<defs>
+<radialGradient id="paint0_radial_1487_13363" cx="0" cy="0" r="1" gradientTransform="matrix(250.312 0.807694 -0.1257 58.5688 104.077 30.6923)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#B1B7FF" stop-opacity="0.46"/>
+<stop offset="1" stop-color="#B1B7FF" stop-opacity="0.46"/>
+</radialGradient>
+<radialGradient id="paint1_radial_1487_13363" cx="0" cy="0" r="1" gradientTransform="matrix(228 29.75 -5.14922 30.2138 134.5 12.25)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#DFEAFF" stop-opacity="0.6"/>
+<stop offset="0.494744" stop-color="#477EFF" stop-opacity="0.14"/>
+<stop offset="1" stop-color="#DFEAFF" stop-opacity="0"/>
+</radialGradient>
+<path id="stroke0_1487_13363" d="M359 72C359 78.6274 353.627 84 347 84H12C5.37258 84 0 78.6274 0 72V36H112.879C118.269 36 122.999 32.4057 124.441 27.2119L129.559 8.78809C131.001 3.59432 135.731 0 141.121 0H359V72Z"/>
+</defs>
+</svg>
+

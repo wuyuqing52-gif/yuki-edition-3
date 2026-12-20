@@ -1,0 +1,27 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="33.0464" height="52.9379" viewBox="0 0 33.0464 52.9379" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Rectangle 346243351">
+<use xlink:href="#stroke0_0_748" fill="url(#paint0_linear_0_748)"/>
+<use xlink:href="#stroke0_0_748" fill="url(#paint1_linear_0_748)"/>
+<mask id="stroke1_0_748" fill="white">
+<use xlink:href="#stroke0_0_748"/>
+</mask>
+<path d="M0 0H33.0464V42.9038C33.0464 43.3841 32.7893 43.8277 32.3725 44.0664L17.189 52.761C16.7765 52.9972 16.2691 52.9967 15.8567 52.7605C10.0358 49.4273 6.4936 47.3989 0.674848 44.0669C0.25802 43.8282 0 43.3841 0 42.9038V0Z" stroke-width="0.610317" stroke="url(#paint2_linear_0_748)" mask="url(#stroke1_0_748)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_748" x1="-2.45615" y1="48.2299" x2="45.7368" y2="30.5041" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0031C3" stop-opacity="0.4"/>
+<stop offset="0.509379" stop-color="#4E1FA0" stop-opacity="0.196248"/>
+<stop offset="1" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_748" x1="2.45615" y1="43.1781" x2="43.3133" y2="25.4429" gradientUnits="userSpaceOnUse">
+<stop stop-opacity="0"/>
+<stop offset="0.499288" stop-color="#4E1FA0" stop-opacity="0.249644"/>
+<stop offset="1" stop-color="#FF1D56" stop-opacity="0.5"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_748" x1="37.9587" y1="16.0766" x2="0.191888" y2="40.4149" gradientUnits="userSpaceOnUse">
+<stop stop-color="#990078" stop-opacity="0"/>
+<stop offset="1" stop-color="#3590FF"/>
+</linearGradient>
+<path id="stroke0_0_748" d="M0 0H33.0464V42.9038C33.0464 43.3841 32.7893 43.8277 32.3725 44.0664L17.189 52.761C16.7765 52.9972 16.2691 52.9967 15.8567 52.7605C10.0358 49.4273 6.4936 47.3989 0.674848 44.0669C0.25802 43.8282 0 43.3841 0 42.9038V0Z"/>
+</defs>
+</svg>

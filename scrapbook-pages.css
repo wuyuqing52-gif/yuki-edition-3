@@ -296,3 +296,18 @@ body.scrapbook-inner.e3-card-dark {
     color: #222;
   }
 }
+
+
+/* Compact project contents; retain each case's mobile stacking and PPT artwork. */
+@media (min-width: 1051px) {
+  .scrapbook-inner .detail .case-reading {
+    grid-template-columns: 175px minmax(0, 1fr);
+    column-gap: 24px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  .scrapbook-inner .detail .case-reading {
+    grid-template-columns: 145px minmax(0, 1fr);
+    column-gap: 20px;
+  }
+}

@@ -1,0 +1,39 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16.3744" height="15.3102" viewBox="0 0 16.3744 15.3102" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 16318" filter="url(#filter0_d_0_234)">
+<g id="Vector">
+<g filter="url(#filter1_i_0_234)">
+<path d="M8.98987 4.16792C7.1796 2.48195 4.17387 3.59707 4.17387 6.32143C4.17387 8.97333 6.59977 10.8221 8.0081 11.672C8.6146 12.038 9.35961 12.0259 9.95833 11.6473C11.3646 10.758 13.8059 8.85012 13.8059 6.32143C13.8062 3.59707 11.1272 2.52792 8.98987 4.16792Z" fill="url(#paint0_linear_0_234)"/>
+</g>
+<path d="M4.09379 6.32095C4.09414 3.54756 7.13074 2.39955 8.99418 4.06509C10.0695 3.26512 11.2798 3.12462 12.2315 3.53384C13.2007 3.95061 13.8858 4.93041 13.8858 6.32095C13.8858 7.612 13.2627 8.7399 12.4698 9.652C11.6766 10.5643 10.7075 11.2687 10.001 11.7155C9.37707 12.1099 8.59956 12.1226 7.96684 11.7409C7.2589 11.3137 6.2921 10.6339 5.50199 9.72525C4.7118 8.81646 4.09379 7.67265 4.09379 6.32095Z" stroke="url(#paint1_linear_0_234)" stroke-width="0.160533"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_234" x="8.9407e-08" y="-2.98023e-08" width="16.3744" height="15.3102" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="-0.802667"/>
+<feGaussianBlur stdDeviation="1.60533"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.8625 0 0 0 0 0.3105 0 0 0 0 0 0 0 0 0.5 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_234"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_234" result="shape"/>
+</filter>
+<filter id="filter1_i_0_234" x="4.01333" y="3.21067" width="10.356" height="9.29024" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="0.402907" dy="0.401333"/>
+<feGaussianBlur stdDeviation="1.20872"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 0.96 0 0 0 0 0 0 0 0 1 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_0_234"/>
+</filter>
+<linearGradient id="paint0_linear_0_234" x1="5.05616" y1="6.31125" x2="13.0337" y2="11.1721" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFF599"/>
+<stop offset="1" stop-color="#FF6B00"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_234" x1="13.8059" y1="8.98942" x2="4.17387" y2="6.98275" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFD499" stop-opacity="0.35"/>
+<stop offset="1" stop-color="#FFF9C2" stop-opacity="0.9"/>
+</linearGradient>
+</defs>
+</svg>

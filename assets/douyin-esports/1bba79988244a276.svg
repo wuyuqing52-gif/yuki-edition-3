@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="11.1511" height="11.6158" viewBox="0 0 11.1511 11.6158" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#231;&#129;&#171;&#232;&#139;&#151;">
+<g id="Rectangle 336">
+</g>
+<g id="Group 1406">
+<path id="&#232;&#183;&#175;&#229;&#190;&#132;" d="M7.02736 4.0604C7.64038 3.69592 8.15663 2.63995 8.15663 2.11196C9.45132 3.33978 10.2217 4.84246 10.2217 6.68493C10.2217 9.40823 8.14156 11.6158 5.57535 11.6158C3.00925 11.6158 0.929047 9.40823 0.929047 6.68493C0.929047 3.01535 4.73632 2.80149 4.73632 0C4.8545 0.0302716 4.97074 0.0685094 5.08452 0.114372C6.58468 0.719007 7.59711 2.4683 7.02736 4.0604Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_1128)"/>
+<path id="Subtract" d="M8.15559 2.11183C9.45026 3.33964 10.22 4.84261 10.22 6.68507C10.2199 9.40816 8.14052 11.6155 5.57453 11.6157C4.33524 11.6157 3.21031 11.0995 2.37727 10.2603C4.9423 11.0421 7.68995 9.75245 8.63117 7.26124C9.29232 5.51114 9.04188 3.78439 8.15461 2.11378L8.15559 2.11183Z" fill="url(#paint1_linear_0_1128)"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_1128" x1="5.57535" y1="0" x2="5.57538" y2="19.844" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFF500"/>
+<stop offset="1" stop-color="#FF7121"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_1128" x1="8.47842" y1="-7.2601" x2="6.54218" y2="8.71171" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFA800"/>
+<stop offset="1" stop-color="#FF3C21" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

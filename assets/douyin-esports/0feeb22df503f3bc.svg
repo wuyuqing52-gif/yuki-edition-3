@@ -1,0 +1,69 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="29.8272" height="29.8272" viewBox="0 0 29.8272 29.8272" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Mask group">
+<mask id="mask0_0_326" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="1" y="1" width="27" height="26">
+<g id="Star 7">
+<use xlink:href="#stroke0_0_326" fill="#D9D9D9"/>
+<use xlink:href="#stroke0_0_326" fill="url(#paint0_linear_0_326)"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_326)">
+<g id="Star 9">
+<use xlink:href="#stroke1_0_326" fill="#D9D9D9"/>
+<use xlink:href="#stroke1_0_326" fill="url(#paint1_radial_0_326)"/>
+</g>
+<g id="Ellipse 111743" filter="url(#filter0_f_0_326)">
+<ellipse cx="6.77022" cy="18.528" rx="3.4416" ry="5.08334" transform="rotate(-21.0772 6.77022 18.528)" fill="#FF91D1" fill-opacity="0.5"/>
+</g>
+<path id="Star 8" d="M14.254 2.84617C14.5495 2.34218 15.2781 2.34218 15.5736 2.84617L19.0252 8.7335C19.133 8.91743 19.3127 9.04799 19.5209 9.09371L26.1867 10.5571C26.7574 10.6824 26.9825 11.3753 26.5945 11.812L22.0619 16.914C21.9203 17.0734 21.8517 17.2846 21.8725 17.4968L22.5406 24.2886C22.5978 24.87 22.0084 25.2982 21.4731 25.0642L15.2202 22.33C15.0249 22.2446 14.8027 22.2446 14.6074 22.33L8.35451 25.0642C7.81923 25.2982 7.22979 24.87 7.28698 24.2886L7.95507 17.4968C7.97594 17.2846 7.9073 17.0734 7.7657 16.914L3.23311 11.812C2.8451 11.3753 3.07024 10.6824 3.64087 10.5571L10.3067 9.09371C10.5149 9.04799 10.6946 8.91743 10.8024 8.7335L14.254 2.84617Z" fill="url(#paint2_linear_0_326)"/>
+<g id="Mask group_2">
+<mask id="mask1_0_326" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="-6" y="-3" width="29" height="30">
+<path id="Vector 392346347" d="M6.88341 26.3856L22.2559 4.5888L12.6194 -2.2944L-5.73579 9.1776L6.88341 26.3856Z" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask1_0_326)">
+<path id="Star 9_2" opacity="0.3" d="M14.254 2.84617C14.5495 2.34218 15.2781 2.34218 15.5736 2.84617L19.0252 8.73351C19.133 8.91743 19.3127 9.04799 19.5209 9.09371L26.1867 10.5571C26.7574 10.6824 26.9825 11.3753 26.5945 11.812L22.0619 16.914C21.9203 17.0734 21.8517 17.2846 21.8725 17.4968L22.5406 24.2886C22.5978 24.87 22.0084 25.2982 21.4731 25.0642L15.2202 22.33C15.0249 22.2446 14.8027 22.2446 14.6074 22.33L8.35451 25.0642C7.81923 25.2982 7.22979 24.87 7.28698 24.2886L7.95507 17.4968C7.97594 17.2846 7.9073 17.0734 7.7657 16.914L3.23311 11.812C2.8451 11.3753 3.07024 10.6824 3.64087 10.5571L10.3067 9.09371C10.5149 9.04799 10.6946 8.91743 10.8024 8.73351L14.254 2.84617Z" fill="url(#paint3_linear_0_326)"/>
+</g>
+</g>
+<g id="Mask group_3">
+<mask id="mask2_0_326" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="6" y="4" width="29" height="24">
+<path id="Vector 392346347_2" d="M6.88341 26.3856L22.2559 4.5888L34.4162 17.208L22.2559 27.5328L6.88341 26.3856Z" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask2_0_326)">
+<path id="Star 9_3" opacity="0.3" d="M14.254 2.84617C14.5495 2.34218 15.2781 2.34218 15.5736 2.84617L19.0252 8.73351C19.133 8.91743 19.3127 9.04799 19.5209 9.09371L26.1867 10.5571C26.7574 10.6824 26.9825 11.3753 26.5945 11.812L22.0619 16.914C21.9203 17.0734 21.8517 17.2846 21.8725 17.4968L22.5406 24.2886C22.5978 24.87 22.0084 25.2982 21.4731 25.0642L15.2202 22.33C15.0249 22.2446 14.8027 22.2446 14.6074 22.33L8.35451 25.0642C7.81923 25.2982 7.22979 24.87 7.28698 24.2886L7.95507 17.4968C7.97594 17.2846 7.9073 17.0734 7.7657 16.914L3.23311 11.812C2.8451 11.3753 3.07024 10.6824 3.64087 10.5571L10.3067 9.09371C10.5149 9.04799 10.6946 8.91743 10.8024 8.73351L14.254 2.84617Z" fill="url(#paint4_linear_0_326)"/>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_326" x="-2.66165" y="7.88876" width="18.8637" height="21.2785" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="2.868" result="effect1_foregroundBlur_0_326"/>
+</filter>
+<linearGradient id="paint0_linear_0_326" x1="16.7291" y1="37.0806" x2="35.1233" y2="10.9973" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF005E"/>
+<stop offset="0.347101" stop-color="#FF0A40"/>
+<stop offset="1" stop-color="#FFA547"/>
+</linearGradient>
+<radialGradient id="paint1_radial_0_326" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(19.5026 8.0304) rotate(124.509) scale(22.2746 58.4814)">
+<stop stop-color="#FF47A3"/>
+<stop offset="0.652899" stop-color="#FE2C55"/>
+<stop offset="1" stop-color="#FE2C55"/>
+</radialGradient>
+<linearGradient id="paint2_linear_0_326" x1="21.8146" y1="8.44971" x2="21.8146" y2="1.7208" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.01"/>
+<stop offset="1" stop-color="white" stop-opacity="0.553187"/>
+</linearGradient>
+<linearGradient id="paint3_linear_0_326" x1="19.5026" y1="17.208" x2="27.2781" y2="6.01361" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.01"/>
+<stop offset="0.553187" stop-color="white" stop-opacity="0.553187"/>
+<stop offset="1" stop-color="white" stop-opacity="0.01"/>
+</linearGradient>
+<linearGradient id="paint4_linear_0_326" x1="27.533" y1="9.17761" x2="18.3554" y2="11.472" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="0.553187" stop-color="white" stop-opacity="0.553187"/>
+<stop offset="1" stop-color="white" stop-opacity="0.01"/>
+</linearGradient>
+<path id="stroke0_0_326" d="M13.7592 1.96939C14.2763 1.08741 15.5513 1.0874 16.0684 1.96939L19.4566 7.74866C19.6453 8.07052 19.9598 8.29901 20.3243 8.37901L26.8677 9.81553C27.8663 10.0348 28.2603 11.2474 27.5813 12.0117L23.1319 17.02C22.8841 17.2989 22.764 17.6686 22.8005 18.0399L23.4563 24.707C23.5564 25.7245 22.5249 26.474 21.5881 26.0643L15.45 23.3804C15.1082 23.2309 14.7194 23.2309 14.3776 23.3804L8.23948 26.0643C7.30274 26.474 6.27121 25.7245 6.3713 24.707L7.02712 18.0399C7.06365 17.6686 6.94353 17.2989 6.69573 17.02L2.24634 12.0117C1.56731 11.2474 1.96132 10.0348 2.95992 9.81553L9.50336 8.37901C9.86778 8.29901 10.1823 8.07052 10.371 7.74866L13.7592 1.96939Z"/>
+<path id="stroke1_0_326" d="M13.7592 1.96939C14.2763 1.08741 15.5513 1.0874 16.0684 1.96939L19.4566 7.74866C19.6453 8.07052 19.9598 8.29901 20.3243 8.37901L26.8677 9.81553C27.8663 10.0348 28.2603 11.2474 27.5813 12.0117L23.1319 17.02C22.8841 17.2989 22.764 17.6686 22.8005 18.0399L23.4563 24.707C23.5564 25.7245 22.5249 26.474 21.5881 26.0643L15.45 23.3804C15.1082 23.2309 14.7194 23.2309 14.3776 23.3804L8.23948 26.0643C7.30274 26.474 6.27121 25.7245 6.3713 24.707L7.02712 18.0399C7.06365 17.6686 6.94353 17.2989 6.69573 17.02L2.24634 12.0117C1.56731 11.2474 1.96132 10.0348 2.95992 9.81553L9.50336 8.37901C9.86778 8.29901 10.1823 8.07052 10.371 7.74866L13.7592 1.96939Z"/>
+</defs>
+</svg>

@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="34.5705" height="34.5705" viewBox="0 0 34.5705 34.5705" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#231;&#188;&#150;&#231;&#187;&#132; 5">
+<g id="&#230;&#164;&#173;&#229;&#156;&#134;&#229;&#189;&#162;" opacity="0.4" filter="url(#filter0_f_0_133)">
+<path d="M17.2853 24.3171C21.1689 24.3171 24.3171 21.1689 24.3171 17.2853C24.3171 13.4017 21.1689 10.2534 17.2853 10.2534C13.4017 10.2534 10.2534 13.4017 10.2534 17.2853C10.2534 21.1689 13.4017 24.3171 17.2853 24.3171Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+<g id="&#231;&#188;&#150;&#231;&#187;&#132; 4">
+<path id="&#230;&#152;&#159;&#229;&#189;&#162;" d="M16.8379 17.7324L7.90929 17.2852L16.8379 16.838L17.2851 7.90941L17.7323 16.838L26.661 17.2852L17.7323 17.7324L17.2851 26.6611L16.8379 17.7324Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_radial_0_133)"/>
+<path id="&#230;&#164;&#173;&#229;&#156;&#134;&#229;&#189;&#162;_2" d="M17.2852 18.4575C17.9325 18.4575 18.4572 17.9328 18.4572 17.2855C18.4572 16.6383 17.9325 16.1136 17.2852 16.1136C16.638 16.1136 16.1133 16.6383 16.1133 17.2855C16.1133 17.9328 16.638 18.4575 17.2852 18.4575Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_133" x="0" y="0" width="34.5705" height="34.5705" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="5.12669" result="effect1_foregroundBlur_0_133"/>
+</filter>
+<radialGradient id="paint0_radial_0_133" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(17.2851 17.2852) rotate(160.504) scale(9.85922)">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0.01"/>
+</radialGradient>
+</defs>
+</svg>

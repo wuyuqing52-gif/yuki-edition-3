@@ -1,0 +1,32 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="22.73" height="12.0132" viewBox="0 0 22.73 12.0132" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Path 31">
+<path id="Mask" d="M3.60073 12.0132H19.4946L22.73 2.37833C22.73 2.37833 17.0475 0 11.365 0C5.68249 0 0 2.37833 0 2.37833L3.60073 12.0132Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_329)"/>
+<mask id="mask0_0_329" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="23" height="13">
+<path id="Mask_2" d="M3.60073 12.0132H19.4946L22.73 2.37833C22.73 2.37833 17.0475 0 11.365 0C5.68249 0 0 2.37833 0 2.37833L3.60073 12.0132Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</mask>
+<g mask="url(#mask0_0_329)">
+<g id="Path 31_2" filter="url(#filter0_f_0_329)">
+<path d="M22.73 2.22915L19.2043 13.3776" stroke-width="1.54671" stroke="#BB002F"/>
+</g>
+<g id="Path 32" filter="url(#filter1_f_0_329)">
+<path d="M0.116687 2.22899L3.52835 13.5589" stroke-width="1.54671" stroke="#FF82B8"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_329" x="14.7881" y="-1.68289" width="12.3581" height="18.9725" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="1.83943" result="effect1_foregroundBlur_0_329"/>
+</filter>
+<filter id="filter1_f_0_329" x="-3.77713" y="-1.14729" width="11.1993" height="18.0825" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="1.57665" result="effect1_foregroundBlur_0_329"/>
+</filter>
+<linearGradient id="paint0_linear_0_329" x1="18.4014" y1="12.9762" x2="3.92378" y2="6.71947" gradientUnits="userSpaceOnUse">
+<stop stop-color="#ED0540"/>
+<stop offset="1" stop-color="#FE3985"/>
+</linearGradient>
+</defs>
+</svg>

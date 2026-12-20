@@ -1,0 +1,36 @@
+@font-face{font-family:'Douyin Sans';src:url('/assets/fonts/douyin-sans-bold-subset-a8a1288e70cf.woff2') format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:'Douyin Number ABC';src:url('/assets/douyin-esports/douyin-number-extrabold.woff2') format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'Douyin Number ABC';src:url('/assets/live-framework/douyin-number-bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Inter';src:url('/assets/live-framework/inter-numbers.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url('/assets/fonts/instrument-serif.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+.scrapbook-inner.esports-case{--paper:#0d0b13;--ink:#f3effb;--text:#f3effb;--rule:#302a3d;--line:#302a3d;--muted:#aaa2bb;--soft:#c5bdd4;--panel:#17131f;--panel2:#211a2d;--red:#c1a1ff;--lime:#c1a1ff;background:var(--paper);color:var(--ink);color-scheme:dark}
+.esports-case .case-tags li,.esports-case .header-shortcuts a,.esports-case .main-nav a[aria-current],.esports-case .main-nav a:hover{color:#24212b}
+.esports-case .main-nav a:not([data-active]):not(:hover) .icon{filter:brightness(0) invert(1)}
+.esports-case .main-nav a:not([data-active]):not(:hover) .icon[src$="/about.png"]{filter:grayscale(1) invert(1);mix-blend-mode:screen}
+.ec-article{min-width:0}.ec-chapter{scroll-margin-top:calc(var(--nav-height) + 24px)}
+.ec-figure{position:relative;aspect-ratio:16/9;width:100%;margin:0;overflow:hidden;border-radius:0;background:transparent}
+.ec-canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;font-family:'PingFang SC',sans-serif;font-size:16px;line-height:normal;color:#fff;isolation:isolate}
+.ec-canvas,.ec-canvas *,.ec-canvas *::before,.ec-canvas *::after{box-sizing:border-box;border-width:0;border-style:solid}
+.ec-canvas :is(div,p,span,ol,li):where(:not([data-esports],[data-esports] *)){margin:0;padding:0}.ec-canvas :is(p,span,ol,li):where(:not([data-esports] *)){font:inherit;color:inherit}.ec-canvas ol{list-style:none}.ec-canvas img{display:block;max-width:none;height:auto}.ec-canvas a{color:inherit;text-decoration:none}
+.ec-rating-slot{position:absolute;left:96px;top:298px;width:826px;height:400.345px}
+.ec-rating-slot [data-esports=rating]{width:826px}
+.esports-case [data-esports="rating"] .es-score b{font-family:"Douyin Number ABC",sans-serif;font-size:6.6852300242cqw;font-weight:800;font-style:normal;line-height:normal;color:transparent;background-image:linear-gradient(205.7119696637859deg, rgb(255, 71, 163) 23.345%, rgb(254, 44, 85) 48.977%, rgb(254, 44, 85) 73.269%), url("data:image/svg+xml;utf8,<svg viewBox='0 0 91 82' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(7.7618 3.9633 -3.5194 7.1884 13.382 20.5)'><stop stop-color='rgba(255,113,165,1)' offset='0'/><stop stop-color='rgba(255,79,125,1)' offset='0.25007'/><stop stop-color='rgba(254,44,85,1)' offset='0.50013'/></radialGradient></defs></svg>");-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ec-page-tools{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0 27px;color:var(--muted);font:12px/1.5 'PingFang SC',sans-serif}
+.ec-page-tools>div{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ec-page-tools button,.ec-viewer button,.ec-demo-viewer button{padding:6px 10px;border:1px solid #4a3e60;border-radius:5px;background:#211a2d;color:#e4d7f6;font:500 12px/1.5 'PingFang SC',sans-serif;cursor:pointer;white-space:nowrap}
+.ec-page-tools button:hover,.ec-viewer button:hover,.ec-demo-viewer button:hover{background:#342644}.ec-viewer button:disabled{opacity:.35;cursor:default}
+.ec-viewer{position:fixed;inset:0;width:96vw;max-width:96vw;height:94dvh;max-height:94dvh;padding:0;border:1px solid #4d435b;border-radius:10px;background:#121019;color:#f0edf7;overflow:hidden}
+.ec-viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}.ec-viewer::backdrop,.ec-demo-viewer::backdrop{background:#100c19df}
+.ec-viewer-toolbar,.ec-viewer-controls{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:12px}
+.ec-viewer-toolbar>span{margin-right:auto;font:13px/1.5 'PingFang SC',sans-serif}.ec-viewer-controls{justify-content:center;font:12px/1.5 sans-serif}
+.ec-viewer-stage{overflow:auto;display:flex;align-items:center;justify-content:center;min-height:0}.ec-viewer-page{position:relative;aspect-ratio:16/9;flex:none}
+.ec-viewer.is-enlarged .ec-viewer-stage{display:block}.ec-viewer.is-enlarged .ec-viewer-page{width:1920px!important;height:1080px!important}.ec-viewer.is-enlarged .ec-canvas{transform:none!important}
+.ec-demo-viewer{position:fixed;inset:0;width:min(94vw,960px);max-width:94vw;max-height:94dvh;padding:0;border:1px solid #4d435b;border-radius:10px;background:#121019;color:#f0edf7;overflow:hidden}
+.ec-demo-viewer[open]{display:flex;flex-direction:column}.ec-demo-scroll{overflow:auto;min-height:0;padding:12px}.ec-demo-stage{width:100%;margin:auto}.ec-demo-stage:has([data-esports=rating]){max-width:826px}
+body.has-ec-viewer{overflow:hidden}
+@media(max-width:720px){.ec-page-tools{align-items:flex-start;padding-bottom:22px;gap:8px;font-size:10px}.ec-page-tools>span{max-width:35%}.ec-page-tools>div{gap:5px}.ec-page-tools button{font-size:10px;padding:4px 7px}.ec-viewer-toolbar,.ec-viewer-controls{padding:8px}.ec-viewer-toolbar>span{font-size:11px}.ec-viewer button{font-size:11px;padding:5px 8px}.ec-demo-stage:has(.es-sequence){min-width:640px}.ec-demo-scroll{padding:8px}.ec-demo-viewer{height:90dvh;max-height:90dvh}.ec-demo-viewer:has([data-esports=rating]){height:auto}}
+@media(prefers-reduced-motion:reduce){.esports-case{scroll-behavior:auto}}
+/* Original shared perspective and phone pose from the Figma canvas. */
+.ec-canvas [data-node-id="1517:59697"]{perspective:12026.3154296875px}
+.ec-canvas [data-figma-slot="1517:59698"]{transform:translateZ(0) rotateX(21.587000702027474deg) rotateY(21.960000747696455deg) rotateZ(-14.979999915975938deg);transform-origin:50% 50%}
+.ec-canvas .ec-goal-connector{position:absolute;left:-3.5px;top:-3.5px;width:82px;height:9px}

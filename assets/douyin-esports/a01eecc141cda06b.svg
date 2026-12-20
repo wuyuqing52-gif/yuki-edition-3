@@ -1,0 +1,32 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="19.2812" height="6.39432" viewBox="0 0 19.2812 6.39432" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Path 29">
+<path id="Mask" d="M3.0133 6.39432H16.4956L19.2812 2.38837C19.2812 2.38837 16.8208 0.574716 15.2192 0.0554366C13.6097 -0.466403 19.2153 2.86771 9.64058 2.86771C0.0658676 2.86771 5.67147 -0.466403 4.06198 0.0554366C2.46039 0.574716 0 2.38837 0 2.38837L3.0133 6.39432Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_100)"/>
+<mask id="mask0_0_100" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="20" height="7">
+<path id="Mask_2" d="M3.0133 6.39432H16.4956L19.2812 2.38837C19.2812 2.38837 16.8208 0.574716 15.2192 0.0554366C13.6097 -0.466403 19.2153 2.86771 9.64058 2.86771C0.0658676 2.86771 5.67147 -0.466403 4.06198 0.0554366C2.46039 0.574716 0 2.38837 0 2.38837L3.0133 6.39432Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</mask>
+<g mask="url(#mask0_0_100)">
+<g id="Path 29_2" filter="url(#filter0_f_0_100)">
+<path d="M19.2818 2.30228L16.2536 7.21292" stroke-width="0.779327" stroke="#BB002F"/>
+</g>
+<g id="Path 30" filter="url(#filter1_f_0_100)">
+<path d="M0.131492 2.30176L2.96669 7.21239" stroke-width="0.779327" stroke="#FF82B8"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_100" x="14.0683" y="0.244129" width="7.3988" height="9.02695" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="0.926813" result="effect1_foregroundBlur_0_100"/>
+</filter>
+<filter id="filter1_f_0_100" x="-1.79479" y="0.518101" width="6.68775" height="8.47795" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="0.794411" result="effect1_foregroundBlur_0_100"/>
+</filter>
+<linearGradient id="paint0_linear_0_100" x1="18.1809" y1="7.41875" x2="0.453556" y2="1.39493" gradientUnits="userSpaceOnUse">
+<stop stop-color="#ED0540"/>
+<stop offset="1" stop-color="#FE3985"/>
+</linearGradient>
+</defs>
+</svg>

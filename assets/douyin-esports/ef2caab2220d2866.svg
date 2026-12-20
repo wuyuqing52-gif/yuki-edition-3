@@ -1,0 +1,32 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="29.8116" height="9.8866" viewBox="0 0 29.8116 9.8866" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Path 29">
+<path id="Mask" d="M4.65903 9.8866L25.5048 9.8866L29.8116 3.69279C29.8116 3.69279 26.0075 0.888598 23.5312 0.0857133C21.0427 -0.72113 29.7098 4.43392 14.9058 4.43392C0.101841 4.43392 8.76897 -0.72113 6.28045 0.0857133C3.80414 0.888598 0 3.69279 0 3.69279L4.65903 9.8866Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_4)"/>
+<mask id="mask0_0_4" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="30" height="10">
+<path id="Mask_2" d="M4.65903 9.8866L25.5048 9.8866L29.8116 3.69279C29.8116 3.69279 26.0075 0.888598 23.5312 0.0857133C21.0427 -0.72113 29.7098 4.43392 14.9058 4.43392C0.101841 4.43392 8.76897 -0.72113 6.28045 0.0857133C3.80414 0.888598 0 3.69279 0 3.69279L4.65903 9.8866Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</mask>
+<g mask="url(#mask0_0_4)">
+<g id="Path 29_2" filter="url(#filter0_f_0_4)">
+<path d="M29.8109 3.55744L25.1288 11.15" stroke-width="1.20496" stroke="#BB002F"/>
+</g>
+<g id="Path 30" filter="url(#filter1_f_0_4)">
+<path d="M0.19987 3.55698L4.58352 11.1496" stroke-width="1.20496" stroke="#FF82B8"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_4" x="21.75" y="0.375216" width="11.4397" height="13.957" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="1.433" result="effect1_foregroundBlur_0_4"/>
+</filter>
+<filter id="filter1_f_0_4" x="-2.77845" y="0.799177" width="10.3403" height="13.1082" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="1.22828" result="effect1_foregroundBlur_0_4"/>
+</filter>
+<linearGradient id="paint0_linear_0_4" x1="28.1105" y1="11.4705" x2="0.701268" y2="2.15678" gradientUnits="userSpaceOnUse">
+<stop stop-color="#ED0540"/>
+<stop offset="1" stop-color="#FE3985"/>
+</linearGradient>
+</defs>
+</svg>

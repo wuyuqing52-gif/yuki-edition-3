@@ -1,0 +1,119 @@
+{
+  "fileKey": "5hqzfNx5spzMjv0Il5p1GH",
+  "deck": "1425:24476",
+  "board": "1468:59441",
+  "designSize": [
+    1920,
+    1080
+  ],
+  "assetBase": "./assets/",
+  "components": [
+    {
+      "key": "teams",
+      "frameId": "1426:26679",
+      "layerId": "1450:66260",
+      "layerName": "Web / teams / 组建战队",
+      "x": 678,
+      "y": 487,
+      "width": 547,
+      "height": 460,
+      "sourceNodes": [
+        "1404:112103",
+        "1404:133194",
+        "1404:130872"
+      ],
+      "files": [
+        "teams0.png",
+        "teams1.png",
+        "teams2.png"
+      ],
+      "mode": "interactive-form"
+    },
+    {
+      "key": "schedule",
+      "frameId": "1426:26679",
+      "layerId": "1450:67994",
+      "layerName": "Web / schedule / 安排赛程",
+      "x": 1265,
+      "y": 487,
+      "width": 547,
+      "height": 460,
+      "sourceNodes": [
+        "1404:108528",
+        "1404:140850",
+        "1404:142425"
+      ],
+      "files": [
+        "schedule0.png",
+        "schedule2.png"
+      ],
+      "mode": "interactive-form"
+    },
+    {
+      "key": "rating",
+      "frameId": "1442:47523",
+      "layerId": "1466:63041",
+      "layerName": "Web / rating / 四星依次点亮与写评展开 · GIF",
+      "x": 96,
+      "y": 298,
+      "width": 826,
+      "height": 400,
+      "sourceNodes": [
+        "1404:105358",
+        "1404:105369",
+        "1404:105360",
+        "1404:103555"
+      ],
+      "files": [
+        "card0.png",
+        "empty.svg",
+        "lit.svg",
+        "rate-closed.svg",
+        "rate-open.svg",
+        "rate-bubble.svg"
+      ],
+      "mode": "interactive-rating",
+      "previewLayerId": "1478:59604"
+    },
+    {
+      "key": "duel",
+      "frameId": "1427:37396",
+      "layerId": "1451:77500",
+      "layerName": "Web / duel / 一对一比分",
+      "x": 96,
+      "y": 394,
+      "width": 680,
+      "height": 572,
+      "sourceNodes": [
+        "1404:145445",
+        "1404:149187",
+        "1404:147331"
+      ],
+      "files": [
+        "duel0.png"
+      ],
+      "mode": "interactive-form"
+    },
+    {
+      "key": "group",
+      "frameId": "1427:37396",
+      "layerId": "1451:77505",
+      "layerName": "Web / group / 多战队晋级",
+      "x": 960,
+      "y": 394,
+      "width": 680,
+      "height": 572,
+      "sourceNodes": [
+        "1417:72945",
+        "1417:74837",
+        "1417:76839",
+        "1417:71052"
+      ],
+      "files": [
+        "group0.png",
+        "group2.png"
+      ],
+      "mode": "interactive-form"
+    }
+  ]
+}

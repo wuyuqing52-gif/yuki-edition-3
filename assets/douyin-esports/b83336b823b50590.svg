@@ -1,0 +1,30 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="9.9007" height="8.63165" viewBox="0 0 9.9007 8.63165" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Union" opacity="0.9" filter="url(#filter0_d_0_147)">
+<use xlink:href="#stroke0_0_147" fill="url(#paint0_linear_0_147)"/>
+<mask id="stroke1_0_147" maskUnits="userSpaceOnUse" x="-0.111125" y="-0.111178" width="10" height="9" fill="black">
+<rect fill="white" x="-0.111125" y="-0.111178" width="10" height="9"/>
+<use xlink:href="#stroke0_0_147"/>
+</mask>
+<path d="M0.888875 3.17385C0.888875 1.06408 3.4237 0.200523 4.95035 1.50615C6.477 0.200523 9.01183 1.06412 9.01183 3.17389C9.01183 6.06745 4.95035 7.72632 4.95035 7.72632C4.95035 7.72632 0.888875 6.06741 0.888875 3.17385Z" stroke-width="0.41025" stroke="url(#paint1_linear_0_147)" mask="url(#stroke1_0_147)"/>
+</g>
+<defs>
+<filter id="filter0_d_0_147" x="1.49012e-08" y="0" width="9.9007" height="8.63165" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="0.341875"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.833333 0 0 0 0 0.35 0 0 0 0 0 0 0 0 0.3 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_147"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_147" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_0_147" x1="2.2427" y1="1.82121" x2="6.41302" y2="5.73288" gradientUnits="userSpaceOnUse">
+<stop offset="0.240509" stop-color="#FFF0BC"/>
+<stop offset="0.86745" stop-color="#FFBA68"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_147" x1="7.90415" y1="1.2307" x2="3.89989" y2="6.99683" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFEAB4"/>
+<stop offset="1" stop-color="#FFD797"/>
+</linearGradient>
+<path id="stroke0_0_147" d="M4.95035 1.50615C3.4237 0.200523 0.888875 1.06408 0.888875 3.17385C0.888875 6.06741 4.95035 7.72632 4.95035 7.72632C4.95035 7.72632 9.01183 6.06745 9.01183 3.17389C9.01183 1.06412 6.477 0.200523 4.95035 1.50615Z" fill-rule="evenodd" clip-rule="evenodd"/>
+</defs>
+</svg>

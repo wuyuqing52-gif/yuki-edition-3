@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const base = 'https://redbook-admin.yuki3316950442.chatgpt.site';
-  const ids = ['dual-screen','ai-game','ai-review','spring-gala','momoyu-ugc','worldbook-growth'];
+  const ids = ['dual-screen', 'ai-game', 'ai-review', 'spring-gala', 'momoyu-ugc', 'worldbook-growth', 'douyin-esports'];
   const isRoot = location.pathname === '/' || location.pathname === '/index.html';
   const onRedbook = isRoot || location.pathname === '/resume.html' || /^\/work\/[a-z-]+\.html$/.test(location.pathname);
   if (!onRedbook || window.top !== window.self) return;
@@ -18,8 +18,7 @@
   document.head.append(style);
   const key = 'redbook-visibility-github-v1';
   let provider = '';
-  const core = ['dual-screen','ai-game','ai-review','spring-gala','momoyu-ugc'];
-  const valid = data => data && Number.isSafeInteger(data.revision) && data.revision>0 && data.visibility && !Array.isArray(data.visibility) && core.every(id => typeof data.visibility[id] === 'boolean') && ids.every(id => typeof data.visibility[id] === 'boolean' || !Object.hasOwn(data.visibility,id));
+  const valid = data => data && Number.isSafeInteger(data.revision) && data.visibility && ids.every(id => typeof data.visibility[id] === 'boolean' || ((id === 'douyin-esports' || id === 'worldbook-growth' || (!isShare && id === 'momoyu-ugc')) && !Object.hasOwn(data.visibility, id)));
   const validOrder = order => Array.isArray(order) && order.length > 0 && order.length <= ids.length && new Set(order).size === order.length && order.every(id => ids.includes(id));
   let configReady = !isShare;
   let initialTracked = false;
@@ -35,7 +34,7 @@
     statusNode.textContent = text;
     statusNode.hidden = !text;
   }
-  const isHidden = (data, id) => data.visibility[id] !== true;
+  const isHidden = (data, id) => data.visibility[id] === false || ((id === 'worldbook-growth' || (isShare && id === 'douyin-esports')) && !Object.hasOwn(data.visibility, id));
   function apply(data) {
     const order = validOrder(data.order) ? [...data.order, ...ids.filter(id => !data.order.includes(id))] : ids;
     if (isRoot) {
@@ -75,6 +74,7 @@
       } catch {}
     });
   }
+  apply({visibility:{'worldbook-growth':false}});
   let cached = false;
   if(isShare) {
     apply({visibility:Object.fromEntries(ids.map(id=>[id,false]))});
@@ -121,7 +121,7 @@
       trackInitial();
     } catch {
       // A share never falls back to main-site settings, including after revocation or network failure.
-      if(isShare) unavailable(missing ? (isRoot?'此分享链接暂不可用，请联系分享者获取新链接。':'此分享方案暂不可用，当前项目内容仍可阅读。') : (isRoot?'展示方案暂时无法同步，请稍后刷新。':'展示方案暂时同步失败，不影响当前项目阅读。'));
+      if(isShare) unavailable(missing?'此分享链接暂不可用，请联系分享者获取新链接。':'分享内容暂时无法载入，请稍后刷新。');
     } finally {clearTimeout(timer);document.documentElement.classList.remove('redbook-visibility-pending');pending = false;}
   }
   function enabled() {

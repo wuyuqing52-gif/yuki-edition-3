@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="29.12" height="29.8133" viewBox="0 0 29.12 29.8133" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="_Key">
+<g id="_Key Container" filter="url(#filter0_d_0_2057)">
+<rect width="29.12" height="29.12" rx="3.18933" fill="#ADB3BC"/>
+</g>
+<g id="Union">
+<path d="M14.1086 12.9374C13.9056 12.7344 13.9056 12.4051 14.1086 12.202C14.3117 11.999 14.641 11.999 14.844 12.202L16.56 13.918L18.2759 12.202C18.4789 11.999 18.8082 11.999 19.0113 12.202C19.2143 12.4051 19.2143 12.7344 19.0113 12.9374L17.2953 14.6533L19.0113 16.3693C19.2143 16.5723 19.2143 16.9016 19.0113 17.1046C18.8082 17.3077 18.4789 17.3077 18.2759 17.1046L16.56 15.3887L14.844 17.1046C14.641 17.3077 14.3117 17.3077 14.1087 17.1046C13.9056 16.9015 13.9056 16.5723 14.1087 16.3692L15.8246 14.6534L14.1086 12.9374Z" fill="black"/>
+<path d="M11.9641 9.36921L6.68 14.6533L11.9641 19.9375C12.3542 20.3275 12.8833 20.5467 13.4349 20.5467H20.5467C21.6954 20.5467 22.6267 19.6154 22.6267 18.4667V10.84C22.6267 9.69124 21.6954 8.76 20.5467 8.76H13.4349C12.8833 8.76 12.3542 8.97916 11.9641 9.36921ZM20.5467 19.6453H13.4349C13.1223 19.6453 12.8225 19.5211 12.6014 19.3001L7.95469 14.6533L12.6014 10.0066C12.8225 9.78553 13.1223 9.66133 13.4349 9.66133H20.5467C21.1976 9.66133 21.7253 10.189 21.7253 10.84V18.4667C21.7253 19.1176 21.1976 19.6453 20.5467 19.6453Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_2057" x="0" y="0" width="29.12" height="29.8133" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="0.693333"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_2057"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_2057" result="shape"/>
+</filter>
+</defs>
+</svg>

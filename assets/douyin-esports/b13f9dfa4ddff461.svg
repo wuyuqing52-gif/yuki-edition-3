@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="19.36" height="19.36" viewBox="0 0 19.36 19.36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 2134594422">
+<path id="Star 10" d="M9.24085 1.29487C9.58083 0.714969 10.4192 0.71497 10.7592 1.29488L12.9461 5.02518C13.0702 5.23681 13.277 5.38704 13.5166 5.43964L17.7401 6.36686C18.3967 6.511 18.6558 7.30831 18.2093 7.81085L15.3374 11.0435C15.1745 11.2269 15.0955 11.47 15.1195 11.7141L15.5428 16.0175C15.6086 16.6865 14.9304 17.1792 14.3145 16.9099L10.3526 15.1775C10.1278 15.0792 9.87221 15.0792 9.64744 15.1775L5.68551 16.9099C5.0696 17.1792 4.39137 16.6865 4.45718 16.0175L4.88049 11.7141C4.90451 11.47 4.82553 11.2269 4.6626 11.0435L1.79068 7.81085C1.34422 7.30831 1.60328 6.511 2.25986 6.36686L6.48341 5.43964C6.72302 5.38704 6.92979 5.23681 7.05387 5.02518L9.24085 1.29487Z" fill="url(#paint0_radial_0_938)" fill-opacity="0.65"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_938" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(14.84 16.72) rotate(-121.218) scale(16.9785)">
+<stop stop-color="#8A93A8" stop-opacity="0.8"/>
+<stop offset="0.633363" stop-color="#697896" stop-opacity="0.8"/>
+<stop offset="1" stop-color="#444D6F" stop-opacity="0.8"/>
+</radialGradient>
+</defs>
+</svg>

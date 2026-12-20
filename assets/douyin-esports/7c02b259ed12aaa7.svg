@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="47.4963" height="68.5654" viewBox="0 0 47.4963 68.5654" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="stroke0_0_255" fill="white">
+<path d="M0 0H47.4963V23.7482L44.1896 27.2212V56.7992C44.1896 57.0149 44.0741 57.214 43.8869 57.3211L24.6437 68.3274C24.0888 68.6448 23.4075 68.6448 22.8527 68.3274L3.60943 57.3211C3.42222 57.214 3.30671 57.0149 3.30671 56.7992V27.2212L0 23.7482V0Z"/>
+</mask>
+<path id="Rectangle 346243352" d="M0 0H47.4963V23.7482L44.1896 27.2212V56.7992C44.1896 57.0149 44.0741 57.214 43.8869 57.3211L24.6437 68.3274C24.0888 68.6448 23.4075 68.6448 22.8527 68.3274L3.60943 57.3211C3.42222 57.214 3.30671 57.0149 3.30671 56.7992V27.2212L0 23.7482V0Z" stroke-width="0.601219" stroke="url(#paint0_linear_0_255)" mask="url(#stroke0_0_255)"/>
+<defs>
+<linearGradient id="paint0_linear_0_255" x1="52.9073" y1="36.3738" x2="9.31889" y2="57.1159" gradientUnits="userSpaceOnUse">
+<stop stop-color="#BF3249"/>
+<stop offset="1" stop-color="#3A65A7"/>
+</linearGradient>
+</defs>
+</svg>

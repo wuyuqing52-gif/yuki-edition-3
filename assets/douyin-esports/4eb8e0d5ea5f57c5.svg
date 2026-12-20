@@ -1,0 +1,32 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="29.7936" height="9.88071" viewBox="0 0 29.7936 9.88071" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Path 29">
+<path id="Mask" d="M4.65637 9.88056L25.4894 9.88056L29.7936 3.69053C29.7936 3.69053 25.9918 0.888055 23.517 0.0856611C21.03 -0.72069 29.6918 4.43121 14.8969 4.43121C0.10197 4.43121 8.7638 -0.72069 6.2768 0.0856611C3.80201 0.888055 0.000190386 3.69053 0.000190386 3.69053L4.65637 9.88056Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_968)"/>
+<mask id="mask0_0_968" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="30" height="10">
+<path id="Mask_2" d="M4.65637 9.88056L25.4894 9.88056L29.7936 3.69053C29.7936 3.69053 25.9918 0.888055 23.517 0.0856611C21.03 -0.72069 29.6918 4.43121 14.8969 4.43121C0.10197 4.43121 8.7638 -0.72069 6.2768 0.0856611C3.80201 0.888055 0.000190386 3.69053 0.000190386 3.69053L4.65637 9.88056Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</mask>
+<g mask="url(#mask0_0_968)">
+<g id="Path 29_2" filter="url(#filter0_f_0_968)">
+<path d="M29.7938 3.5555L25.1146 11.1435" stroke-width="1.20422" stroke="#BB002F"/>
+</g>
+<g id="Path 30" filter="url(#filter1_f_0_968)">
+<path d="M0.20097 3.5557L4.58194 11.1437" stroke-width="1.20422" stroke="#FF82B8"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_968" x="21.7378" y="0.375225" width="11.4327" height="13.9485" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="1.43212" result="effect1_foregroundBlur_0_968"/>
+</filter>
+<filter id="filter1_f_0_968" x="-2.77553" y="0.799581" width="10.334" height="13.1002" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="1.22753" result="effect1_foregroundBlur_0_968"/>
+</filter>
+<linearGradient id="paint0_linear_0_968" x1="28.0935" y1="11.4635" x2="0.70103" y2="2.15546" gradientUnits="userSpaceOnUse">
+<stop stop-color="#ED0540"/>
+<stop offset="1" stop-color="#FE3985"/>
+</linearGradient>
+</defs>
+</svg>
