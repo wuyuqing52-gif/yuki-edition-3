@@ -33,7 +33,7 @@ svg[data-ds-heading-font] { overflow:visible; }
 .ds-chapter-nav a { color:#a897a3; font-size:12px; padding-block:19px; border-bottom:1px solid transparent; margin-bottom:-1px; white-space:nowrap; }
 .ds-chapter-nav a[aria-current] { color:var(--ds-pink); border-bottom-color:var(--ds-pink); }
 .ds-chapter-nav a:hover { color:white; }
-.ds-native-section { position:relative; margin-top:84px; scroll-margin-top:calc(var(--nav-height) + 88px); }
+.ds-native-section { position:relative; margin-top:124px; scroll-margin-top:calc(var(--nav-height) + 88px); }
 /* Invisible positioning probes remain available to the local reading sequences. */
 .ds-web .ds-native-section .ds-section-label { position:absolute; top:0; left:0; width:0; height:0; overflow:hidden; margin:0; padding:0; font-size:0; pointer-events:none; }
 /* Preserve the live reading trigger geometry while keeping labels invisible. */
@@ -91,12 +91,12 @@ svg[data-ds-heading-font] { overflow:visible; }
 .ds-ring.is-dragging .ds-ring-card { transition:none; }
 .ds-ring.is-autoplay .ds-ring-card { transition:none; }
 /* One original hand-held phone carries both beats: no slide-to-slide object reset. */
-.ds-scroll-story { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:4%; margin-top:84px; }
+.ds-scroll-story { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:4%; margin-top:124px; }
 .ds-story-reading { padding-left:10%; }
 .ds-scroll-story .ds-native-section { width:100%; margin:0; }
 .ds-story-beat { min-height:78vh; display:flex; flex-direction:column; justify-content:center; padding-block:55px; }
 .ds-story-beat .ds-section-label { padding-left:0; margin-bottom:30px; }
-.ds-scroll-story .ds-story-beat + .ds-story-beat { margin-top:20px; }
+.ds-scroll-story .ds-story-beat + .ds-story-beat { margin-top:60px; }
 .ds-story-aside { position:relative; }
 .ds-story-fixed { position:sticky; top:calc(var(--nav-height) + 82px); width:100%; max-width:min(100%,calc((100vh - var(--nav-height) - 145px) * 1.008)); margin-inline:auto; }
 .ds-story-visual .ds-story-game { position:absolute; left:1.9177px; top:129.1779px; width:351.1725px; height:465.9973px; background:#050507; display:grid; place-items:center; opacity:0; transition:opacity .65s; }
@@ -111,12 +111,12 @@ svg[data-ds-heading-font] { overflow:visible; }
 .ds-web .ds-native-root { overflow:visible!important; border-radius:0!important; }
 .ds-native-root > .live-tech-surface[width="1920"][height="1080"] { mask-image:linear-gradient(to right,transparent,black 12%,black 88%,transparent),linear-gradient(to bottom,transparent,black 28%,black 72%,transparent); mask-composite:intersect; }
 .ds-native-9 .live-native-background { mask-image:linear-gradient(to right,transparent,black 12%,black 88%,transparent),linear-gradient(to bottom,transparent,black 25%,black 75%,transparent); mask-composite:intersect; }
-.ds-layout-story { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:4%; margin-top:84px; }
+.ds-layout-story { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:4%; margin-top:124px; }
 .ds-layout-reading { padding-left:10%; }
 .ds-layout-story .ds-native-section { width:100%; margin:0; }
 .ds-layout-beat { min-height:78vh; display:flex; flex-direction:column; justify-content:center; padding-block:55px; }
 .ds-layout-beat .ds-section-label { padding-left:0; margin-bottom:30px; }
-.ds-layout-story .ds-layout-beat + .ds-layout-beat { margin-top:20px; }
+.ds-layout-story .ds-layout-beat + .ds-layout-beat { margin-top:60px; }
 .ds-layout-aside { position:relative; }
 .ds-layout-fixed { position:sticky; top:calc(var(--nav-height) + 82px); width:100%; max-width:min(100%,calc((100vh - var(--nav-height) - 145px) * 1.237)); margin-inline:auto; }
 .ds-layout-preview { position:relative; aspect-ratio:1150 / 930; }
@@ -124,7 +124,7 @@ svg[data-ds-heading-font] { overflow:visible; }
 .ds-layout-scene { opacity:0; pointer-events:none; transition:opacity .6s; }
 .ds-layout-scene.is-active { opacity:1; pointer-events:auto; }
 /* Similar technical boards move together; vertical page scrolling stays native. */
-.ds-tech-scroll { position:relative; margin-top:84px; }
+.ds-tech-scroll { position:relative; margin-top:124px; }
 .ds-tech-fixed { position:sticky; top:calc(var(--nav-height) + 78px); margin-inline:auto; }
 .ds-tech-viewport { overflow:hidden; }
 .ds-tech-track { display:flex; width:200%; will-change:transform; }
@@ -139,7 +139,7 @@ svg[data-ds-heading-font] { overflow:visible; }
 #ds-editor .live-demo-cursor { width:calc(40px / var(--ds-scale)); height:calc(40px / var(--ds-scale)); }
 #ds-editor img { pointer-events:none; }
 #ds-editor [data-node-id="779:26448"] { pointer-events:none; }
-.ds-editor-scroll { position:relative; margin-top:84px; }
+.ds-editor-scroll { position:relative; margin-top:124px; }
 .ds-editor-fixed { position:sticky; top:calc(var(--nav-height) + 78px); margin-inline:auto; }
 .ds-editor-fixed > #ds-editor { width:100%; margin:0; }
 #ds-editor .ds-demo-hover { filter:brightness(1.35); box-shadow:0 0 0 2px #ffa5d188; }
@@ -168,7 +168,7 @@ svg[data-ds-heading-font] { overflow:visible; }
   .ds-chapter-nav > div { width:100%; padding-inline:20px; justify-content:flex-start; gap:25px; overflow-x:auto; scrollbar-width:none; }
   .ds-chapter-nav a { font-size:11px; padding-block:16px; }
   .ds-chapter-nav > div { min-height:52px; }
-  .ds-native-section { margin-top:68px; }
+  .ds-native-section { margin-top:108px; }
   .ds-section-label { padding-left:0; font-size:11px; margin-bottom:22px; }
   .ds-overview-canvas { aspect-ratio:auto; }
   .ds-overview-stage { position:relative; width:100%; height:auto; transform:none; }
