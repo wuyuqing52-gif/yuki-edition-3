@@ -5,6 +5,7 @@ export const PROJECTS = [
   {id: 'spring-gala', title: '抖音游戏新春会', category: '活动设计', cover: '/assets/edition3/spring-main.webp'},
   {id: 'momoyu-ugc', title: '摸摸鱼 UGC 视频专项', category: '体验增长', cover: '/assets/momoyu-ugc/slide-03-960.webp'},
   {id: 'worldbook-growth', title: '世界书增长专项', category: 'B端平台', cover: '/assets/worldbook-growth/cover.webp'},
+  {id: 'douyin-esports', title: '抖音游戏赛事', category: '赛事设计', cover: '/assets/douyin-esports/cover.png'},
 ] as const;
 export type ProjectId = typeof PROJECTS[number]['id'];
 export type Visibility = Record<ProjectId, boolean>;
@@ -18,7 +19,7 @@ export function normalizeOrder(value: unknown): ProjectId[] {
   if (!Array.isArray(value) || value.some(id => typeof id !== 'string') || new Set(value).size !== value.length) throw new Error('Invalid stored order');
   return [...value.filter((id): id is ProjectId => DEFAULT_ORDER.includes(id)), ...DEFAULT_ORDER.filter(id => !value.includes(id))];
 }
-export const DEFAULT_VISIBILITY = Object.fromEntries(PROJECTS.map(p => [p.id, true])) as Visibility;
+export const DEFAULT_VISIBILITY = Object.fromEntries(PROJECTS.map(p => [p.id, p.id !== 'worldbook-growth'])) as Visibility;
 export function validVisibility(value: unknown): value is Visibility {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
   const keys = Object.keys(value);
