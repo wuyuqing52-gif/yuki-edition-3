@@ -4,8 +4,8 @@
 @font-face {font-family:'Source Han Serif CN';src:url('/assets/worldbook-growth/source-han-serif-heavy.woff2') format('woff2');font-weight:800;font-display:swap;}
 @font-face {font-family:'ZiYuYongLeTi';src:url('/assets/worldbook-growth/ziyu-yongle.woff2') format('woff2');font-weight:400;font-display:swap;}
 @font-face { font-family:'Inter'; src:url('/assets/live-framework/inter-numbers.woff2') format('woff2'); font-weight:100 900; font-display:swap; }
-@font-face { font-family:'Douyin Sans'; src:url('/assets/fonts/douyin-sans-bold-subset-a8a1288e70cf.woff2') format("woff2"); font-weight:700; font-display:swap; }
-@font-face { font-family:'DouyinSans'; src:url('/assets/fonts/douyin-sans-bold-subset-a8a1288e70cf.woff2') format("woff2"); font-weight:700; font-display:swap; }
+@font-face { font-family:'Douyin Sans'; src:url('/assets/fonts/douyin-sans-bold-subset-e1fd107418a6.woff2') format("woff2"); font-weight:700; font-display:swap; }
+@font-face { font-family:'DouyinSans'; src:url('/assets/fonts/douyin-sans-bold-subset-e1fd107418a6.woff2') format("woff2"); font-weight:700; font-display:swap; }
 @font-face { font-family:'Douyin Number ABC'; src:url('/assets/live-framework/douyin-number-bold.woff2') format('woff2'); font-weight:700; font-display:swap; }
 body.worldbook-case { --paper:#f8f9fb; --ink:#22252c; --text:#22252c; --rule:#dfe2e8; --line:#dfe2e8; --panel:#eef1f5; --muted:#626977; --soft:#454c59; --red:#3978ea; --lime:#3978ea; background:var(--paper); color:var(--ink); color-scheme:light; }
 .worldbook-case .case-contents { background:var(--paper); }
