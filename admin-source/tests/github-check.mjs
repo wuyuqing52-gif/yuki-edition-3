@@ -69,3 +69,17 @@ assert.equal(savedNew.status,200);assert.equal(repo.default.visibility['douyin-e
 assert.equal(repo.profiles[0].token,oldProfile.token);assert.equal(repo.profiles[0].visibility['douyin-esports'],false);
 api.disconnect();
 console.log('PASS legacy main/profile expansion, new project toggle and sorting, unchanged tokens/revisions, and no automatic configuration writes');
+
+// Model native fetch and extension wrappers that reject a non-Window receiver.
+async function receiverFetch(...args){assert.equal(this.fetch,receiverFetch,'fetch must retain global receiver');return fetcher(...args);}
+const receiverClients=await moduleAt('../src/github-client.ts',{'../lib/config':configLib},{fetch:receiverFetch});
+const nativeClient=new receiverClients.GitHubClient();
+await nativeClient.connect('local-test-only');
+assert.equal(nativeClient.connected,true);
+await nativeClient.read();
+let file=await nativeClient.read();
+await nativeClient.write(file,{...file.config,revision:file.config.revision+1});
+nativeClient.disconnect();
+const failedClients=await moduleAt('../src/github-client.ts',{'../lib/config':configLib},{fetch:function(){throw new TypeError('Failed to fetch');}});
+await assert.rejects(()=>new failedClients.GitHubClient().connect('local-test-only'),/尚未修改仓库/);
+console.log('PASS default transport preserves native/extension fetch receiver for connection, read and write; failed GET never claims saved state');

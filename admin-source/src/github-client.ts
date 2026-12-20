@@ -6,14 +6,15 @@ export function encode(value:string){const bytes=new TextEncoder().encode(value)
 export function decode(value:string){return new TextDecoder().decode(Uint8Array.from(atob(value.replace(/\s/g,'')),c=>c.charCodeAt(0)));}
 export class GitHubClient{
  #token='';
- constructor(private transport:typeof fetch=fetch){}
+ // Keep Window as receiver: native fetch and browser extension wrappers require it.
+ constructor(private transport:typeof fetch=(...args)=>globalThis.fetch(...args)){}
  get connected(){return !!this.#token;}
  disconnect(){this.#token='';}
  async #request(method:string,body?:unknown,token=this.#token){
   if(!token)throw new ClientError('请先连接 GitHub。凭据只保存在本页内存中。',401);
   let response:Response;
   try{response=await this.transport(endpoint+(method==='GET'?`?ref=${BRANCH}`:''),{method,cache:'no-store',redirect:'error',headers:{Accept:'application/vnd.github+json',Authorization:`Bearer ${token}`,'X-GitHub-Api-Version':'2022-11-28',...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});}
-  catch{throw new ClientError('GitHub 请求失败。保存结果可能未知，请重新读取仓库确认。',502);}
+  catch{throw new ClientError(method==='GET'?'GitHub 连接请求未完成，尚未修改仓库。请检查网络或浏览器扩展后重试。':'GitHub 保存请求未完成，结果可能未知，请重新读取仓库确认。',502);}
   if(!response.ok){
    if(response.status===401)throw new ClientError('GitHub 凭据无效或已过期，请重新连接。',401);
    if(response.status===409||response.status===422)throw new ClientError('仓库已被其他页面更新，请重新载入后重试。',409);
