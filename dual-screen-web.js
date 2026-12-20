@@ -28,6 +28,60 @@
   const revealObservers = new Set();
   const motionDisposers = new Set();
   let alignmentFrame=0;
+  let headingFrame=0;
+  function alignHeadings(){
+    headingFrame=0;
+    // Use the dominant original 52px title at the full article scale, including
+    // titles reparented into half-width story units. Scale glyphs, not positioning nodes.
+    const size=compact.matches?25:Math.max(26,root.querySelector('.ds-project-mast').getBoundingClientRect().width/1920*52);
+    root.style.setProperty('--ds-heading-pixels',`${size}px`);
+    const center=node=>{const panel=node.closest('.ds-tech-track .ds-native-section');const r=(panel||root.querySelector('.ds-project-mast')).getBoundingClientRect();return r.left+r.width/2;};
+    const centerNode=(node,target,scale)=>{const r=target.getBoundingClientRect();node.style.translate=`${(center(node)-r.left-r.width/2)/scale}px ${Number(node.dataset.dsOffsetY||0)/scale}px`;};
+    root.querySelectorAll('[data-ds-heading-font]').forEach(node=>{
+      if(compact.matches&&node.closest('.ds-mobile-diagram'))return;
+      node.style.translate='none';
+      const svg=node instanceof SVGElement;
+      const image=node.tagName==='IMG';
+      if(image){node.style.width=node.getAttribute('width')+'px';node.style.height=node.getAttribute('height')+'px';}
+      const width=svg?Number(node.getAttribute('width')):node.offsetWidth;
+      const scale=node.getBoundingClientRect().width/width;
+      if(!scale||!Number.isFinite(scale))return;
+      const ratio=size/(Number(node.dataset.dsHeadingFont)*scale);
+      node.dataset.dsHeadingScale=ratio;
+      if(image){
+        node.style.width=Number(node.getAttribute('width'))*ratio+'px';
+        node.style.height=Number(node.getAttribute('height'))*ratio+'px';
+        if(!compact.matches&&node.hasAttribute('data-ds-center-title'))centerNode(node,node,scale);
+        return;
+      }
+      let glyphs=node.querySelector(':scope > [data-ds-title-glyphs]');
+      if(!glyphs){
+        glyphs=svg?document.createElementNS('http://www.w3.org/2000/svg','g'):document.createElement('span');
+        glyphs.dataset.dsTitleGlyphs='';
+        if(!svg)glyphs.className='ds-title-glyphs';
+        glyphs.append(...node.childNodes);node.append(glyphs);
+      }
+      if(svg)glyphs.setAttribute('transform',`scale(${ratio})`);
+      else {
+        glyphs.style.transformOrigin=getComputedStyle(node).textAlign==='center'?'center top':'left top';
+        glyphs.style.transform=`scale(${ratio})`;
+      }
+      if(!compact.matches&&node.hasAttribute('data-ds-align-column')){
+        glyphs.style.transformOrigin='left top';glyphs.style.textAlign='left';
+        glyphs.style.width='max-content';glyphs.style.whiteSpace='pre';
+      }
+      if(!compact.matches&&node.hasAttribute('data-ds-center-title')){
+        if(!svg){glyphs.style.width=root.querySelector('.ds-project-mast').clientWidth*.90/(scale*ratio)+'px';glyphs.style.textAlign='center';glyphs.style.transformOrigin='left top';}
+        centerNode(node,glyphs,scale);
+      }
+    });
+    if(!compact.matches)root.querySelectorAll('[data-ds-center-copy]').forEach(node=>{
+      node.style.translate='none';node.style.textAlign='center';
+      const scale=node.getBoundingClientRect().width/node.offsetWidth;
+      if(scale)centerNode(node,node,scale);
+    });
+  }
+  function scheduleHeadings(){if(!headingFrame)headingFrame=requestAnimationFrame(alignHeadings);}
   const observer = new ResizeObserver(entries => {
     entries.forEach(({target,contentRect}) => {
       if (target.matches('.ds-ring')) rings.get(target)?.();
@@ -40,6 +94,7 @@
     if(layoutDeck&&!alignmentFrame)alignmentFrame=requestAnimationFrame(alignLayout);
     if(techDeck&&!techFrame)techFrame=requestAnimationFrame(alignTech);
     if(editorScene&&!editorFrame)editorFrame=requestAnimationFrame(editorScene.align);
+    scheduleHeadings();
   });
   // Once a slide is triggered, its playback owns the transition to a full endpoint.
   function slidePlayback({stable,frames,duration,render,settle}){
@@ -1132,6 +1187,7 @@
     root.querySelectorAll('.live-framework-canvas,.ds-overview-canvas').forEach(canvas=>observer.observe(canvas));
     units.forEach(node=>observer.observe(node));
     reduceMedia();
+    scheduleHeadings();
     requestAnimationFrame(()=>{if(techDeck)alignTech();if(editorScene)editorScene.align();update();});
   }
   compact.addEventListener('change',layout);layout();
@@ -1154,5 +1210,5 @@
     updateTech();if(editorScene)editorScene.update();
   }
   addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update);}},{passive:true});update();
-  addEventListener('resize',()=>{if(techDeck&&!techFrame)techFrame=requestAnimationFrame(alignTech);if(editorScene&&!editorFrame)editorFrame=requestAnimationFrame(editorScene.align);if(!scheduled){scheduled=true;requestAnimationFrame(update);}},{passive:true});
+  addEventListener('resize',()=>{scheduleHeadings();if(techDeck&&!techFrame)techFrame=requestAnimationFrame(alignTech);if(editorScene&&!editorFrame)editorFrame=requestAnimationFrame(editorScene.align);if(!scheduled){scheduled=true;requestAnimationFrame(update);}},{passive:true});
 })();

@@ -15,7 +15,13 @@ body.scrapbook-inner.e3-card-dark.dual-screen-web-case {
 .ds-web { position:relative; isolation:isolate; overflow-x:clip; }
 .ds-web a { text-decoration:none; }
 .ds-container { width:min(1728px,calc(100% - 2 * var(--gutter))); margin-inline:auto; }
-.ds-atmosphere { position:absolute; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(ellipse 1300px 800px at 0% 100px,#74324b26,transparent 76%),radial-gradient(ellipse 1100px 800px at 100% 1900px,#63213d18,transparent 80%),radial-gradient(ellipse 1200px 1000px at 0% 4100px,#6e203b1c,transparent 80%); }
+.ds-atmosphere { position:absolute; inset:0; z-index:-1; pointer-events:none; background:
+  radial-gradient(ellipse 1100px 900px at 92% 2%,#8b48612d,transparent 78%),
+  radial-gradient(ellipse 1300px 1600px at -8% 29%,#65345132,transparent 80%),
+  radial-gradient(ellipse 1400px 1600px at 105% 57%,#4c345331,transparent 80%),
+  radial-gradient(ellipse 1200px 1500px at 2% 89%,#74394e2d,transparent 80%); }
+.ds-web [data-ds-heading-font] > .ds-title-glyphs { display:block; transform-origin:left top; }
+svg[data-ds-heading-font] { overflow:visible; }
 .ds-project-mast { padding-block:30px 40px; }
 .ds-topline { display:flex; justify-content:space-between; align-items:center; font-size:12px; }
 .ds-topline a { color:#b3a4af; }
@@ -28,7 +34,10 @@ body.scrapbook-inner.e3-card-dark.dual-screen-web-case {
 .ds-chapter-nav a[aria-current] { color:var(--ds-pink); border-bottom-color:var(--ds-pink); }
 .ds-chapter-nav a:hover { color:white; }
 .ds-native-section { position:relative; margin-top:84px; scroll-margin-top:calc(var(--nav-height) + 88px); }
-.ds-section-label { margin:0 0 24px; padding-left:5%; color:#b99aaa; font-size:12px; line-height:18px; letter-spacing:.05em; }
+/* Invisible positioning probes remain available to the local reading sequences. */
+.ds-web .ds-native-section .ds-section-label { position:absolute; top:0; left:0; width:0; height:0; overflow:hidden; margin:0; padding:0; font-size:0; pointer-events:none; }
+/* Preserve the live reading trigger geometry while keeping labels invisible. */
+.ds-web :is(.ds-story-beat,.ds-layout-beat) .ds-section-label { position:static; flex:none; width:0; height:18px; margin:0 0 30px; visibility:hidden; }
 .ds-web .card-story-figure { margin:0; border:0; border-radius:0; overflow:visible; }
 .ds-web .live-framework-canvas { min-width:0; aspect-ratio:var(--ds-ratio); overflow:visible; background:transparent; --ds-scale:calc(100cqw / 1920px); }
 .ds-web .live-framework-stage { height:calc(var(--ds-end) * 1px); transform:scale(var(--ds-scale)) translateY(calc(var(--ds-start) * -1px)); }
@@ -39,8 +48,9 @@ body.scrapbook-inner.e3-card-dark.dual-screen-web-case {
 .ds-native-5 [data-node-id="1154:49647"] { z-index:-1; pointer-events:none; mask-image:linear-gradient(to bottom,black,black 28%,transparent 58%); }
 .ds-overview-canvas { position:relative; aspect-ratio:1920 / 975; container-type:inline-size; --ds-scale:calc(100cqw / 1920px); }
 .ds-overview-stage { position:absolute; width:1920px; height:975px; transform:scale(var(--ds-scale)); transform-origin:top left; }
-.ds-overview-stage h2 { position:absolute; left:96px; top:20px; margin:0; font:700 40px/56px var(--title-font); color:#fffafd; }
-.ds-overview-description { position:absolute; left:96px; top:97px; margin:0; font:500 28px/44px var(--body-font); color:#d9cbd5; }
+.ds-overview-stage h2 { position:absolute; left:96px; top:20px; width:1728px; text-align:center; margin:0; font:700 52px/72.8px var(--title-font); color:#fffafd; }
+.ds-overview-description { position:absolute; left:96px; top:97px; width:1728px; text-align:center; margin:0; font:500 28px/44px var(--body-font); color:#d9cbd5; }
+.ds-overview-stage > :is(h2,.ds-overview-description) { translate:0 calc(-20px / var(--ds-scale)); }
 .ds-overview-cards { position:absolute; left:0; top:178px; width:1920px; height:770px; }
 .ds-overview-card { position:absolute; left:var(--card-left); top:0; width:467px; height:770px; }
 .ds-overview-surface { position:absolute; inset:0; width:100%; height:100%; overflow:visible; mask-image:linear-gradient(to bottom,black 0%,black 70%,transparent 99%); }
@@ -150,6 +160,7 @@ body.scrapbook-inner.e3-card-dark.dual-screen-web-case {
 .ds-native-8 [data-name="瞬间 / 实录"]:hover,.ds-native-8 [data-name="瞬间 / 实录"]:focus-within { filter:brightness(1.12) drop-shadow(0 8px 20px #ffa5d118); }
 /* Only small screens reflow: all original type, media and details remain grouped. */
 @media(max-width:760px) {
+  .ds-atmosphere { background-size:100% 100%; }
   .dual-screen-web-case .header-inner { width:100%; padding-inline:12px; }
   .ds-project-mast { padding-block:25px 28px; }
   .ds-topline { font-size:10px; }
@@ -161,8 +172,10 @@ body.scrapbook-inner.e3-card-dark.dual-screen-web-case {
   .ds-section-label { padding-left:0; font-size:11px; margin-bottom:22px; }
   .ds-overview-canvas { aspect-ratio:auto; }
   .ds-overview-stage { position:relative; width:100%; height:auto; transform:none; }
-  .ds-overview-stage h2 { position:static; font-size:25px; line-height:1.5; }
-  .ds-overview-description { position:static; margin-top:14px; font-size:14px; line-height:1.8; }
+  .ds-overview-stage h2 { position:static; width:100%; font-size:25px; line-height:1.5; }
+  .ds-overview-description { position:static; width:100%; margin-top:14px; font-size:14px; line-height:1.8; }
+  .ds-overview-stage > :is(h2,.ds-overview-description) { translate:0 -20px; }
+  :is(#live-framework-origin,#ds-scenarios,#ds-exploration,#ds-mechanism-merged,#ds-mechanism-split,#ds-pivot,#ds-interface,#ds-metrics,#ds-survey,#ds-goals,#ds-strategy,#ds-solution,#ds-feedback) :is(.ds-mobile-title,.ds-mobile-description) { text-align:center; }
   .ds-overview-cards { position:relative; top:auto; width:100%; height:auto; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 12px; margin-top:30px; }
   .ds-overview-card { position:relative; left:auto; width:100%; height:auto; }
   .ds-overview-card-content { padding:39px 13px 24px; }
