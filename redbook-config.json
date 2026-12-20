@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "provider": "github",
+  "revision": 1,
+  "updatedAt": "2026-12-20T02:52:07.013Z",
+  "default": {
+    "revision": 7,
+    "visibility": {
+      "dual-screen": true,
+      "ai-game": true,
+      "ai-review": true,
+      "spring-gala": true,
+      "momoyu-ugc": true,
+      "worldbook-growth": false
+    },
+    "order": [
+      "dual-screen",
+      "ai-game",
+      "ai-review",
+      "spring-gala",
+      "momoyu-ugc",
+      "worldbook-growth"
+    ],
+    "updatedAt": "2026-12-18T09:15:04.991Z"
+  },
+  "profiles": [
+    {
+      "revision": 2,
+      "visibility": {
+        "dual-screen": true,
+        "ai-game": true,
+        "ai-review": true,
+        "spring-gala": true,
+        "momoyu-ugc": true,
+        "worldbook-growth": true
+      },
+      "order": [
+        "dual-screen",
+        "worldbook-growth",
+        "ai-review",
+        "ai-game",
+        "spring-gala",
+        "momoyu-ugc"
+      ],
+      "updatedAt": "2026-12-18T11:11:18.247Z",
+      "id": "c3d1fa06-e20e-4978-b126-5397486e4503",
+      "token": "cb9b4627eef14e00883651a35948c12b",
+      "enabled": true,
+      "createdAt": "2026-12-18T11:10:33.820Z"
+    }
+  ]
+}
