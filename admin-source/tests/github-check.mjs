@@ -90,10 +90,12 @@ assert.equal(device.rememberedToken(localStore),'local-test-only');
 assert.ok(!String(await api.exportBackup()).includes('local-test-only'));
 api.disconnect();assert.ok(!storage.has(device.DEVICE_KEY));
 const mem=new Map(),store={getItem:k=>mem.get(k)||null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)};
-device.rememberToken('test-only',store,1000);assert.equal(device.rememberedToken(store,1001),'test-only');assert.equal(device.rememberedToken(store,1000+30*86400000),null);assert.equal(mem.size,0);
+device.rememberToken('test-only',store);assert.equal(device.rememberedToken(store),'test-only');assert.deepEqual(JSON.parse(mem.get(device.DEVICE_KEY)),{version:2,token:'test-only'});
+mem.set(device.DEVICE_KEY,JSON.stringify({version:1,token:'test-only',expiresAt:1}));assert.equal(device.rememberedToken(store),'test-only');
+mem.set(device.DEVICE_KEY,JSON.stringify({version:99,token:'test-only'}));assert.equal(device.rememberedToken(store),null);assert.equal(mem.size,0);
 device.rememberToken('test-only',store);device.forgetToken(store);assert.equal(mem.size,0);
 const broken={getItem:()=>{throw Error();},setItem:()=>{throw Error();},removeItem:()=>{throw Error();}};assert.equal(device.rememberedToken(broken),null);
-console.log('PASS optional device persistence, 30-day expiry, default non-persistence, forget/disconnect and backup excludes credentials');
+console.log('PASS optional device persistence, no local expiry, legacy remembered-device compatibility, default non-persistence, forget/disconnect and backup excludes credentials');
 async function restored(modeValue){const saved=new Map(),local={getItem:k=>saved.get(k)||null,setItem:(k,v)=>saved.set(k,v),removeItem:k=>saved.delete(k)};const d=await moduleAt('../src/device-credential.ts',{}, {localStorage:local});d.rememberToken('local-test-only',local);const a=await moduleAt('../src/github-api.ts',{'../lib/projects':projects,'../lib/profile-types':types,'../lib/config':configLib,'./github-client':clients,'./device-credential':d},{fetch:fetcher,crypto:{randomUUID},localStorage:local});mode=modeValue;const ok=await a.restoreDevice();mode='';return {ok,a,saved};}
 let restoredResult=await restored('');assert.equal(restoredResult.ok,true);assert.equal(restoredResult.a.statusSnapshot().connected,true);assert.ok(restoredResult.saved.size);
 restoredResult=await restored('badAuth');assert.equal(restoredResult.ok,false);assert.equal(restoredResult.saved.size,0);
