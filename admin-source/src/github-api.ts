@@ -2,6 +2,7 @@ import {PROJECTS,type Settings} from '../lib/projects';
 import {validProfileId,validProfileName,type DisplayProfile} from '../lib/profile-types';
 import {CONFIG_PATH,validateConfig,cleanConfig,validSettings,type SiteConfig,type PublicProfile} from '../lib/config';
 import {ClientError,GitHubClient} from './github-client';
+import {rememberedToken,rememberToken,forgetToken} from './device-credential';
 const client=new GitHubClient();
 type Status={connected:boolean;phase:'idle'|'syncing'|'synced'|'uncertain';revision:number;commit:string;message:string};
 let status:Status={connected:false,phase:'idle',revision:0,commit:'',message:'尚未连接 GitHub，可查看当前已发布配置。'};
@@ -16,8 +17,10 @@ function display(p:PublicProfile,index=0):DisplayProfile{return {...p,name:label
 export async function published(){const r=await fetch('/'+CONFIG_PATH+'?check='+Date.now(),{cache:'no-store',credentials:'omit'});if(!r.ok)throw new ClientError('暂时无法读取主站配置。');return validateConfig(await r.json());}
 export async function checkSync(){try{const live=await published();if(!status.revision){last=live;update({revision:live.revision,phase:'synced',message:'已读取主站当前发布配置。连接 GitHub 后可保存修改。'});}else if(live.revision>=status.revision)update({phase:'synced',message:'最新配置已在主站同步。'});else update({phase:'syncing',message:'已提交到 GitHub，等待 Pages 自动同步。通常约 1–3 分钟，也可能更久。'});}catch{update({message:'暂时无法确认主站同步状态，可稍后重试。'});}}
 async function read(){const config=client.connected?(await client.read()).config:await published();last=config;if(client.connected&&config.revision>status.revision){update({revision:config.revision,phase:'syncing'});void checkSync();}else if(!client.connected&&!status.revision)update({revision:config.revision,phase:'synced',message:'已读取主站当前发布配置。连接 GitHub 后可保存修改。'});return config;}
-export async function connect(token:string){const file=await client.connect(token);last=file.config;update({connected:true,revision:file.config.revision,phase:'syncing',message:'已连接 GitHub。凭据仅存在本页内存中，刷新后需重新连接。'});void checkSync();}
-export function disconnect(){client.disconnect();update({connected:false,message:'已断开 GitHub，管理凭据已从本页内存清除。'});}
+export async function connect(token:string,remember=false){const file=await client.connect(token);last=file.config;let message='已连接 GitHub。本次凭据仅在页面内存中，刷新后需重新连接。';try{if(remember){rememberToken(token);message='已连接 GitHub，并在此浏览器记住 30 天。可随时忘记此设备。';}else forgetToken();}catch{message='已连接 GitHub，但本机存储不可用，未能记住设备；刷新后需重新连接。';}update({connected:true,revision:file.config.revision,phase:'syncing',message});void checkSync();}
+export function disconnect(){client.disconnect();try{forgetToken();}catch{}update({connected:false,message:'已断开 GitHub，并清除本页和此设备保存的凭据。'});}
+let restoreAttempt:Promise<boolean>|null=null;
+export function restoreDevice():Promise<boolean>{if(restoreAttempt)return restoreAttempt;return restoreAttempt=(async()=>{const token=rememberedToken();if(!token)return false;update({message:'正在使用此设备保存的凭据连接 GitHub…'});try{const file=await client.connect(token);last=file.config;update({connected:true,revision:file.config.revision,phase:'syncing',message:'已自动连接 GitHub。凭据仅保存在当前浏览器，可随时忘记此设备。'});void checkSync();return true;}catch(e){if(e instanceof ClientError&&e.status===401){try{forgetToken();}catch{}update({message:'设备凭据已失效并清除，请重新连接 GitHub。'});}else update({message:'自动连接暂未成功，请检查网络或点击连接重试。设备凭据未更改。'});return false;}})();}
 async function change(mutate:(config:SiteConfig)=>void){
  if(busy)throw new ClientError('另一个保存正在进行，请稍后重试。',409);
  busy=true;

@@ -6,7 +6,7 @@ GitHub Pages 静态后台；访客只读取 `yuki52.com/redbook-config.json`，�
 
 入口 `https://yuki52.com/admin/`。未连接时是只读模式，不能保存。点击「连接 GitHub」，使用 GitHub 的 fine-grained personal access token：只选 `wuyuqing52-gif/yuki-edition-3` 仓库，Repository permissions 只需 `Contents: Read and write`。不要授权全部仓库，不要把凭据发到聊天或写进源码。
 
-管理凭据只存在当前页面的内存中，只发送到固定的 `https://api.github.com/repos/wuyuqing52-gif/yuki-edition-3/contents/redbook-config.json`，不存 Cookie/localStorage/sessionStorage。刷新或关闭页面后重新连接，结束后可撤销 token。网页和接口都不能替代 GitHub 权限检查；公开访问后台不意味着有保存权限。GitHub API 在部分网络仍可能受限，访客读取同域配置不受这个管理接口依赖影响。
+默认管理凭据只存在当前页面的内存中。可选「记住此设备」会在当前浏览器 localStorage 保存 30 天，刷新自动连接；未勾选时不保存。凭据只发送到固定的 `https://api.github.com/repos/wuyuqing52-gif/yuki-edition-3/contents/redbook-config.json`，不存 Cookie/sessionStorage；本机记住使用 localStorage，不是加密保险箱，同源脚本、扩展或能访问浏览器的人可能读取。不要在共享电脑使用。可通过「断开并忘记此设备」清除，401 失效也自动清除；网络失败不清除。GitHub Token 原有效期仍生效。可在 GitHub 撤销 token。网页和接口都不能替代 GitHub 权限检查；公开访问后台不意味着有保存权限。GitHub API 在部分网络仍可能受限，访客读取同域配置不受这个管理接口依赖影响。
 
 保存以文件 SHA 做乐观锁，只更新一个配置文件；原 Git 树中的项目内容、媒体和其他版本不修改。GitHub Pages 自动发布通常约 1–3 分钟，排队/缓存/失败时可更久。同步面板只有实际读取主站新版本后才显示完成；新的分享链接等待同步完成后再复制。
 

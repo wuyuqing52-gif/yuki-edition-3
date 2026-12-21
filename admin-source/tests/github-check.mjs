@@ -19,7 +19,8 @@ const fetcher=async(url,options={})=>{calls.push({url,options});if(String(url).s
  return Response.json({commit:{sha:sha()}});
  }assert.ok(String(url).startsWith('/redbook-config.json?'));assert.equal(options.headers,undefined,'Public requests never receive credentials');return Response.json(live);};
 const clients=await moduleAt('../src/github-client.ts',{'../lib/config':configLib},{fetch:fetcher});
-const storage=new Map();const api=await moduleAt('../src/github-api.ts',{'../lib/projects':projects,'../lib/profile-types':types,'../lib/config':configLib,'./github-client':clients},{fetch:fetcher,crypto:{randomUUID},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)}});
+const storage=new Map();const localStore={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
+const device=await moduleAt('../src/device-credential.ts',{}, {localStorage:localStore});const api=await moduleAt('../src/github-api.ts',{'../lib/projects':projects,'../lib/profile-types':types,'../lib/config':configLib,'./github-client':clients,'./device-credential':device},{fetch:fetcher,crypto:{randomUUID},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)}});
 const put=(path,body)=>api.adminFetch(path,{method:'PUT',body:JSON.stringify(body)});const post=body=>api.adminFetch('/api/admin/profiles',{method:'POST',body:JSON.stringify(body)});
 assert.deepEqual(await (await api.adminFetch('/api/admin/settings')).json(),settings);
 assert.equal((await put('/api/admin/settings',settings)).status,401);
@@ -83,3 +84,17 @@ nativeClient.disconnect();
 const failedClients=await moduleAt('../src/github-client.ts',{'../lib/config':configLib},{fetch:function(){throw new TypeError('Failed to fetch');}});
 await assert.rejects(()=>new failedClients.GitHubClient().connect('local-test-only'),/尚未修改仓库/);
 console.log('PASS default transport preserves native/extension fetch receiver for connection, read and write; failed GET never claims saved state');
+
+await api.connect('local-test-only',true);assert.ok(storage.has(device.DEVICE_KEY));
+assert.equal(device.rememberedToken(localStore),'local-test-only');
+assert.ok(!String(await api.exportBackup()).includes('local-test-only'));
+api.disconnect();assert.ok(!storage.has(device.DEVICE_KEY));
+const mem=new Map(),store={getItem:k=>mem.get(k)||null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)};
+device.rememberToken('test-only',store,1000);assert.equal(device.rememberedToken(store,1001),'test-only');assert.equal(device.rememberedToken(store,1000+30*86400000),null);assert.equal(mem.size,0);
+device.rememberToken('test-only',store);device.forgetToken(store);assert.equal(mem.size,0);
+const broken={getItem:()=>{throw Error();},setItem:()=>{throw Error();},removeItem:()=>{throw Error();}};assert.equal(device.rememberedToken(broken),null);
+console.log('PASS optional device persistence, 30-day expiry, default non-persistence, forget/disconnect and backup excludes credentials');
+async function restored(modeValue){const saved=new Map(),local={getItem:k=>saved.get(k)||null,setItem:(k,v)=>saved.set(k,v),removeItem:k=>saved.delete(k)};const d=await moduleAt('../src/device-credential.ts',{}, {localStorage:local});d.rememberToken('local-test-only',local);const a=await moduleAt('../src/github-api.ts',{'../lib/projects':projects,'../lib/profile-types':types,'../lib/config':configLib,'./github-client':clients,'./device-credential':d},{fetch:fetcher,crypto:{randomUUID},localStorage:local});mode=modeValue;const ok=await a.restoreDevice();mode='';return {ok,a,saved};}
+let restoredResult=await restored('');assert.equal(restoredResult.ok,true);assert.equal(restoredResult.a.statusSnapshot().connected,true);assert.ok(restoredResult.saved.size);
+restoredResult=await restored('badAuth');assert.equal(restoredResult.ok,false);assert.equal(restoredResult.saved.size,0);
+console.log('PASS auto-connect remembered device and invalid token removal');
