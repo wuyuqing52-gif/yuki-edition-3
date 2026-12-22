@@ -28,6 +28,10 @@ function configuration(root, kind, url, options, signal){
   const q=id=>layer.querySelector(`[data-id="${id}"]`);
   const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const unit=v=>v/8+'cqw';
+  const avatar=i=>{
+    const ys=squad?[220,282,344,406,468]:[220,291,363,425,487];
+    return `<i class="es-avatar" aria-hidden="true" style="background-image:url('${url(kind+'2.png')}');background-position:${240/804*100}% ${ys[i]/677*100}%"></i>`;
+  };
   const button=(id,label,cls='')=>`<button type="button" class="${cls}" data-id="${id}">${label}</button>`;
   const hot=(id,label,x,y,w,h)=>`<button class="es-hot" type="button" data-id="${id}" aria-label="${label}" style="left:${unit(x)};top:${unit(y)};width:${unit(w)};height:${unit(h)}"></button>`;
   const blank=()=>({title:'',hour:'00:00',date:'2025-06-28',repeat:false,picked:[],wins:[],scores:Array(6).fill('')});
@@ -41,14 +45,13 @@ function configuration(root, kind, url, options, signal){
     saved=null;draft=blank();step=0;msg('');render('home');
   }
   function picker(){
-    const ys=squad?[220,282,344,406,468]:[220,291,363,425,487];
     const label=squad?'选手':'战队';
     return `<div class="es-title">${button('back','‹','es-back')}设置${label}${button('close','×','es-x')}</div>
       <div class="es-body es-picker"><input type="search" data-id="filter" placeholder="搜索${label}" aria-label="搜索${label}">
       <div class="es-list">${choices.map((name,i)=>{
         const disabled=squad&&i===4;
         return `<label data-name="${name}"><input type="checkbox" aria-label="${name}" data-id="pick${i}" ${draft.picked.includes(i)?'checked':''} ${disabled?'disabled':''}>
-        <i class="es-avatar" style="background-image:url('${url(kind+'2.png')}');background-position:${unit(-240)} ${unit(-ys[i])}"></i>
+        ${avatar(i)}
         <span>${name}<small>${squad?'抖音号：'+[726305101,726305238,726305375,726305512,726305649][i]:['林间风、阿澈、北岸、橘子汽水','星野、木木、七月、南风','北岸、南风','七月、林间风','阿澈、北岸'][i]}</small></span>${disabled?'<em>已加入其他战队</em>':''}</label>`
       }).join('')}</div></div><footer><span data-id="count">已选 ${draft.picked.length} ${squad?'人':'队'}</span>${button('accept','确定','es-primary')}</footer>`;
   }
@@ -60,7 +63,7 @@ function configuration(root, kind, url, options, signal){
       ${field(noun+'名称',`<input data-id="title" maxlength="8" placeholder="请填写${noun}名称" aria-label="${noun}名称" value="${escape(draft.title)}"><span class="es-counter">${draft.title.length}/8</span>`)}
       ${squad?field('战队图标','<div class="es-emblem"></div><div class="es-note">未上传时使用默认图标</div>'):
         field('开始时间',`<input type="date" data-id="date" aria-label="日期" value="${draft.date}">`)+field('',`<input type="time" aria-label="开始时间" data-id="hour" value="${draft.hour}">`)}
-      ${field(squad?'战队选手':'比赛战队（选填）',`<div class="es-chips">${draft.picked.map(i=>`<span class="es-chip">${choices[i]}</span>`).join('')}</div>${button('choose',squad?'设置选手':'设置战队','es-link')}`,'es-choice')}
+      ${field(squad?'战队选手':'比赛战队（选填）',`<div class="es-chips">${draft.picked.map(i=>`<span class="es-chip">${avatar(i)}${choices[i]}</span>`).join('')}</div>${button('choose',squad?'设置选手':'设置战队','es-link')}`,'es-choice')}
       </div><footer>${button('save',squad?title:'添加','es-primary')}</footer>`;
   }
   let beforePick=[];
@@ -77,7 +80,7 @@ function configuration(root, kind, url, options, signal){
         fade.onfinish=()=>ghost.remove();
       }
       let html=squad?hot('open','创建战队',684,606,80,32):hot('open','添加赛程',690,626,90,28);
-      if(saved)html+=`<div class="es-summary ${squad?'':'es-added'}"><b>${escape(saved.title)}</b><span>${squad?saved.picked.length+' 名选手':(saved.repeat?'重复 · ':'')+saved.date.slice(5)+' '+saved.hour+' · '+saved.picked.length+' 队'}</span>${button('modify','编辑')}</div>`;
+      if(saved)html+=`<div class="es-summary ${squad?'':'es-added'}">${squad?'<i class="es-emblem" aria-hidden="true"></i>':'<span class="es-summary-avatars">'+saved.picked.slice(0,3).map(avatar).join('')+'</span>'}<b>${escape(saved.title)}</b><span>${squad?saved.picked.length+' 名选手':(saved.repeat?'重复 · ':'')+saved.date.slice(5)+' '+saved.hour+' · '+saved.picked.length+' 队'}</span>${button('modify','编辑')}</div>`;
       layer.innerHTML=html;return;
     }
     let win=layer.querySelector('.es-modal');
@@ -99,14 +102,14 @@ function configuration(root, kind, url, options, signal){
       card=document.createElement('div');card.className='es-match '+(duel?'es-duel':'es-group');layer.append(card);
     }
     if(duel){
-      const side=(i,x)=>`<div class="es-contestant"><i style="background-position:${unit(-x)} ${unit(-319)}"></i>${players[i]}</div>`;
+      const side=(i,x)=>`<div class="es-contestant"><i style="background-position:${x/808*100}% ${319/681*100}%"></i>${players[i]}</div>`;
       card.innerHTML=side(0,410)+`<div class="es-scores">${editing?score(0):draft.scores[0]||'–'}<span>:</span>${editing?score(1):draft.scores[1]||'–'}</div>`+side(1,604)+`<div class="es-tools">${editing?button('save','确认','es-primary')+button('cancel','取消','es-secondary'):button('edit','修改比分')}</div>`;
     } else {
       card.classList.toggle('es-tall',large);
       const show=players.map((_,i)=>i);
       if(!large&&saved)show.sort((a,b)=>Number(draft.wins.includes(b))-Number(draft.wins.includes(a)));
       card.innerHTML='<div class="es-rows">'+(editing?'<div class="es-record es-head"><span>选手</span><span>是否晋级</span><span>分数</span></div>':'')+
-        show.slice(0,large?6:2).map(i=>`<div class="es-record"><span class="es-name"><i style="background-position-y:${unit(-348-i*44)}"></i>${players[i]}</span>
+        show.slice(0,large?6:2).map(i=>`<div class="es-record"><span class="es-name"><i style="background-position:46.20098% ${(348+i*44)/689*100}%"></i>${players[i]}</span>
         ${editing?`<label class="es-qualify"><input type="checkbox" data-id="win${i}" aria-label="${players[i]}晋级" ${draft.wins.includes(i)?'checked':''}>晋级</label>${score(i)}`:
           `<span>${draft.wins.includes(i)?'<b class="es-mark">晋级</b>':''}</span><strong>${draft.scores[i]||'–'}</strong>`}</div>`).join('')+
         (editing?'':button('expand',`共 ${players.length} 名选手 <span>${large?'收起 ⌃':'展开 ﹀'}</span>`,'es-more'))+'</div>'+tools;
