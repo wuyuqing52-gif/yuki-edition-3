@@ -191,6 +191,8 @@ body.esports-web-case{--paper:#07070e;--ink:#f4f1fc;--muted:#b8aecb;--ecw-gutter
 .ecw-advancement-research{max-width:441px;margin:40px auto 0}
 .ecw-advancement-research>p{font:16px/1.8 'PingFang SC',sans-serif;color:#c8c0d5;text-align:center;margin:20px 0 0}
 .ecw-impact-primary{max-width:450px;margin:0 auto 28px}
+.ecw-impact-count{position:absolute;left:88px;top:280px;height:263px;display:flex;align-items:baseline;gap:24px;width:max-content;white-space:nowrap}
+.ecw-impact-count :is([data-node-id="1466:68514"],[data-node-id="1466:68515"]){position:static!important;inset:auto!important;width:auto!important;height:auto!important;margin:0!important;flex:none}
 .ecw-impact-phone{max-width:375px;margin:36px auto 40px}
 .ecw-impact-detail{min-width:600px}
 .ecw-impact-metrics{display:grid;gap:32px;margin:40px auto 0}
@@ -198,6 +200,19 @@ body.esports-web-case{--paper:#07070e;--ink:#f4f1fc;--muted:#b8aecb;--ecw-gutter
 .ecw-scale-metrics{display:grid;gap:26px}
 .ecw-scale-metrics>.ecw-region{max-width:528px;margin-inline:auto}
 .ecw-scale-subtitle{font:700 23px/1.6 'Douyin Sans',sans-serif;color:#f4f1fc;text-align:center;margin:46px 0 30px}
+.ecw-web .ecw-unit-23 .ecw-figure{aspect-ratio:auto;overflow:visible}
+.ecw-unit-23 .ecw-figure>.ec-canvas,.ecw-unit-23 .ecw-figure>.ecw-mobile{display:none!important}
+.ecw-scale-content{max-width:1584px;margin-inline:auto}
+.ecw-scale-content .ecw-scale-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ecw-scale-metric{position:relative;isolation:isolate;min-width:0;min-height:196px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px;gap:22px;text-align:center}
+.ecw-scale-metric .ecw-scale-label{position:static;width:auto;height:auto;max-width:100%;margin:0;color:#d2c9e6;font:600 clamp(15px,1.3vw,20px)/1.5 'PingFang SC',sans-serif;white-space:normal;text-align:center}
+.ecw-scale-value-line{display:flex;align-items:baseline;justify-content:center;gap:10px;max-width:100%;white-space:nowrap}
+.ecw-scale-metric .ecw-scale-value{position:static;width:auto;height:auto;margin:0;font:700 clamp(44px,4.2vw,64px)/1.1 'Douyin Number',sans-serif;flex:none;font-variant-numeric:lining-nums tabular-nums;color:transparent;background-clip:text;-webkit-background-clip:text}
+.ecw-scale-metric .ecw-scale-unit{position:static;width:auto;height:auto;margin:0;font:600 clamp(20px,2vw,28px)/1.1 'PingFang SC',sans-serif;flex:none;color:#f6cad7}
+.ecw-scale-metric.is-open{min-height:164px;padding:18px 16px;gap:20px}
+.ecw-scale-metric.is-open+.ecw-scale-metric.is-open::before{content:"";position:absolute;left:-13px;top:50%;width:2px;height:197px;max-height:100%;transform:translateY(-50%);pointer-events:none;background:linear-gradient(to bottom in oklab,#bba8f900 0%,#e3d6ff85 50%,#bba8f900 100%)}
+.ecw-scale-content .ecw-scale-subtitle{margin:52px 0 26px;font-size:clamp(20px,1.8vw,28px)}
+@media(max-width:760px){.ecw-scale-content .ecw-scale-metrics{grid-template-columns:1fr;gap:20px}.ecw-scale-metric{min-height:174px;padding:24px 20px;gap:18px}.ecw-scale-metric.is-open{min-height:140px}.ecw-scale-metric.is-open+.ecw-scale-metric.is-open::before{left:0;top:-11px;width:100%;height:2px;max-height:none;transform:none;background:linear-gradient(to right in oklab,#bba8f900 0%,#e3d6ff85 50%,#bba8f900 100%)}.ecw-scale-content .ecw-scale-subtitle{margin-top:40px}}
 .ecw-unit-23 .ec-canvas [data-name="重点"]{transition:filter .25s}
 .ecw-unit-23 .ec-canvas [data-name="重点"]:hover{filter:brightness(1.08)}
 /* Exact original inside stroke: three gradient stops, 1.5px, 28px corners. */
