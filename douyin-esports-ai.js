@@ -143,7 +143,7 @@
   const visible=box.bottom>bar&&box.top<innerHeight&&!document.hidden;const sceneVisible=visible&&(!desktop||override||over>=-80);
   root.classList.toggle('is-scene-visible',sceneVisible);active=sceneVisible&&(focused||opened||tasks.length>0);
   if(desktop&&!override){focus(layoutReady&&(focused?over>=-80:over>=32));active=sceneVisible&&(focused||opened||tasks.length>0);}
-  if(layoutReady&&desktop&&visible&&over>=48&&!started&&!manual&&box.width>=460&&innerHeight>=760){startAuto();active=true;}
+  if(layoutReady&&desktop&&sceneVisible&&over>=48&&!started&&!manual&&box.width>0){startAuto();active=true;}
   if(native&&createWindow){const target=createWindow.querySelector('[data-node-id="1449:73330"]'),r=target?.getBoundingClientRect(),c=createWindow.getBoundingClientRect();if(r&&c.width){native.style.cssText=`left:${(r.left-c.left)/c.width*100}%;top:${(r.top-c.top)/c.height*100}%;width:${r.width/c.width*100}%;height:${r.height/c.height*100}%`;}}
   if(!active){cancelAnimationFrame(frame);frame=0;last=null;}else wake();
  }
