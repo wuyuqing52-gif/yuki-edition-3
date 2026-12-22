@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "provider": "github",
-  "revision": 5,
-  "updatedAt": "2026-12-21T08:20:54.933Z",
+  "revision": 6,
+  "updatedAt": "2026-12-22T08:45:20.435Z",
   "default": {
     "revision": 9,
     "visibility": {
@@ -26,6 +26,32 @@
     "updatedAt": "2026-12-21T08:20:42.133Z"
   },
   "profiles": [
+    {
+      "revision": 1,
+      "visibility": {
+        "dual-screen": true,
+        "ai-game": true,
+        "ai-review": true,
+        "spring-gala": true,
+        "momoyu-ugc": false,
+        "worldbook-growth": false,
+        "douyin-esports": true
+      },
+      "order": [
+        "dual-screen",
+        "douyin-esports",
+        "ai-game",
+        "ai-review",
+        "spring-gala",
+        "momoyu-ugc",
+        "worldbook-growth"
+      ],
+      "updatedAt": "2026-12-22T08:45:19.347Z",
+      "id": "90ec8fdb-5d07-4153-87ad-9f2aacf3edfd",
+      "token": "ab24e95a39ad40679251b8b4ca2332d6",
+      "enabled": true,
+      "createdAt": "2026-12-22T08:45:19.347Z"
+    },
     {
       "revision": 4,
       "visibility": {
