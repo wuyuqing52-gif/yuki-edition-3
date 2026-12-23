@@ -9,9 +9,9 @@
  const compact=matchMedia('(max-width:760px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)'),example=root.dataset.aiPromptExample;
  const forms={form:root.querySelector('[data-ai-form]'),generating:root.querySelector('[data-ai-generating]'),results:root.querySelector('[data-ai-results]')};
  let state='form',selection=0,style=0,quota=5,opened=false,focused=false,started=false,auto=false,manual=false,override=false,applied=false;
- let clock=0,selectionClock=-Infinity,last=null,frame=0,tasks=[],active=false,genStart=0,decoded=false,assetError=false,scene=null,uploadURL=null,layoutPending=false,layoutReady=false,pairReleased=false,stageShift=0;
+ let clock=0,selectionClock=-Infinity,last=null,frame=0,tasks=[],active=false,genStart=0,decoded=false,assetError=false,scene=null,uploadURL=null,layoutPending=false,layoutReady=false,autoPending=false,assetAttempt=0,assetsPending=false,pairReleased=false,stageShift=0;
  root.classList.add('is-enhanced');story.classList.add('is-ai-enhanced');root.dataset.aiAuto='waiting';
- function message(text,error=false){status.textContent=text;status.classList.toggle('is-error',error);}
+ function message(text,error=false){if(status.textContent!==text)status.textContent=text;status.classList.toggle('is-error',error);}
  function setState(next){
   if(next!==state)main.scrollTop=0;
   state=next;panel.dataset.aiState=next;root.dataset.aiState=next;
@@ -75,6 +75,7 @@
  function generate(){
   if(!prompt.value.trim()){message('请先描述你想要的画面',true);return;}
   if(quota<=0){message('本次演示额度已用完，请刷新页面后重新体验。',true);return;}
+  if(assetError||!scene)prepareAssets(assetError);
   message('');genStart=clock;setState('generating');setChoice(0);scene?.draw(0,0,0,selection);wake();
  }
  function finish(){
@@ -101,7 +102,7 @@
   native.setAttribute('aria-label',`获取 AI 头图，已应用 ${name}`);close();
  }
  function startAuto(){
-  started=true;auto=true;manual=false;override=false;root.dataset.aiAuto='running';focus(true);setState('form');
+  autoPending=false;started=true;auto=true;manual=false;override=false;root.dataset.aiAuto='running';focus(true);setState('form');
   later(950,()=>clickDemo(native,()=>fastInput(()=>clickDemo(styles[1],()=>clickDemo(styles[0],()=>clickDemo(submit))))));
  }
  function tick(now){
@@ -117,8 +118,9 @@
    root.style.setProperty('--ecw-ai-reveal',String(reveal));forms.results.hidden=reveal<=0;
    root.querySelector('[data-ai-progress-text]').textContent=percent+'%';
    root.querySelector('.ecw-ai-progress').setAttribute('aria-valuenow',String(percent));
+   if(!decoded&&elapsed>=duration*.94)message('头图素材仍在加载，准备好后会继续。');else if(!assetError)message('');
    root.querySelector('[data-ai-phase]').textContent=percent<25?'比赛信息已提交，正在生成头图…':percent<65?'正在绘制比赛主题与画面…':percent<90?'正在渲染金属字体与舞台光…':'正在完成 3 张头图…';
-   if(assetError){setState('form');message('头图素材加载失败，请重新打开预览后再试。',true);tasks=[];auto=false;}
+   if(assetError){setState('form');message('头图素材加载失败，点击“生成 3 张”可重试，已填写的内容会保留。',true);tasks=[];auto=false;root.dataset.aiAuto='error';}
    else if(elapsed>=(reduced.matches?duration:5800)&&decoded)finish();
   }
   if(state==='results'&&opened){const t=Math.min(1,(clock-selectionClock)/200);scene?.draw(clock-genStart,1,1,selection,reduced.matches?1:t*t*(3-2*t));}
@@ -155,7 +157,11 @@
   const visible=box.bottom>bar&&box.top<innerHeight&&!document.hidden;const sceneVisible=visible&&(!desktop||override||over>=-80);
   root.classList.toggle('is-scene-visible',sceneVisible);active=sceneVisible&&(focused||opened||tasks.length>0);
   if(desktop&&!override){focus(layoutReady&&(focused?over>=-80:over>=32));active=sceneVisible&&(focused||opened||tasks.length>0);}
-  if(layoutReady&&desktop&&sceneVisible&&over>=48&&!started&&!manual&&box.width>0){startAuto();active=true;}
+  // Keep first-entry eligibility even if initialization finishes later. Never
+  // replay in an unrelated section: it must still be this visible reading beat.
+  const inBeat=over>=48&&beat.getBoundingClientRect().bottom>bar+80;
+  if(desktop&&sceneVisible&&inBeat&&!started&&!manual){autoPending=true;root.dataset.aiAuto='queued';}
+  if(layoutReady&&desktop&&sceneVisible&&inBeat&&autoPending&&!started&&!manual&&box.width>0){startAuto();active=true;}
   if(native&&createWindow){const target=createWindow.querySelector('[data-node-id="1449:73330"]'),r=target?.getBoundingClientRect(),c=createWindow.getBoundingClientRect();if(r&&c.width){native.style.cssText=`left:${(r.left-c.left)/c.width*100}%;top:${(r.top-c.top)/c.height*100}%;width:${r.width/c.width*100}%;height:${r.height/c.height*100}%`;}}
   if(!active){cancelAnimationFrame(frame);frame=0;last=null;}else wake();
  }
@@ -170,13 +176,33 @@
  root.querySelector('[data-ai-form]').addEventListener('submit',event=>{event.preventDefault();generate();});submit.addEventListener('click',()=>{if(state==='form')generate();else if(state==='results')apply();});
  back.addEventListener('click',()=>{if(state==='results'){setState('form');message('');}else if(state==='generating'){tasks=[];auto=false;setState('form');message('已取消生成，描述与风格已保留。');}else close();});
  root.querySelector('[data-ai-reference]').addEventListener('change',event=>{const file=event.target.files[0];if(!file)return;takeover();if(file.size>10*1024*1024||!(/image\/(jpeg|png|webp)/.test(file.type)||/\.(jpe?g|png|webp)$/i.test(file.name))){message('请选择不超过 10MB 的 JPG / PNG / WEBP 静态图。',true);event.target.value='';return;}if(uploadURL)URL.revokeObjectURL(uploadURL);uploadURL=URL.createObjectURL(file);const img=root.querySelector('[data-ai-reference-preview]');img.src=uploadURL;img.hidden=false;root.querySelector('[data-ai-reference-label]').textContent=file.name+' · 仅本地预览';message('');});
- const artReady=Promise.all(choices.map(button=>button.querySelector('img').decode()));
- document.fonts.ready.then(async()=>{
-  if(!window.EsportsCoverAnimation)throw new Error('Missing AI cover animation');
-  scene=EsportsCoverAnimation.create(root.querySelector('[data-ai-particles]'));
-  await Promise.all([scene.ready,artReady]);decoded=true;wake();
- }).catch(()=>{assetError=true;wake();});
- Promise.all([document.fonts.ready,...root.querySelectorAll('.ecw-story-visual img')].map(value=>value instanceof HTMLImageElement?value.decode().catch(()=>{}):value)).then(()=>{layoutReady=true;root.dataset.aiLayoutReady='true';scheduleLayout();});
+ // This composition has explicit Figma dimensions. Global font readiness and
+ // dozens of decorative native images are not prerequisites for opening a form.
+ async function prepareAssets(retry=false){
+  if(assetsPending)return;
+  assetsPending=true;assetError=false;decoded=false;const attempt=retry?++assetAttempt:assetAttempt;
+  root.dataset.aiAssets='loading';
+  try{
+   if(!window.EsportsCoverAnimation)await EsportsLoading.script('scene',retry);
+   if(!scene||retry)scene=EsportsCoverAnimation.create(root.querySelector('[data-ai-particles]'),{attempt});
+   const artReady=Promise.all(choices.map(button=>{
+    const image=button.querySelector('img');image.loading='eager';
+    if(retry){const url=new URL(image.src);url.searchParams.set('ai_retry',String(attempt));image.src=url.href;}
+    return image.decode();
+   }));
+   Promise.all([scene.ready,artReady]).then(()=>{
+    assetsPending=false;decoded=true;root.dataset.aiAssets='ready';
+    if(!assetError)message('');scheduleLayout();wake();
+   }).catch(failed);
+  }catch(error){failed();}
+  function failed(){assetsPending=false;assetError=true;root.dataset.aiAssets='error';scheduleLayout();wake();}
+ }
+ EsportsLoading.observe(beat,()=>prepareAssets());
+ EsportsLoading.observe(root,()=>prepareAssets());
+ // Re-evaluate after initial DOM layout, not after window.load/fonts.ready.
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  layoutReady=true;root.dataset.aiLayoutReady='true';scheduleLayout();
+ }));
  addEventListener('scroll',scheduleLayout,{passive:true});addEventListener('resize',scheduleLayout);document.addEventListener('visibilitychange',scheduleLayout);compact.addEventListener('change',()=>{if(compact.matches){takeover();}scheduleLayout();});reduced.addEventListener('change',()=>{if(reduced.matches){takeover();}scheduleLayout();});
  new ResizeObserver(scheduleLayout).observe(surface);new IntersectionObserver(scheduleLayout,{threshold:[0,.05]}).observe(root);
  setStyle(0);setChoice(0);setState('form');updateLayout();

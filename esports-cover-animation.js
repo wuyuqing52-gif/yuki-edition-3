@@ -2,7 +2,7 @@
    Rendering only: the portfolio owns the clock, visibility and interaction. */
 (()=>{
 'use strict';
-function create(canvas){
+function create(canvas,{attempt=0}={}){
  const W=552,H=309,R=12,S=2;
  const font='"PingFang SC","Microsoft YaHei",system-ui,sans-serif';
  const images={},ctx=canvas.getContext('2d');
@@ -60,7 +60,8 @@ function mesh(t){
     if(n.lum>.08)light(grid,n.u,n.v,3+6*n.lum,'#fff',.15*n.lum*n.lum);
     grid.globalAlpha=Math.min(1,.115+.92*n.lum);
     const size=5.1+3.1*n.lum;
-    grid.drawImage(images.grid,694,322,12,12,n.u-size/2,n.v-size/2,size,size)
+    if(images.grid)grid.drawImage(images.grid,694,322,12,12,n.u-size/2,n.v-size/2,size,size);
+    else{grid.fillStyle='#fff';grid.fillRect(n.u-size/2,n.v-.4,size,.8);grid.fillRect(n.u-.4,n.v-size/2,.8,size)}
   }
   grid.globalAlpha=1;grid.globalCompositeOperation='source-in';grid.fillStyle=tones;grid.fillRect(0,0,W,H);
   grid.restore();
@@ -92,7 +93,7 @@ function border(p){
    tip.addColorStop(0,'#ffffff');tip.addColorStop(.18,'#97fdff');tip.addColorStop(1,'#68eaff00');
    ctx.strokeStyle=tip;ctx.lineWidth=2;ctx.stroke(track);
    ctx.setLineDash([]);ctx.save();ctx.beginPath();ctx.rect(0,0,Math.min(277,R+length),3);ctx.clip();
-   ctx.drawImage(images.streak,12,.3,265,1);ctx.restore();
+   if(images.streak)ctx.drawImage(images.streak,12,.3,265,1);ctx.restore();
    light(ctx,x,y,13,'#60deff',.32);light(ctx,x,y,4,'#e8ffff',.92);
  }
  ctx.restore();
@@ -103,7 +104,7 @@ function badge(p){
  text(Math.round(p*100)+'%',88,26.5,15,400,'white','center','"Douyin Number ABC",'+font);
 }
 
- let selected=0,old=0,loaded=false,lastDraw=[0,0,0,0,1];
+ let selected=0,old=0,lastDraw=[0,0,0,0,1];
 function art(i,x,y,width,height){ctx.drawImage(images['art'+i],x,y,width,height)}
 function preview(t,p,k,swap){
  ctx.save();round(ctx,0,0,W,H,R);ctx.clip();
@@ -122,16 +123,17 @@ function preview(t,p,k,swap){
   lastDraw=[ms,progress,reveal,index,swap];
   if(index!==selected){old=selected;selected=index;}
   ctx.clearRect(0,0,W,H);
-  if(!loaded){ctx.fillStyle='#161722';ctx.fillRect(0,0,W,H);return;}
-  preview(ms/1000,clamp(progress),clamp(reveal),clamp(swap));
+  // A procedural mesh is immediately available, even on a cold/slow network.
+  // Only the final reveal needs its selected artwork; progress never goes blank.
+  preview(ms/1000,clamp(progress),images['art'+index]?clamp(reveal):0,clamp(swap));
   canvas.dataset.progress=String(Math.round(clamp(progress)*100));
   canvas.dataset.reveal=String(clamp(reveal));
   canvas.dataset.selection=String(index);
  }
- const sources={"grid": "/assets/esports-ai/generation-grid.png", "streak": "/assets/esports-ai/generation-streak.svg", "art0": "/assets/esports-ai/cover-blue.png", "art1": "/assets/esports-ai/cover-purple.png", "art2": "/assets/esports-ai/cover-ice.png"};
+ const sources={"grid": "/assets/esports-ai/generation-grid-lossless.webp", "streak": "/assets/esports-ai/generation-streak.svg", "art0": "/assets/esports-ai/cover-blue-lossless.webp", "art1": "/assets/esports-ai/cover-purple-lossless.webp", "art2": "/assets/esports-ai/cover-ice-lossless.webp"};
  const ready=Promise.all(Object.entries(sources).map(async([key,src])=>{
-  const image=new Image();image.src=src;await image.decode();images[key]=image;
- })).then(()=>{loaded=true;draw(...lastDraw);});
+  const image=new Image();const url=new URL(src,location.href);if(attempt)url.searchParams.set('ai_retry',String(attempt));image.src=url.href;await image.decode();images[key]=image;
+ })).then(()=>{draw(...lastDraw);});
  draw(0);
  return {draw,ready};
 }

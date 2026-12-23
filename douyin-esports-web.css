@@ -248,3 +248,9 @@ body.esports-web-case{--paper:#07070e;--ink:#f4f1fc;--muted:#b8aecb;--ecw-gutter
  .ecw-story[data-active="1"] .ecw-story-callout{opacity:1;transform:none}
  .ecw-story[data-active="1"] .ecw-story-focus{opacity:1}
 }
+
+.ecw-demo-poster{display:block;width:100%;height:100%;object-fit:contain}
+/* Only already-clipped static frames; never contain a sticky story or its decoration. */
+@media(min-width:761px){
+ .ecw-unit:not(.ecw-unit-0):not(.ecw-unit-3):not(.ecw-unit-4):not(.ecw-unit-11):not(.ecw-unit-23)>.ecw-figure{content-visibility:auto}
+}

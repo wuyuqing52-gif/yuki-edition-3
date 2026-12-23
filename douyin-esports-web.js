@@ -73,7 +73,7 @@
   viewport.addEventListener('focusin',()=>{focused=true;sync();});viewport.addEventListener('focusout',()=>{focused=false;sync();});
   new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();},{threshold:.05}).observe(viewport);
   new ResizeObserver(layout).observe(viewport);reduced.addEventListener('change',build);document.addEventListener('visibilitychange',sync);
-  Promise.all([...track.querySelectorAll('img')].map(img=>img.decode().catch(()=>{}))).then(()=>{ready=true;sync();});build();
+  EsportsLoading.observe(gallery.closest('.ecw-unit'),()=>{build();EsportsLoading.images(gallery,'auto',true);return Promise.all([...track.querySelectorAll('img')].map(img=>img.decode().catch(()=>{}))).then(()=>{ready=true;sync();});});
  });
  // Inspect the original parallel flow, without hiding or replacing any screen.
  const stepButtons=[...document.querySelectorAll('[data-ecw-step]')];
@@ -98,7 +98,7 @@
   let visible=false,decoded=false;
   const show=()=>{if(visible&&decoded){chart.classList.add('ecw-chart-shown');reveal.disconnect();probe.remove();}};
   const reveal=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;show();},{threshold:.15});
-  reveal.observe(probe);Promise.all([...chart.querySelectorAll('img')].map(img=>img.decode())).then(()=>{decoded=true;show();}).catch(()=>{decoded=true;show();});
+  reveal.observe(probe);EsportsLoading.observe(chart.closest('.ecw-unit'),()=>{EsportsLoading.images(chart,'auto',true);return Promise.all([...chart.querySelectorAll('img')].map(img=>img.decode())).then(()=>{decoded=true;show();}).catch(()=>{decoded=true;show();});});
   reduced.addEventListener('change',()=>{if(reduced.matches){chart.classList.add('ecw-chart-shown');reveal.disconnect();probe.remove();}});
  }
  function update(){
