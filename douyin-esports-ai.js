@@ -5,6 +5,7 @@
  const story=root.closest('.ecw-story'),beat=story.querySelector('.ecw-story-ai-beat'),copy=beat.querySelector('.ecw-unit-4'),surface=root.querySelector('.ecw-ai-surface'),panel=root.querySelector('.ecw-ai-panel');
  const native=root.querySelector('[data-ai-native-open]'),createWindow=root.querySelector('.ecw-create-window'),nav=document.querySelector('.ecw-nav'),main=panel.querySelector('.ecw-ai-main');
  const prompt=root.querySelector('[data-ai-prompt]'),counter=root.querySelector('[data-ai-count]'),heading=root.querySelector('[data-ai-heading]'),status=root.querySelector('[data-ai-status]'),submit=root.querySelector('[data-ai-submit]'),back=root.querySelector('[data-ai-back]');
+ const replay=root.querySelector('[data-ai-replay]');
  const styles=[...root.querySelectorAll('[data-ai-style]')],choices=[...root.querySelectorAll('[data-ai-choice]')],preview=root.querySelector('[data-ai-preview]'),cursor=root.querySelector('.ecw-ai-cursor');
  const compact=matchMedia('(max-width:760px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)'),example=root.dataset.aiPromptExample;
  const forms={form:root.querySelector('[data-ai-form]'),generating:root.querySelector('[data-ai-generating]'),results:root.querySelector('[data-ai-results]')};
@@ -105,6 +106,19 @@
   autoPending=false;started=true;auto=true;manual=false;override=false;root.dataset.aiAuto='running';focus(true);setState('form');
   later(950,()=>clickDemo(native,()=>fastInput(()=>clickDemo(styles[1],()=>clickDemo(styles[0],()=>clickDemo(submit))))));
  }
+ function replayDemo(){
+  // Reset only the demonstration. Do not restore the released sticky spacer or
+  // scroll the page: the left copy and right prototype must stay together.
+  cancelAnimationFrame(frame);frame=0;last=null;tasks=[];clock=0;genStart=0;selectionClock=-Infinity;
+  cursor.style.opacity='0';cursor.classList.remove('is-tapping');root.querySelectorAll('.is-demo-hover').forEach(el=>el.classList.remove('is-demo-hover'));
+  story.querySelectorAll('.ecw-ai-cover-layer').forEach(el=>el.remove());story.querySelectorAll('[data-ai-applied]').forEach(el=>el.removeAttribute('data-ai-applied'));
+  delete root.dataset.aiAppliedTargets;applied=false;quota=5;
+  opened=false;panel.hidden=true;story.classList.remove('is-ai-open');native.setAttribute('aria-expanded','false');native.setAttribute('aria-label','获取 AI 头图');
+  prompt.value='';count();setState('form');setStyle(0);setChoice(0);scene?.draw(0,0,0,0);
+  if(uploadURL){URL.revokeObjectURL(uploadURL);uploadURL=null;}
+  root.querySelector('[data-ai-reference]').value='';const reference=root.querySelector('[data-ai-reference-preview]');reference.hidden=true;reference.removeAttribute('src');root.querySelector('[data-ai-reference-label]').textContent='JPG / PNG / WEBP，静态图不超过 10MB';
+  if(assetError||!scene)prepareAssets(assetError);message('');startAuto();updateLayout();wake();
+ }
  function tick(now){
   frame=0;if(!active){last=null;return;}
   if(last!==null)clock+=Math.min(60,now-last);last=now;root.dataset.aiTime=String(Math.round(clock));
@@ -124,7 +138,7 @@
    else if(elapsed>=(reduced.matches?duration:5800)&&decoded)finish();
   }
   if(state==='results'&&opened){const t=Math.min(1,(clock-selectionClock)/200);scene?.draw(clock-genStart,1,1,selection,reduced.matches?1:t*t*(3-2*t));}
-  if(active&&pending())frame=requestAnimationFrame(tick);else last=null;
+  if(active&&pending()){if(!frame)frame=requestAnimationFrame(tick);}else{cancelAnimationFrame(frame);frame=0;last=null;}
  }
  function pending(){return tasks.length||(opened&&(state==='generating'||(state==='results'&&clock-selectionClock<200)));}
  function wake(){if(active&&!frame&&pending()){last=null;frame=requestAnimationFrame(tick);}}
@@ -155,7 +169,7 @@
   }else if(desktop){root.style.translate='';stageShift=0;}
   const box=root.getBoundingClientRect();
   const visible=box.bottom>bar&&box.top<innerHeight&&!document.hidden;const sceneVisible=visible&&(!desktop||override||over>=-80);
-  root.classList.toggle('is-scene-visible',sceneVisible);active=sceneVisible&&(focused||opened||tasks.length>0);
+  replay.disabled=!sceneVisible;root.classList.toggle('is-scene-visible',sceneVisible);active=sceneVisible&&(focused||opened||tasks.length>0);
   if(desktop&&!override){focus(layoutReady&&(focused?over>=-80:over>=32));active=sceneVisible&&(focused||opened||tasks.length>0);}
   // Keep first-entry eligibility even if initialization finishes later. Never
   // replay in an unrelated section: it must still be this visible reading beat.
@@ -168,6 +182,7 @@
  function scheduleLayout(){if(!layoutPending){layoutPending=true;requestAnimationFrame(updateLayout);}}
  root.addEventListener('pointerdown',event=>{if(event.isTrusted&&event.target.closest('button,input,textarea,label'))takeover();},{capture:true,passive:true});
  root.addEventListener('keydown',event=>{if(event.isTrusted)takeover();if(event.key==='Escape'&&opened){event.preventDefault();close();}},{capture:true});
+ replay.addEventListener('click',replayDemo);
  native?.addEventListener('click',()=>{open();updateLayout();});
  root.querySelector('[data-ai-close]').addEventListener('click',()=>{takeover();close();});prompt.addEventListener('input',count);
  root.querySelector('[data-ai-example]').addEventListener('click',()=>{takeover();fastInput();updateLayout();});
