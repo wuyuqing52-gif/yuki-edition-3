@@ -72,3 +72,16 @@
 @media(prefers-reduced-motion:reduce){.ecw-ai-cursor{display:none}.ecw-ai-panel,.ecw-ai-panel *{animation:none}.ecw-ai-panel button{transition:none}}
 @keyframes ecw-ai-open{from{opacity:0;transform:translate(-50%,-50%) scale(.96)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @keyframes ecw-ai-state{from{opacity:0}to{opacity:1}}
+
+/* One 552×309 output surface: generation and final artwork never re-mount. */
+.ecw-ai-output{margin-top:30px}.ecw-ai-output .ecw-ai-preview{aspect-ratio:552/309;border:0;background:#161722}
+.ecw-ai-output canvas{display:block;width:100%;height:100%;border-radius:inherit}
+.ecw-ai-output .ecw-ai-generating{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;padding:0;animation:none}
+.ecw-ai-output .ecw-ai-results{margin:0;animation:none}
+.ecw-ai-output .ecw-ai-choices{opacity:var(--ecw-ai-reveal,1);animation:none}
+.ecw-ai-output .ecw-ai-preview{animation:none}
+@media(prefers-reduced-motion:reduce){.ecw-ai-output .ecw-ai-choices{animation:none}}
+
+.ecw-ai-heading h3:has(.ecw-ai-heading-from){display:grid}.ecw-ai-heading-from,.ecw-ai-heading-to{grid-area:1/1}
+.ecw-ai-heading-from{opacity:calc(1 - var(--ecw-ai-reveal,0))}.ecw-ai-heading-to{opacity:var(--ecw-ai-reveal,0)}
+.ecw-ai-panel[data-ai-state="generating"] .ecw-ai-primary:disabled{opacity:calc(.36 + .64 * var(--ecw-ai-reveal,0))}

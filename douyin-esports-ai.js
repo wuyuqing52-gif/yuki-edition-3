@@ -1,4 +1,4 @@
-/* Local Figma prototype: scroll focus, fast input, title particles, three choices. */
+/* Local Figma prototype: scroll focus, fast input, mesh generation, three choices. */
 (()=>{
  'use strict';
  const root=document.querySelector('[data-ecw-ai]');if(!root)return;
@@ -9,22 +9,27 @@
  const compact=matchMedia('(max-width:760px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)'),example=root.dataset.aiPromptExample;
  const forms={form:root.querySelector('[data-ai-form]'),generating:root.querySelector('[data-ai-generating]'),results:root.querySelector('[data-ai-results]')};
  let state='form',selection=0,style=0,quota=5,opened=false,focused=false,started=false,auto=false,manual=false,override=false,applied=false;
- let clock=0,last=null,frame=0,tasks=[],active=false,genStart=0,decoded=false,assetError=false,scene=null,uploadURL=null,layoutPending=false,layoutReady=false,pairReleased=false,stageShift=0;
+ let clock=0,selectionClock=-Infinity,last=null,frame=0,tasks=[],active=false,genStart=0,decoded=false,assetError=false,scene=null,uploadURL=null,layoutPending=false,layoutReady=false,pairReleased=false,stageShift=0;
  root.classList.add('is-enhanced');story.classList.add('is-ai-enhanced');root.dataset.aiAuto='waiting';
  function message(text,error=false){status.textContent=text;status.classList.toggle('is-error',error);}
  function setState(next){
   if(next!==state)main.scrollTop=0;
   state=next;panel.dataset.aiState=next;root.dataset.aiState=next;
   Object.entries(forms).forEach(([key,el])=>{el.hidden=key!==next;});
+  root.querySelector('[data-ai-output]').hidden=next==='form';
+  root.style.setProperty('--ecw-ai-reveal',next==='results'?'1':'0');forms.results.inert=next!=='results';
   heading.textContent={form:'为你的比赛绘制专属头图',generating:'正在绘制 3 张头图',results:'选一张作为比赛头图'}[next];
+  if(next==='generating')heading.innerHTML='<span class="ecw-ai-heading-from">正在绘制 3 张头图</span><span class="ecw-ai-heading-to" aria-hidden="true">选一张作为比赛头图</span>';
   back.textContent={form:'取消',generating:'取消生成',results:'重新生成'}[next];submit.textContent=next==='form'?'生成 3 张':'使用头图';submit.disabled=next==='generating'||(next==='form'&&quota<=0);
   root.querySelector('[data-ai-quota]').textContent=`今日还可生成 ${quota} 次`;
  }
  function count(){counter.textContent=`${Array.from(prompt.value).length}/200`;}
  function setStyle(index){style=index;styles.forEach((button,i)=>button.setAttribute('aria-checked',String(i===index)));root.dataset.aiStyle=String(index);}
  function setChoice(index){
-  selection=index;choices.forEach((button,i)=>button.setAttribute('aria-checked',String(i===index)));
+  if(state==='results'&&index===selection)return;
+  selectionClock=clock;selection=index;choices.forEach((button,i)=>button.setAttribute('aria-checked',String(i===index)));
   const art=choices[index].querySelector('.ecw-ai-art').cloneNode(true);preview.querySelector('.ecw-ai-art').replaceWith(art);root.dataset.aiSelection=String(index);
+  if(state==='results'){scene?.draw(clock-genStart,1,1,selection,0);wake();}
  }
  function focus(on){focused=on;story.classList.toggle('is-ai-focused',on);}
  function later(delay,fn){tasks.push({due:clock+delay,fn});tasks.sort((a,b)=>a.due-b.due);wake();}
@@ -70,10 +75,10 @@
  function generate(){
   if(!prompt.value.trim()){message('请先描述你想要的画面',true);return;}
   if(quota<=0){message('本次演示额度已用完，请刷新页面后重新体验。',true);return;}
-  message('');genStart=clock;setState('generating');scene?.draw(0);wake();
+  message('');genStart=clock;setState('generating');setChoice(0);scene?.draw(0,0,0,selection);wake();
  }
  function finish(){
-  quota=Math.max(0,quota-1);setChoice(0);setState('results');message('头图已生成，可选择后应用到比赛预览。');
+  quota=Math.max(0,quota-1);setChoice(0);setState('results');scene?.draw(clock-genStart,1,1,selection);message('');
   if(auto){later(750,()=>clickDemo(choices[1],()=>later(850,()=>clickDemo(submit))));}
  }
  function apply(){
@@ -104,16 +109,23 @@
   if(last!==null)clock+=Math.min(60,now-last);last=now;root.dataset.aiTime=String(Math.round(clock));
   while(tasks.length&&tasks[0].due<=clock){tasks.shift().fn();}
   if(state==='generating'&&opened){
-   const elapsed=clock-genStart,duration=reduced.matches?180:5000,percent=Math.min(decoded?100:94,Math.floor(elapsed/duration*100));
-   scene?.draw(reduced.matches?0:elapsed);root.querySelector('[data-ai-progress-text]').textContent=percent+'%';
-   root.querySelector('.ecw-ai-progress').setAttribute('aria-valuenow',String(percent));root.querySelector('[data-ai-progress]').style.transform=`translateX(${reduced.matches?0:(elapsed%1800)/1800*280-100}%)`;
+   const duration=reduced.matches?180:5100;
+   if(!decoded&&clock-genStart>duration*.94)genStart=clock-duration*.94;
+   const elapsed=clock-genStart,progress=Math.min(decoded?1:.94,elapsed/duration),percent=Math.floor(progress*100);
+   const linear=Math.min(1,Math.max(0,(elapsed-5310)/490)),reveal=reduced.matches?1:linear*linear*(3-2*linear);
+   scene?.draw(reduced.matches?0:elapsed,progress,reveal,selection);
+   root.style.setProperty('--ecw-ai-reveal',String(reveal));forms.results.hidden=reveal<=0;
+   root.querySelector('[data-ai-progress-text]').textContent=percent+'%';
+   root.querySelector('.ecw-ai-progress').setAttribute('aria-valuenow',String(percent));
    root.querySelector('[data-ai-phase]').textContent=percent<25?'比赛信息已提交，正在生成头图…':percent<65?'正在绘制比赛主题与画面…':percent<90?'正在渲染金属字体与舞台光…':'正在完成 3 张头图…';
    if(assetError){setState('form');message('头图素材加载失败，请重新打开预览后再试。',true);tasks=[];auto=false;}
-   else if(elapsed>=duration&&decoded)finish();
+   else if(elapsed>=(reduced.matches?duration:5800)&&decoded)finish();
   }
-  if(active&&(tasks.length||(state==='generating'&&opened)))frame=requestAnimationFrame(tick);else last=null;
+  if(state==='results'&&opened){const t=Math.min(1,(clock-selectionClock)/200);scene?.draw(clock-genStart,1,1,selection,reduced.matches?1:t*t*(3-2*t));}
+  if(active&&pending())frame=requestAnimationFrame(tick);else last=null;
  }
- function wake(){if(active&&!frame&&(tasks.length||(state==='generating'&&opened))){last=null;frame=requestAnimationFrame(tick);}}
+ function pending(){return tasks.length||(opened&&(state==='generating'||(state==='results'&&clock-selectionClock<200)));}
+ function wake(){if(active&&!frame&&pending()){last=null;frame=requestAnimationFrame(tick);}}
  function updateLayout(){
   layoutPending=false;const bar=(parseFloat(getComputedStyle(nav).top)||0)+nav.offsetHeight,unitHeight=copy.getBoundingClientRect().height;
   const pin=Math.max(bar,bar+(innerHeight-bar-unitHeight)/2);copy.style.setProperty('--ecw-ai-copy-top',pin+'px');
@@ -158,8 +170,12 @@
  root.querySelector('[data-ai-form]').addEventListener('submit',event=>{event.preventDefault();generate();});submit.addEventListener('click',()=>{if(state==='form')generate();else if(state==='results')apply();});
  back.addEventListener('click',()=>{if(state==='results'){setState('form');message('');}else if(state==='generating'){tasks=[];auto=false;setState('form');message('已取消生成，描述与风格已保留。');}else close();});
  root.querySelector('[data-ai-reference]').addEventListener('change',event=>{const file=event.target.files[0];if(!file)return;takeover();if(file.size>10*1024*1024||!(/image\/(jpeg|png|webp)/.test(file.type)||/\.(jpe?g|png|webp)$/i.test(file.name))){message('请选择不超过 10MB 的 JPG / PNG / WEBP 静态图。',true);event.target.value='';return;}if(uploadURL)URL.revokeObjectURL(uploadURL);uploadURL=URL.createObjectURL(file);const img=root.querySelector('[data-ai-reference-preview]');img.src=uploadURL;img.hidden=false;root.querySelector('[data-ai-reference-label]').textContent=file.name+' · 仅本地预览';message('');});
- Promise.all(choices.map(button=>button.querySelector('img').decode())).then(()=>{decoded=true;wake();}).catch(()=>{assetError=true;wake();});
- document.fonts.ready.then(()=>{if(window.EsportsTitleParticles){scene=EsportsTitleParticles.create(root.querySelector('[data-ai-particles]'));scene.setTitle('大仙杯赏金挑战赛');scene.draw(0);}});
+ const artReady=Promise.all(choices.map(button=>button.querySelector('img').decode()));
+ document.fonts.ready.then(async()=>{
+  if(!window.EsportsCoverAnimation)throw new Error('Missing AI cover animation');
+  scene=EsportsCoverAnimation.create(root.querySelector('[data-ai-particles]'));
+  await Promise.all([scene.ready,artReady]);decoded=true;wake();
+ }).catch(()=>{assetError=true;wake();});
  Promise.all([document.fonts.ready,...root.querySelectorAll('.ecw-story-visual img')].map(value=>value instanceof HTMLImageElement?value.decode().catch(()=>{}):value)).then(()=>{layoutReady=true;root.dataset.aiLayoutReady='true';scheduleLayout();});
  addEventListener('scroll',scheduleLayout,{passive:true});addEventListener('resize',scheduleLayout);document.addEventListener('visibilitychange',scheduleLayout);compact.addEventListener('change',()=>{if(compact.matches){takeover();}scheduleLayout();});reduced.addEventListener('change',()=>{if(reduced.matches){takeover();}scheduleLayout();});
  new ResizeObserver(scheduleLayout).observe(surface);new IntersectionObserver(scheduleLayout,{threshold:[0,.05]}).observe(root);
