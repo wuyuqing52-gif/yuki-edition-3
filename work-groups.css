@@ -38,3 +38,30 @@
 @media(max-width:1300px){#work .business-tag{width:110px;background-size:137px 40px;padding:4px 0}}
 @media(max-width:720px){#work .business-tag{width:100px;background-size:122px 34px;padding:5px 0}}
 @media(min-width:721px){#work{padding:58px 0 90px}#work .wrap{width:min(1200px,calc(100% - 48px))}#work .work-title{margin-bottom:24px}}
+/* Match the original 1440 / 120 / 1200 layout, scaling each desktop unit with its content. */
+#work .folder-tab{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+#work .folder-tab span{display:block;transform:translateY(1px)}
+@media(min-width:721px){
+ #work .wrap{width:min(1200px,83.333333%);container-type:inline-size}
+ #work .section-title{font-size:3.166667cqw;line-height:4.166667cqw;gap:1.5cqw}
+ #work .section-title::before{width:2.5cqw;flex-basis:2.5cqw}
+ #work .section-link{font-size:1.416667cqw}
+ #work .work-title{font-size:12.166667cqw;line-height:11.333333cqw;margin:0.5cqw 0 2cqw}
+ #work .business-header{margin-bottom:2.833333cqw}
+ #work .business-name{font-size:1.833333cqw;line-height:2.666667cqw;margin-bottom:0.333333cqw}
+ #work .business-role{gap:0.333333cqw}
+ #work .business-role h3{font-size:3.833333cqw;line-height:5cqw}
+ #work .business-heading{font-size:3.166667cqw;line-height:4.5cqw}
+ #work .business-tags{gap:0.833333cqw;margin-left:0.333333cqw}
+ #work .business-tag{width:10.416667cqw;min-height:3.833333cqw;font-size:1.833333cqw;line-height:2.666667cqw;padding:0.5cqw 0;background-size:13.166667cqw 3.833333cqw}
+ #work .projects{column-gap:3.333333cqw;row-gap:2.833333cqw}
+ #work .work-group{padding-bottom:4.833333cqw;margin-bottom:4.916667cqw}
+ #work .work-group.is-last-visible{padding-bottom:0;margin-bottom:0}
+ #work .project-link{background:linear-gradient(transparent 3.333333cqw,#e6dfcb 3.333333cqw);padding-bottom:1.083333cqw}
+ #work .folder-tab{width:20.333333cqw;height:3.333333cqw;padding:0 1.75cqw;font-size:1.5cqw;line-height:2.166667cqw;gap:0.916667cqw;background-size:20.333333cqw 3.416667cqw}
+ #work .folder-tab::before{width:0.666667cqw;flex-basis:0.666667cqw}
+ #work .folder-tab span{transform:translateY(0.166667cqw)}
+ #work .project-art{margin:0.833333cqw 0.833333cqw 0}
+ #work .project-copy{margin-inline:0.833333cqw;min-height:4.916667cqw;padding:0 0.666667cqw}
+ #work .project-copy h3{font-size:2.25cqw;line-height:3.166667cqw}
+}
