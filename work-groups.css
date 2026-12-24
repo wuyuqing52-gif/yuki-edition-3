@@ -1,0 +1,40 @@
+/* Business chapters from Figma; scoped to the homepage work section. */
+#work .wrap{width:min(1200px,calc(100% - 2 * var(--gutter)))}
+#work .section-title{font-family:"Noto Sans SC",var(--title-font);font-size:38px;font-weight:900;line-height:50px;gap:18px}
+#work .section-title::before{width:30px;flex-basis:30px;background:#517fee}
+#work .section-link{font-size:17px}
+#work .work-title{font-size:146px;line-height:136px;transform:none;margin:6px 0 34px}
+#work .project-groups{display:flex;flex-direction:column}
+#work .work-group{padding:0 0 58px;margin:0 0 59px;border-bottom:1px dashed #bfbbae}
+#work .work-group.is-last-visible{padding-bottom:0;margin-bottom:0;border:0}
+#work .business-header{margin:0 0 34px}
+#work .business-name{font-size:22px;font-weight:700;line-height:32px;margin:0 0 4px}
+#work .business-role{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+#work .business-role h3{font-size:46px;line-height:60px;font-weight:900;font-family:"Noto Sans SC",var(--title-font)}
+#work .business-tags{display:flex;gap:10px;margin-left:4px}
+#work .business-tag{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:6px 18px;font-size:22px;font-weight:700;line-height:32px;background:url('/assets/work-groups/tape-yellow.svg') left center/100% 100% no-repeat;transform:rotate(-1.4deg)}
+#work .business-tag.mint{background-image:url('/assets/work-groups/tape-mint.svg')}
+#work .business-heading{font-size:38px;font-weight:900;line-height:54px;font-family:"Noto Sans SC",var(--title-font)}
+#work .projects{margin:0;gap:34px 40px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#work .project{min-width:0}
+#work .project-link{background:linear-gradient(transparent 40px,#e6dfcb 40px);padding-bottom:13px;transition:transform .2s ease}
+#work .project-folder,#work .project:nth-child(even) .project-folder{--folder:#e6dfcb;--folder-ink:#272418;--folder-edge:10px;transform:none;transition:none}
+#work .folder-tab{width:244px;height:40px;min-width:0;background:url('/assets/work-groups/folder-tab.svg') left top/244px 41px no-repeat;clip-path:none;padding:0 21px;font-size:18px;line-height:26px;letter-spacing:0;gap:11px}
+#work .folder-tab::before{width:8px;flex-basis:8px}
+#work .project-art{margin:10px 10px 0;border:0;aspect-ratio:560/315;display:block;background:transparent}
+#work .project-art .group-cover{width:100%;height:100%;object-fit:contain;display:block}
+#work .project-copy{margin:0 10px;padding:0 8px;min-height:59px;background:#f7f3e9;display:flex;align-items:center;justify-content:center}
+#work .project-copy h3{font-size:27px;line-height:38px;font-weight:700}
+#work .project-copy .sr-only{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;padding:0!important;margin:-1px!important;white-space:nowrap!important}
+#work .project-link:hover,#work .project-link:focus-visible{transform:translateY(-4px)}
+#work .project-link:hover .project-folder,#work .project-link:focus-visible .project-folder{transform:none}
+@media(max-width:1300px){#work .section-title{font-size:clamp(27px,2.65vw,38px)}#work .work-title{font-size:clamp(65px,10.15vw,146px);line-height:.94}#work .business-role h3{font-size:clamp(28px,3.2vw,46px);line-height:1.3}#work .business-heading{font-size:clamp(27px,2.65vw,38px)}#work .project-copy h3{font-size:clamp(18px,1.88vw,27px)}#work .business-tag{font-size:18px;padding-inline:14px;min-height:40px}}
+@media(max-width:720px){#work .wrap{width:calc(100% - 32px)}#work .section-title{font-size:26px;gap:12px;line-height:38px}#work .section-title::before{width:20px;flex-basis:20px}#work .section-link{font-size:11px;gap:4px}#work .section-link .icon{width:18px;height:18px}#work .work-title{font-size:clamp(42px,10.6vw,76px);line-height:1;margin:12px 0 36px;white-space:nowrap}#work .projects{grid-template-columns:minmax(0,1fr);gap:26px}#work .business-header{margin-bottom:24px}#work .business-name{font-size:17px;line-height:26px}#work .business-role{gap:10px}#work .business-role h3{font-size:clamp(24px,6.3vw,34px);line-height:1.35}#work .business-tags{margin:0;gap:8px}#work .business-tag{font-size:16px;line-height:24px;min-height:34px;padding:5px 14px}#work .business-heading{font-size:27px;line-height:1.4}#work .work-group{padding-bottom:36px;margin-bottom:36px}#work .project-copy h3{font-size:22px;line-height:1.4}#work .folder-tab{font-size:16px}#work .project-copy{min-height:52px}}
+@media(prefers-reduced-motion:reduce){#work .project-link{transition:none}#work .project-link:hover{transform:none}}
+/* Reset the old device-cover treatment on the new composed covers. */
+#work .project-art .group-cover{margin:0;border:0;border-radius:0;transform:none;box-shadow:none;max-height:none;align-self:auto}
+#work .section-title,#work .business-role h3,#work .business-heading,#work .project-copy h3{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+#work .business-tag{width:125px;padding:6px 0;background-size:158px 46px;flex:none}
+@media(max-width:1300px){#work .business-tag{width:110px;background-size:137px 40px;padding:4px 0}}
+@media(max-width:720px){#work .business-tag{width:100px;background-size:122px 34px;padding:5px 0}}
+@media(min-width:721px){#work{padding:58px 0 90px}#work .wrap{width:min(1200px,calc(100% - 48px))}#work .work-title{margin-bottom:24px}}

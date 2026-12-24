@@ -1,15 +1,16 @@
+import type {Grouping} from './grouping';
 export const PROJECTS = [
-  {id: 'dual-screen', title: '游戏直播间框架探索', category: '直播体验', cover: '/assets/live-framework/cover-desktop-full-user.webp'},
-  {id: 'ai-game', title: '卡牌游戏产品设计', category: '游戏产品', cover: '/assets/scrapbook/card-paper-cover.webp'},
-  {id: 'ai-review', title: 'AI走查助手', category: 'AI 工具', cover: '/assets/scrapbook/review-paper-cover.webp'},
-  {id: 'spring-gala', title: '抖音游戏新春会', category: '活动设计', cover: '/assets/edition3/spring-main.webp'},
+  {id: 'dual-screen', title: '游戏直播间双屏探索', category: '直播体验', cover: '/assets/work-groups/dual-screen.png'},
+  {id: 'ai-game', title: '卡牌游戏产品设计', category: '游戏产品', cover: '/assets/work-groups/ai-game.png'},
+  {id: 'ai-review', title: 'AI 工作流', category: 'AI 工具', cover: '/assets/work-groups/ai-review.png'},
+  {id: 'spring-gala', title: '抖音游戏新春会', category: '活动设计', cover: '/assets/work-groups/spring-gala.png'},
   {id: 'momoyu-ugc', title: '摸摸鱼 UGC 视频专项', category: '体验增长', cover: '/assets/momoyu-ugc/slide-03-960.webp'},
-  {id: 'worldbook-growth', title: '世界书增长专项', category: 'B端平台', cover: '/assets/worldbook-growth/cover.webp'},
-  {id: 'douyin-esports', title: '抖音游戏赛事能力建设', category: '赛事设计', cover: '/assets/douyin-esports/cover.png'},
+  {id: 'worldbook-growth', title: '世界书增长专项', category: 'B端平台', cover: '/assets/work-groups/worldbook-growth.png'},
+  {id: 'douyin-esports', title: '抖音游戏赛事能力建设', category: '赛事设计', cover: '/assets/work-groups/douyin-esports.png'},
 ] as const;
 export type ProjectId = typeof PROJECTS[number]['id'];
 export type Visibility = Record<ProjectId, boolean>;
-export type Settings = {revision: number; visibility: Visibility; order: ProjectId[]; updatedAt: string | null};
+export type Settings = {revision: number; visibility: Visibility; order: ProjectId[]; updatedAt: string | null; grouping?:Grouping};
 export const DEFAULT_ORDER: ProjectId[] = PROJECTS.map(p => p.id);
 export function validOrder(value: unknown): value is ProjectId[] {
   return Array.isArray(value) && value.length === DEFAULT_ORDER.length && new Set(value).size === DEFAULT_ORDER.length && value.every(id => DEFAULT_ORDER.includes(id));

@@ -37,7 +37,7 @@ export async function adminFetch(path:string,options:RequestInit={}):Promise<Res
   if(path==='/api/admin/settings'){
    if(method==='GET')return Response.json((await read()).default);
    if(method!=='PUT'||!validSettings({...body,updatedAt:null}))throw new ClientError('主站配置无效。',400);
-   const result=await change(c=>{if(c.default.revision!==body.revision)throw new ClientError('主站已在其他页面更新，请重新载入。',409);c.default={revision:c.default.revision+1,visibility:body.visibility as Settings['visibility'],order:body.order as Settings['order'],updatedAt:new Date().toISOString()};});return Response.json(result.default);
+   const result=await change(c=>{if(c.default.revision!==body.revision)throw new ClientError('主站已在其他页面更新，请重新载入。',409);c.default={revision:c.default.revision+1,visibility:body.visibility as Settings['visibility'],order:body.order as Settings['order'],...((body.grouping??c.default.grouping)?{grouping:structuredClone((body.grouping??c.default.grouping) as NonNullable<Settings['grouping']>)}:{}),updatedAt:new Date().toISOString()};});return Response.json(result.default);
   }
   if(path==='/api/admin/profiles'){
    if(method==='GET')return Response.json({profiles:(await read()).profiles.map(display)});
@@ -45,14 +45,14 @@ export async function adminFetch(path:string,options:RequestInit={}):Promise<Res
    const key=JSON.stringify([body.name,body.sourceId]);
    if(attemptedCreate?.key!==key)attemptedCreate={key,profile:{id:crypto.randomUUID(),token:crypto.randomUUID().replaceAll('-',''),enabled:true,revision:1,visibility:{} as Settings['visibility'],order:[],createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()}};
    const candidate=attemptedCreate.profile;
-   const result=await change(c=>{if(c.profiles.some(p=>p.id===candidate.id))return;if(c.profiles.length>=100)throw new ClientError('最多支持 100 套方案。',400);const source=body.sourceId?c.profiles.find(p=>p.id===body.sourceId):c.default;if(!source)throw new ClientError('复制来源不存在，请重新载入。',404);candidate.visibility={...source.visibility};candidate.order=[...source.order];c.profiles.unshift(structuredClone(candidate));});
+   const result=await change(c=>{if(c.profiles.some(p=>p.id===candidate.id))return;if(c.profiles.length>=100)throw new ClientError('最多支持 100 套方案。',400);const source=body.sourceId?c.profiles.find(p=>p.id===body.sourceId):c.default;if(!source)throw new ClientError('复制来源不存在，请重新载入。',404);candidate.visibility={...source.visibility};candidate.order=[...source.order];if(source.grouping)candidate.grouping=structuredClone(source.grouping);else delete candidate.grouping;c.profiles.unshift(structuredClone(candidate));});
    label(candidate.id,String(body.name));attemptedCreate=null;return Response.json(display(result.profiles.find(p=>p.id===candidate.id)!),{status:201});
   }
   const match=/^\/api\/admin\/profiles\/([a-f0-9-]+)$/.exec(path);
   if(match&&validProfileId(match[1])){
    if(method==='GET'){const data=await read();const index=data.profiles.findIndex(p=>p.id===match[1]);if(index<0)throw new ClientError('方案不存在。',404);return Response.json(display(data.profiles[index],index));}
    if(method!=='PUT'||!validProfileName(body.name)||typeof body.enabled!=='boolean'||!validSettings({...body,updatedAt:null}))throw new ClientError('方案配置无效。',400);
-   const result=await change(c=>{const p=c.profiles.find(p=>p.id===match[1]);if(!p)throw new ClientError('方案不存在。',404);if(p.revision!==body.revision)throw new ClientError('方案已在其他页面更新，请重新载入。',409);p.revision++;p.visibility=body.visibility as Settings['visibility'];p.order=body.order as Settings['order'];p.enabled=body.enabled as boolean;p.updatedAt=new Date().toISOString();});label(match[1],String(body.name));return Response.json(display(result.profiles.find(p=>p.id===match[1])!));
+   const result=await change(c=>{const p=c.profiles.find(p=>p.id===match[1]);if(!p)throw new ClientError('方案不存在。',404);if(p.revision!==body.revision)throw new ClientError('方案已在其他页面更新，请重新载入。',409);p.revision++;p.visibility=body.visibility as Settings['visibility'];p.order=body.order as Settings['order'];if(body.grouping)p.grouping=structuredClone(body.grouping as NonNullable<Settings['grouping']>);p.enabled=body.enabled as boolean;p.updatedAt=new Date().toISOString();});label(match[1],String(body.name));return Response.json(display(result.profiles.find(p=>p.id===match[1])!));
   }
   throw new ClientError('GitHub 版不提供此接口。',404);
  }catch(e){return Response.json({error:e instanceof Error?e.message:'操作失败'}, {status:e instanceof ClientError?e.status:503});}

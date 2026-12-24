@@ -1,3 +1,4 @@
+import {validGrouping} from './grouping';
 import {PROJECTS,DEFAULT_VISIBILITY,normalizeOrder,validVisibility,validOrder,type Settings} from './projects';
 import {validProfileId,validShareToken,type DisplayProfile} from './profile-types';
 export type PublicProfile=Omit<DisplayProfile,'name'>;
@@ -8,7 +9,7 @@ export const BRANCH='main';
 export const GPT_ADMIN='https://redbook-admin.yuki3316950442.chatgpt.site';
 const record=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
 export function validSettings(value:unknown):value is Settings{
- return record(value)&&Number.isSafeInteger(value.revision)&&(value.revision as number)>0&&validVisibility(value.visibility)&&validOrder(value.order)&&(value.updatedAt===null||typeof value.updatedAt==='string');
+ return record(value)&&(value.grouping===undefined||validGrouping(value.grouping))&&Number.isSafeInteger(value.revision)&&(value.revision as number)>0&&validVisibility(value.visibility)&&validOrder(value.order)&&(value.updatedAt===null||typeof value.updatedAt==='string');
 }
 function normalizeSettings(value:unknown,shared:boolean):Settings{
  if(!record(value)||!record(value.visibility)||!Array.isArray(value.order))throw new Error('项目配置格式无效');
@@ -35,6 +36,6 @@ export function validateConfig(value:unknown):SiteConfig{
  return {...value,default:main,profiles} as SiteConfig;
 }
 export function cleanConfig(config:SiteConfig):SiteConfig{
- const settings=(s:Settings):Settings=>({revision:s.revision,visibility:Object.fromEntries(PROJECTS.map(p=>[p.id,s.visibility[p.id]])) as Settings['visibility'],order:[...s.order],updatedAt:s.updatedAt});
+ const settings=(s:Settings):Settings=>({revision:s.revision,visibility:Object.fromEntries(PROJECTS.map(p=>[p.id,s.visibility[p.id]])) as Settings['visibility'],order:[...s.order],updatedAt:s.updatedAt,...(s.grouping?{grouping:structuredClone(s.grouping)}:{})});
  return {schemaVersion:1,provider:config.provider,revision:config.revision,updatedAt:config.updatedAt,default:settings(config.default),profiles:config.profiles.map(p=>({...settings(p),id:p.id,token:p.token,enabled:p.enabled,createdAt:p.createdAt}))};
 }

@@ -5,7 +5,8 @@ import {randomUUID,createHash} from 'node:crypto';
 import ts from 'typescript';
 async function moduleAt(path,imports={},globals={}){const source=await readFile(new URL(path,import.meta.url),'utf8');const {outputText}=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}});const exports={};vm.runInNewContext(outputText,{exports,require:name=>{assert.ok(name in imports,'Unexpected import '+name);return imports[name];},Object,JSON,Date,Set,Response,URL,TextEncoder,TextDecoder,Uint8Array,atob,btoa,structuredClone,...globals});return exports;}
 const projects=await moduleAt('../lib/projects.ts'),types=await moduleAt('../lib/profile-types.ts');
-const configLib=await moduleAt('../lib/config.ts',{'./projects':projects,'./profile-types':types});
+const grouping=await moduleAt('../lib/grouping.ts',{'./projects':projects});
+const configLib=await moduleAt('../lib/config.ts',{'./projects':projects,'./profile-types':types,'./grouping':grouping});
 const ids=Array.from(projects.PROJECTS,p=>p.id);const settings={revision:7,visibility:Object.fromEntries(ids.map(id=>[id,id!=='worldbook-growth'])),order:ids,updatedAt:'2026-12-20T00:00:00Z'};
 let repo={schemaVersion:1,provider:'github',revision:1,updatedAt:'2026-12-20T00:00:00Z',default:structuredClone(settings),profiles:[]},live=structuredClone(repo),mode='',calls=[],writes=0;
 const sha=()=>createHash('sha1').update(JSON.stringify(repo)).digest('hex');
@@ -100,3 +101,18 @@ async function restored(modeValue){const saved=new Map(),local={getItem:k=>saved
 let restoredResult=await restored('');assert.equal(restoredResult.ok,true);assert.equal(restoredResult.a.statusSnapshot().connected,true);assert.ok(restoredResult.saved.size);
 restoredResult=await restored('badAuth');assert.equal(restoredResult.ok,false);assert.equal(restoredResult.saved.size,0);
 console.log('PASS auto-connect remembered device and invalid token removal');
+
+// Grouping is additive: legacy configuration and backups keep their visibility/order/tokens.
+const layout=structuredClone(grouping.DEFAULT_GROUPING);layout.order.reverse();layout.projects['momoyu-ugc']='design';
+assert.equal(grouping.validGrouping(layout),true);assert.equal(grouping.validGrouping({...layout,order:['design']}),false);
+assert.equal(grouping.validGrouping({...layout,projects:{...layout.projects,'ai-game':'unknown'}}),false);
+assert.deepEqual(Array.from(grouping.moveWithinGroup(ids,grouping.DEFAULT_GROUPING,'dual-screen',1)).filter(id=>grouping.DEFAULT_GROUPING.projects[id]==='game-live'),['douyin-esports','dual-screen']);
+mode='';repo=structuredClone(configLib.validateConfig(oldConfig));live=structuredClone(repo);await api.connect('local-test-only');
+const beforeGrouping=structuredClone(repo);let groupedResponse=await put('/api/admin/settings',{...repo.default,grouping:layout});assert.equal(groupedResponse.status,200);
+assert.deepEqual(repo.default.grouping,layout);assert.deepEqual(repo.default.visibility,beforeGrouping.default.visibility);assert.deepEqual(repo.default.order,beforeGrouping.default.order);assert.deepEqual(repo.profiles,beforeGrouping.profiles);
+const groupedMain=structuredClone(repo.default);const oldEditor={...groupedMain};delete oldEditor.grouping;assert.equal((await put('/api/admin/settings',oldEditor)).status,200);assert.deepEqual(repo.default.grouping,layout,'Old clients preserve existing grouping');
+groupedResponse=await post({name:'Grouped audience'});const groupedProfile=await groupedResponse.json();assert.deepEqual(groupedProfile.grouping,layout);
+const independent=structuredClone(grouping.DEFAULT_GROUPING);assert.equal((await put('/api/admin/profiles/'+groupedProfile.id,{...groupedProfile,grouping:independent})).status,200);assert.deepEqual(repo.default.grouping,layout);assert.deepEqual(repo.profiles.find(p=>p.id===groupedProfile.id).grouping,independent);
+assert.equal((await put('/api/admin/settings',{...repo.default,grouping:{...layout,order:[]}})).status,400);
+const groupedBackup=JSON.parse(await api.exportBackup());assert.deepEqual(groupedBackup.config.default.grouping,layout);await api.importConfig(groupedBackup);assert.deepEqual(repo.default.grouping,layout);api.disconnect();
+console.log('PASS additive grouping, independent profiles, legacy client preservation, group-only project moves, validation and backup restore');

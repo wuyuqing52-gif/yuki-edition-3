@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';import vm from 'node:vm';import {readFile} from 'node:fs/promises';
-const code=await readFile(new URL('../integration/redbook-runtime.js',import.meta.url),'utf8');const ids=['dual-screen','ai-game','ai-review','spring-gala','momoyu-ugc','worldbook-growth'];
+const code=await readFile(new URL('../integration/redbook-runtime.js',import.meta.url),'utf8');const ids=['dual-screen','ai-game','ai-review','spring-gala','momoyu-ugc','worldbook-growth','douyin-esports'];
 const token='0123456789abcdef0123456789abcdef';
 function node(href){return {hidden:false,href,attributes:{href},setAttribute(k,v){this.attributes[k]=v;if(k==='href')this.href=v;},getAttribute(k){return this.attributes[k];},toggleAttribute(k,v){this.hidden=v;}};}
 const settings=(shown=ids,order=ids)=>({revision:1,visibility:Object.fromEntries(ids.map(id=>[id,shown.includes(id)])),order,updatedAt:null});
@@ -19,8 +19,8 @@ r.response.config.profiles[0].enabled=false;r.events.poll();await new Promise(r=
 for(const options of [{share:token,disabled:true},{share:token,fail:true},{share:token,duplicate:true},{share:token,order:[]},{share:'a'.repeat(32)}]){r=await run(options);assert.ok(r.work.hidden);assert.equal(r.sent.filter(c=>c.url.includes('chatgpt.site')).length,0);assert.ok(r.messages[0].textContent);}
 for(const query of ['?view=','?view=bad','?view='+token+'&view='+token]){r=await run({query});assert.ok(r.work.hidden);assert.equal(r.sent.length,0);}
 r=await run({share:token,shown:[]});assert.ok(r.work.hidden);assert.match(r.messages[0].textContent,/暂未展示/);
-r=await run({share:token,path:'/work/worldbook-growth.html',fail:true});assert.match(r.messages[0].textContent,/不影响当前项目阅读/);assert.equal(r.work.hidden,false);
+r=await run({share:token,path:'/work/worldbook-growth.html',fail:true});assert.match(r.messages[0].textContent,/分享内容暂时无法载入/);assert.equal(r.work.hidden,false);
 r=await run({provider:'gpt',share:token,shown:['ai-game']});assert.equal(r.cards['ai-game'].hidden,false);assert.equal(r.sent.filter(c=>c.url.includes('/api/visibility')).length,1);assert.equal(r.sent.filter(c=>c.url.includes('/api/collect')).length,1);
 for(const options of [{preview:true},{dnt:true}]){r=await run({provider:'gpt',share:token,...options});assert.equal(r.sent.filter(c=>c.url.includes('/api/collect')).length,0);}
 for(const path of ['/website/','/edition-3/']){r=await run({path});assert.equal(r.sent.length,0);}
-console.log('PASS same-origin GitHub data and zero external analytics, profile visibility/order, cache isolation, URL propagation, revoked/invalid/offline/empty shares, detail wording, no DOM churn, other-edition scope and explicit GPT rollback');
+console.log('PASS same-origin GitHub data and zero external analytics, profile visibility/order, cache isolation, URL propagation, revoked/invalid/offline/empty shares, current detail wording, no DOM churn, other-edition scope and explicit GPT rollback');
