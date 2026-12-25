@@ -17,7 +17,9 @@ try{
    else await page.waitForFunction(value=>JSON.stringify(JSON.parse(localStorage.getItem('redbook-visibility-github-v1')))===JSON.stringify(value),settings);
    for(const id of ['ai-game','worldbook-growth'])assert.equal(await page.locator('.business-tag[data-redbook-project="'+id+'"]:visible').count(),shown.includes(id)?1:0,JSON.stringify({width,shared,shown,id}));
    assert.equal(await page.locator('#work-group-worldbook:visible').count(),shown.length?1:0);
-   assert.equal(await page.locator('#work-group-game-live .business-role h3').textContent(),'直播间玩法业务主设计师');
+   assert.equal(await page.locator('#work-group-game-live .business-role h3').textContent(),'代表项目');
+   assert.equal(await page.locator('#work-group-game-live .business-name').textContent(),'抖音游戏直播玩法业务主设计师');
+   assert.equal(await page.locator('#work-group-worldbook .business-name').textContent(),'抖音世界书AI卡牌游戏主设计师');
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'No overflow with the longer role title');
    if(width===1200&&!shared&&shown.length===1&&shown[0]==='ai-game')await page.locator('#work').screenshot({path:path.join(root,'outputs/project-tags-one-visible.png'),style:'.site-header,.skip{visibility:hidden}'});
   }

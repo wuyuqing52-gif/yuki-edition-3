@@ -65,3 +65,43 @@
  #work .project-copy{margin-inline:0.833333cqw;min-height:4.916667cqw;padding:0 0.666667cqw}
  #work .project-copy h3{font-size:2.25cqw;line-height:3.166667cqw}
 }
+/* Latest Figma headings and paper-label spacing (desktop design units). */
+#work .work-mast{height:216px;align-items:flex-start;gap:20px}
+#work .work-mast .work-title{margin:0;flex:none;white-space:nowrap}
+#work .work-mast .section-link{height:50px;padding:0;flex:none;align-items:center}
+#work .business-role{gap:12px}
+#work .business-tags{gap:12px;margin-left:0}
+#work-group-worldbook .business-role,#work-group-worldbook .business-tags{gap:8px}
+#work .business-name{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+#work .business-tag{position:relative;width:125.8093px;height:49.0335px;min-height:0;padding:0;transform:none;background:none;display:flex;align-items:center;justify-content:center;overflow:visible}
+#work .business-tag-paper{position:relative;width:124.723px;height:46px;transform:rotate(-1.4deg);display:block;flex:none;isolation:isolate}
+#work .business-tag-paper::before{content:"";position:absolute;inset:0 auto auto 0;width:158px;height:46px;z-index:-1;background:url('/assets/work-groups/tape-yellow.svg') left top/100% 100% no-repeat}
+#work .business-tag.mint .business-tag-paper::before{background-image:url('/assets/work-groups/tape-mint.svg')}
+#work .business-tag-text{position:absolute;top:6px;left:19px;line-height:32px;white-space:nowrap}
+#work .business-tag[data-redbook-project="ai-game"] .business-tag-text{left:14.86px;top:5.9px}
+@media(min-width:721px){
+ #work .work-mast{height:18cqw;gap:1.666667cqw}
+ #work .work-mast .section-link{height:4.166667cqw}
+ #work .business-role,#work .business-tags{gap:1cqw}
+ #work-group-worldbook .business-role,#work-group-worldbook .business-tags{gap:0.666667cqw}
+ #work .business-tag{width:10.484108cqw;height:4.086125cqw;font-size:1.833333cqw;line-height:2.666667cqw;padding:0;min-height:0;background:none}
+ #work .business-tag-paper{width:10.393583cqw;height:3.833333cqw}
+ #work .business-tag-paper::before{width:13.166667cqw;height:3.833333cqw}
+ #work .business-tag-text{top:0.5cqw;left:1.583333cqw;line-height:2.666667cqw}
+ #work .business-tag[data-redbook-project="ai-game"] .business-tag-text{left:1.238333cqw;top:0.491667cqw}
+}
+@media(max-width:720px){
+ #work .work-mast{height:auto;flex-direction:column;gap:8px;margin-bottom:36px}
+ #work .work-mast .section-link{order:-1;align-self:flex-end;height:24px}
+ #work .work-mast .work-title{margin:0}
+ #work .business-name{font-size:16px;line-height:26px}
+ #work .business-role,#work .business-tags{gap:12px}
+ #work-group-worldbook .business-role,#work-group-worldbook .business-tags{gap:8px}
+ #work .business-tag{width:100px;height:36px;font-size:16px;min-height:0;padding:0;background:none}
+ #work .business-tag-paper{width:99px;height:34px}
+ #work .business-tag-paper::before{width:117px;height:34px}
+ #work .business-tag-text{top:5px;left:14px;line-height:24px}
+ #work .business-tag[data-redbook-project="ai-game"] .business-tag-text{left:10px;top:5px}
+}
+
+#work-group-worldbook .business-tag.mint .business-tag-paper::before{background-image:url('/assets/work-groups/tape-worldbook-mint.svg')}
