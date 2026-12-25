@@ -1,6 +1,6 @@
 import {PROJECTS,type ProjectId,type Settings} from './projects';
 export const GROUPS=[
- {id:'game-live',title:'抖音游戏直播',role:'即玩业务主设计师',tags:['C端看播','主播工具']},
+ {id:'game-live',title:'抖音游戏直播',role:'直播间玩法业务主设计师',tags:['C端看播','主播工具']},
  {id:'worldbook',title:'抖音世界书',role:'AI卡牌游戏主设计师',tags:['游戏设计','WEB设计']},
  {id:'design',title:'团队提效与视觉设计',role:'',tags:[]},
  {id:'other',title:'其他项目',role:'',tags:[]},

@@ -73,6 +73,11 @@
       document.querySelectorAll(`.header-shortcuts a[href^="/work/${id}.html"]`).forEach(link => link.toggleAttribute('data-redbook-hidden', hidden));
     });
     if (isRoot) {
+      // Bind business labels to stable project IDs, not card positions or sorting.
+      document.querySelectorAll('.business-tag[data-redbook-project]').forEach(tag => {
+        const id = tag.getAttribute('data-redbook-project');
+        tag.toggleAttribute('data-redbook-hidden', !ids.includes(id) || isHidden(data, id));
+      });
       const none = ids.every(id => isHidden(data, id));
       document.getElementById('work')?.toggleAttribute('data-redbook-hidden', none);
       workLinks.forEach(node => node.toggleAttribute('data-redbook-hidden',none));
