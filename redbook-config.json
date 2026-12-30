@@ -1,13 +1,14 @@
 {
   "schemaVersion": 1,
   "provider": "github",
-  "revision": 9,
-  "updatedAt": "2026-12-25T04:03:12.567Z",
+  "revision": 10,
+  "updatedAt": "2026-12-30T11:15:09.394Z",
   "default": {
     "revision": 9,
     "visibility": {
       "dual-screen": true,
       "ai-game": true,
+      "ai-editor": false,
       "ai-review": true,
       "spring-gala": true,
       "momoyu-ugc": false,
@@ -21,7 +22,8 @@
       "ai-review",
       "spring-gala",
       "momoyu-ugc",
-      "worldbook-growth"
+      "worldbook-growth",
+      "ai-editor"
     ],
     "updatedAt": "2026-12-21T08:20:42.133Z"
   },
@@ -31,6 +33,7 @@
       "visibility": {
         "dual-screen": true,
         "ai-game": true,
+        "ai-editor": false,
         "ai-review": true,
         "spring-gala": true,
         "momoyu-ugc": false,
@@ -44,7 +47,8 @@
         "ai-review",
         "ai-game",
         "momoyu-ugc",
-        "worldbook-growth"
+        "worldbook-growth",
+        "ai-editor"
       ],
       "updatedAt": "2026-12-25T04:03:12.567Z",
       "grouping": {
@@ -61,7 +65,8 @@
           "worldbook-growth": "worldbook",
           "ai-review": "design",
           "spring-gala": "design",
-          "momoyu-ugc": "other"
+          "momoyu-ugc": "other",
+          "ai-editor": "worldbook"
         }
       },
       "id": "90ec8fdb-5d07-4153-87ad-9f2aacf3edfd",
@@ -70,10 +75,11 @@
       "createdAt": "2026-12-22T08:45:19.347Z"
     },
     {
-      "revision": 4,
+      "revision": 5,
       "visibility": {
         "dual-screen": true,
         "ai-game": true,
+        "ai-editor": true,
         "ai-review": true,
         "spring-gala": true,
         "momoyu-ugc": false,
@@ -85,11 +91,30 @@
         "worldbook-growth",
         "douyin-esports",
         "ai-review",
-        "ai-game",
+        "ai-editor",
         "spring-gala",
-        "momoyu-ugc"
+        "momoyu-ugc",
+        "ai-game"
       ],
-      "updatedAt": "2026-12-21T08:20:54.933Z",
+      "updatedAt": "2026-12-30T11:15:09.394Z",
+      "grouping": {
+        "order": [
+          "game-live",
+          "worldbook",
+          "design",
+          "other"
+        ],
+        "projects": {
+          "dual-screen": "game-live",
+          "douyin-esports": "game-live",
+          "ai-game": "worldbook",
+          "ai-editor": "worldbook",
+          "worldbook-growth": "worldbook",
+          "ai-review": "design",
+          "spring-gala": "design",
+          "momoyu-ugc": "other"
+        }
+      },
       "id": "c3d1fa06-e20e-4978-b126-5397486e4503",
       "token": "cb9b4627eef14e00883651a35948c12b",
       "enabled": true,
