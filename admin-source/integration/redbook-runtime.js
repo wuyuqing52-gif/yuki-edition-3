@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const base = 'https://redbook-admin.yuki3316950442.chatgpt.site';
-  const ids = ['dual-screen', 'ai-game', 'ai-review', 'spring-gala', 'momoyu-ugc', 'worldbook-growth', 'douyin-esports'];
+  const ids = ['dual-screen', 'ai-game', 'ai-editor', 'ai-review', 'spring-gala', 'momoyu-ugc', 'worldbook-growth', 'douyin-esports'];
   const isRoot = location.pathname === '/' || location.pathname === '/index.html';
   const onRedbook = isRoot || location.pathname === '/resume.html' || /^\/work\/[a-z-]+\.html$/.test(location.pathname);
   if (!onRedbook || window.top !== window.self) return;
@@ -18,11 +18,11 @@
   document.head.append(style);
   const key = 'redbook-visibility-github-v1';
   let provider = '';
-  const valid = data => data && Number.isSafeInteger(data.revision) && data.visibility && ids.every(id => typeof data.visibility[id] === 'boolean' || ((id === 'douyin-esports' || id === 'worldbook-growth' || (!isShare && id === 'momoyu-ugc')) && !Object.hasOwn(data.visibility, id)));
+  const valid = data => data && Number.isSafeInteger(data.revision) && data.visibility && ids.every(id => typeof data.visibility[id] === 'boolean' || ((id === 'ai-editor' || id === 'douyin-esports' || id === 'worldbook-growth' || (!isShare && id === 'momoyu-ugc')) && !Object.hasOwn(data.visibility, id)));
   const validOrder = order => Array.isArray(order) && order.length > 0 && order.length <= ids.length && new Set(order).size === order.length && order.every(id => ids.includes(id));
   const groupIds = ['game-live','worldbook','design','other'];
-  const defaultGrouping = {order:groupIds,projects:{'dual-screen':'game-live','douyin-esports':'game-live','ai-game':'worldbook','worldbook-growth':'worldbook','ai-review':'design','spring-gala':'design','momoyu-ugc':'other'}};
-  const validGrouping = g => g === undefined || (g && Array.isArray(g.order) && g.order.length===groupIds.length && new Set(g.order).size===groupIds.length && g.order.every(id=>groupIds.includes(id)) && g.projects && !Array.isArray(g.projects) && Object.keys(g.projects).length===ids.length && ids.every(id=>groupIds.includes(g.projects[id])));
+  const defaultGrouping = {order:groupIds,projects:{'dual-screen':'game-live','douyin-esports':'game-live','ai-game':'worldbook','ai-editor':'worldbook','worldbook-growth':'worldbook','ai-review':'design','spring-gala':'design','momoyu-ugc':'other'}};
+  const validGrouping = g => g === undefined || (g && Array.isArray(g.order) && g.order.length===groupIds.length && new Set(g.order).size===groupIds.length && g.order.every(id=>groupIds.includes(id)) && g.projects && !Array.isArray(g.projects) && Object.keys(g.projects).every(id=>ids.includes(id)) && ids.every(id=>groupIds.includes(g.projects[id]) || (id==='ai-editor' && !Object.hasOwn(g.projects,id))));
   function arrange(container,elements) {
     if(!container)return;
     const current=[...container.children];
@@ -42,7 +42,7 @@
     statusNode.textContent = text;
     statusNode.hidden = !text;
   }
-  const isHidden = (data, id) => data.visibility[id] === false || ((id === 'worldbook-growth' || (isShare && id === 'douyin-esports')) && !Object.hasOwn(data.visibility, id));
+  const isHidden = (data, id) => data.visibility[id] === false || ((id === 'worldbook-growth' || id === 'ai-editor' || (isShare && id === 'douyin-esports')) && !Object.hasOwn(data.visibility, id));
   function apply(data) {
     const order = validOrder(data.order) ? [...data.order, ...ids.filter(id => !data.order.includes(id))] : ids;
     if (isRoot) {
@@ -54,7 +54,7 @@
         let lastVisible;
         grouping.order.forEach(groupId=>{
           const section=document.getElementById('work-group-'+groupId);
-          const members=order.filter(id=>grouping.projects[id]===groupId);
+          const members=order.filter(id=>(grouping.projects[id] ?? defaultGrouping.projects[id])===groupId);
           arrange(document.getElementById('group-projects-'+groupId),members.map(id=>cards.get(id)).filter(Boolean));
           const hidden=members.every(id=>isHidden(data,id));
           section?.toggleAttribute('data-redbook-hidden',hidden);

@@ -15,9 +15,12 @@ function normalizeSettings(value:unknown,shared:boolean):Settings{
  if(!record(value)||!record(value.visibility)||!Array.isArray(value.order))throw new Error('项目配置格式无效');
  const visibility=value.visibility;
  const order=value.order;
- const legacyIds=PROJECTS.filter(p=>!['worldbook-growth','douyin-esports'].includes(p.id)).map(p=>p.id);
+ const legacyIds=PROJECTS.filter(p=>!['worldbook-growth','douyin-esports','ai-editor'].includes(p.id)).map(p=>p.id);
  if(Object.keys(visibility).some(id=>!PROJECTS.some(p=>p.id===id))||Object.values(visibility).some(v=>typeof v!=='boolean')||legacyIds.some(id=>typeof visibility[id]!=='boolean')||order.some(id=>!PROJECTS.some(p=>p.id===id))||legacyIds.some(id=>!order.includes(id)))throw new Error('项目配置格式无效');
- const normalized={...value,visibility:Object.fromEntries(PROJECTS.map(p=>[p.id,Object.hasOwn(visibility,p.id)?visibility[p.id]:shared?false:DEFAULT_VISIBILITY[p.id]])),order:normalizeOrder(value.order)};
+ const group=value.grouping;
+ const grouping=record(group)&&record(group.projects)&&!Object.hasOwn(group.projects,'ai-editor')
+   ? {...group,projects:{...group.projects,'ai-editor':'worldbook'}} : group;
+ const normalized={...value,...(grouping===undefined?{}:{grouping}),visibility:Object.fromEntries(PROJECTS.map(p=>[p.id,Object.hasOwn(visibility,p.id)?visibility[p.id]:shared?false:DEFAULT_VISIBILITY[p.id]])),order:normalizeOrder(value.order)};
  if(!validSettings(normalized))throw new Error('项目配置格式无效');
  return normalized;
 }

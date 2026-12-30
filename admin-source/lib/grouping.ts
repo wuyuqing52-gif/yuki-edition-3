@@ -1,13 +1,13 @@
 import {PROJECTS,type ProjectId,type Settings} from './projects';
 export const GROUPS=[
  {id:'game-live',title:'抖音游戏直播',role:'直播间玩法业务主设计师',tags:['C端看播','主播工具']},
- {id:'worldbook',title:'抖音世界书',role:'AI卡牌游戏主设计师',tags:['游戏设计','WEB设计']},
+ {id:'worldbook',title:'抖音世界书',role:'AI生成式游戏主设计师',tags:['游戏设计','AI Native','WEB设计']},
  {id:'design',title:'团队提效与视觉设计',role:'',tags:[]},
  {id:'other',title:'其他项目',role:'',tags:[]},
 ] as const;
 export type GroupId=typeof GROUPS[number]['id'];
 export type Grouping={order:GroupId[];projects:Record<ProjectId,GroupId>};
-export const DEFAULT_GROUPING:Grouping={order:GROUPS.map(g=>g.id),projects:{'dual-screen':'game-live','douyin-esports':'game-live','ai-game':'worldbook','worldbook-growth':'worldbook','ai-review':'design','spring-gala':'design','momoyu-ugc':'other'}};
+export const DEFAULT_GROUPING:Grouping={order:GROUPS.map(g=>g.id),projects:{'dual-screen':'game-live','douyin-esports':'game-live','ai-game':'worldbook','ai-editor':'worldbook','worldbook-growth':'worldbook','ai-review':'design','spring-gala':'design','momoyu-ugc':'other'}};
 export function validGrouping(value:unknown):value is Grouping{
  if(!value||typeof value!=='object'||Array.isArray(value))return false;
  const g=value as Grouping;

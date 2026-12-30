@@ -48,7 +48,7 @@ api.disconnect();assert.equal(api.statusSnapshot().connected,false);assert.equal
 assert.equal((await api.adminFetch('/api/admin/analytics')).status,404);
 for(const bad of [{...repo,provider:'other'},{...repo,profiles:[{...repo.profiles[0],name:'secret'}]},{...repo,profiles:[repo.profiles[0],repo.profiles[0]]},{...repo,default:{...main,visibility:{}}}])assert.throws(()=>configLib.validateConfig(bad));
 console.log('PASS GitHub auth, SHA conflicts, validation, isolated profiles/main, private local labels, no credential persistence/leak, lost-response recovery, syncing, backups and explicit reversible provider switch; writes='+writes);
-const oldIds=ids.filter(id=>!['worldbook-growth','douyin-esports'].includes(id));
+const oldIds=ids.filter(id=>!['worldbook-growth','douyin-esports','ai-editor'].includes(id));
 const oldSettings={...settings,visibility:Object.fromEntries(oldIds.map(id=>[id,id!=='ai-review'])),order:[...oldIds].reverse()};
 const oldProfile={...oldSettings,id:randomUUID(),token:randomUUID().replaceAll('-',''),enabled:true,createdAt:settings.updatedAt};
 const oldConfig={...repo,default:oldSettings,profiles:[oldProfile]};
@@ -65,7 +65,9 @@ assert.deepEqual(Array.from(expanded.default.order.slice(0,oldIds.length)),oldSe
 assert.equal(expanded.default.visibility['ai-review'],false);
 repo=oldConfig;live=structuredClone(oldConfig);await api.connect('local-test-only');
 const loaded=await (await api.adminFetch('/api/admin/settings')).json();
-assert.equal(loaded.order.length,7);
+assert.equal(loaded.order.length,8);
+assert.equal(loaded.visibility['ai-editor'],false);
+assert.equal(expanded.profiles[0].visibility['ai-editor'],false);
 const savedNew=await put('/api/admin/settings',{...loaded,visibility:{...loaded.visibility,'douyin-esports':false},order:['douyin-esports',...loaded.order.filter(id=>id!=='douyin-esports')]});
 assert.equal(savedNew.status,200);assert.equal(repo.default.visibility['douyin-esports'],false);assert.equal(repo.default.order[0],'douyin-esports');
 assert.equal(repo.profiles[0].token,oldProfile.token);assert.equal(repo.profiles[0].visibility['douyin-esports'],false);

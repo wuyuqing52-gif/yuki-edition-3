@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';import vm from 'node:vm';import {readFile} from 'node:fs/promises';
-const code=await readFile(new URL('../integration/redbook-runtime.js',import.meta.url),'utf8');const ids=['dual-screen','ai-game','ai-review','spring-gala','momoyu-ugc','worldbook-growth','douyin-esports'];
+const code=await readFile(new URL('../integration/redbook-runtime.js',import.meta.url),'utf8');const ids=['dual-screen','ai-game','ai-review','spring-gala','momoyu-ugc','worldbook-growth','douyin-esports','ai-editor'];
 const token='0123456789abcdef0123456789abcdef';
 function node(href){return {hidden:false,href,attributes:{href},setAttribute(k,v){this.attributes[k]=v;if(k==='href')this.href=v;},getAttribute(k){return this.attributes[k];},toggleAttribute(k,v){this.hidden=v;}};}
 const settings=(shown=ids,order=ids)=>({revision:1,visibility:Object.fromEntries(ids.map(id=>[id,shown.includes(id)])),order,updatedAt:null});
 async function run({share,query,path='/',provider='github',shown=ids,order=ids,fail=false,disabled=false,preview=false,dnt=false,cached,duplicate=false}={}){
- const tags=Object.fromEntries(['ai-game','worldbook-growth'].map(id=>{const tag=node();tag.attributes['data-redbook-project']=id;return [id,tag];}));
+ const tags=Object.fromEntries(['ai-game','worldbook-growth','ai-editor'].map(id=>{const tag=node();tag.attributes['data-redbook-project']=id;return [id,tag];}));
  const cards=Object.fromEntries(ids.map(id=>[id,node()])),work=node(),shortcut=node(),nav=node(),slide=node(),classes=new Set(),sent=[],events={},storage=new Map(),links=['/','/resume.html','/work/ai-game.html','#work','/privacy.html','/website/','/edition-3/','https://outside.example/'].map(node),messages=[];
  if(cached)storage.set('redbook-visibility-github-v1',JSON.stringify(cached));const container={children:ids.map(id=>cards[id]),appendCount:0,appendChild(n){this.children=this.children.filter(x=>x!==n);this.children.push(n);this.appendCount++;}};container.children.forEach(n=>n.parentElement=container);
  const main={prepend:n=>messages.push(n)};const doc={body:main,head:{append(){}},hidden:false,referrer:'',documentElement:{classList:{add:x=>classes.add(x),remove:x=>classes.delete(x)}},createElement:()=>node(),getElementById:id=>id==='work'?work:cards[id.replace('project-','')],querySelector:s=>s==='.projects'?container:s==='main'?main:null,querySelectorAll:s=>s==='.business-tag[data-redbook-project]'?Object.values(tags):s==='a[href]'?links:s.includes('ai-game')?[shortcut]:s.includes('.work-slide')?[nav,slide]:[],addEventListener:(k,fn)=>{events[k]=fn;}};
@@ -35,3 +35,14 @@ for(const shown of [[],['ai-game'],['worldbook-growth'],['ai-game','worldbook-gr
 for(const options of [{share:token,fail:true},{share:token,disabled:true},{share:'invalid'}]){r=await run(options);assert.ok(r.tags['ai-game'].hidden&&r.tags['worldbook-growth'].hidden);}
 r=await run({share:token,shown:['ai-game']});r.response.config.profiles[0].visibility['ai-game']=false;r.response.config.profiles[0].visibility['worldbook-growth']=true;r.events.poll();await new Promise(r=>setImmediate(r));assert.equal(r.tags['ai-game'].hidden,true);assert.equal(r.tags['worldbook-growth'].hidden,false);
 console.log('PASS project-bound header tags, main/share/legacy visibility, polling changes, sorting independence and revoked/unavailable shares');
+
+for(const share of [undefined,token]){
+ const x=await run({share});
+ const settings=share?x.response.config.profiles[0]:x.response.config.default;
+ for(const enabled of [undefined,true,false]){
+  if(enabled===undefined)delete settings.visibility['ai-editor'];else settings.visibility['ai-editor']=enabled;
+  x.events.poll();await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(x.cards['ai-editor'].hidden,enabled!==true);assert.equal(x.tags['ai-editor'].hidden,enabled!==true);
+ }
+}
+console.log('PASS AI editor hidden by default, enable and hide in main and share');
