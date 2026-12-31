@@ -45,16 +45,22 @@
   const isHidden = (data, id) => data.visibility[id] === false || ((id === 'worldbook-growth' || id === 'ai-editor' || (isShare && id === 'douyin-esports')) && !Object.hasOwn(data.visibility, id));
   function apply(data) {
     const order = validOrder(data.order) ? [...data.order, ...ids.filter(id => !data.order.includes(id))] : ids;
+    const grouping = validGrouping(data.grouping) ? (data.grouping || defaultGrouping) : defaultGrouping;
+    const groupOf = id => grouping.projects[id] ?? defaultGrouping.projects[id];
     if (isRoot) {
       const grouped = document.getElementById('project-groups');
       if(grouped){
-        const grouping = validGrouping(data.grouping) ? (data.grouping || defaultGrouping) : defaultGrouping;
         const sections=grouping.order.map(id=>document.getElementById('work-group-'+id)).filter(Boolean);
         arrange(grouped,sections);
         let lastVisible;
         grouping.order.forEach(groupId=>{
           const section=document.getElementById('work-group-'+groupId);
-          const members=order.filter(id=>(grouping.projects[id] ?? defaultGrouping.projects[id])===groupId);
+          const members=order.filter(id=>groupOf(id)===groupId);
+          const row=section?.querySelector('.business-tags');
+          if(row){
+            const tags=new Map([...row.querySelectorAll('[data-redbook-project]')].map(tag=>[tag.dataset.redbookProject,tag]));
+            arrange(row,members.map(id=>tags.get(id)).filter(Boolean));
+          }
           arrange(document.getElementById('group-projects-'+groupId),members.map(id=>cards.get(id)).filter(Boolean));
           const hidden=members.every(id=>isHidden(data,id));
           section?.toggleAttribute('data-redbook-hidden',hidden);
@@ -73,10 +79,12 @@
       document.querySelectorAll(`.header-shortcuts a[href^="/work/${id}.html"]`).forEach(link => link.toggleAttribute('data-redbook-hidden', hidden));
     });
     if (isRoot) {
-      // Bind business labels to stable project IDs, not card positions or sorting.
+      // A project moved out of its business group should not leave a label behind.
       document.querySelectorAll('.business-tag[data-redbook-project]').forEach(tag => {
         const id = tag.getAttribute('data-redbook-project');
-        tag.toggleAttribute('data-redbook-hidden', !ids.includes(id) || isHidden(data, id));
+        const section = tag.closest?.('.work-group');
+        const moved = section && section.id !== 'work-group-' + groupOf(id);
+        tag.toggleAttribute('data-redbook-hidden', !ids.includes(id) || moved || isHidden(data, id));
       });
       const none = ids.every(id => isHidden(data, id));
       document.getElementById('work')?.toggleAttribute('data-redbook-hidden', none);
